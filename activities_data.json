@@ -375,5 +375,80 @@
    "Make the check ignore uppercase/lowercase differences, so \"Level\" and \"level\" both count as palindromes.",
    "Put the check in a loop so the user can keep entering words, stopping only when they type \"quit\"."
   ]
+ },
+ {
+  "slug": "christmas-advent-calendar",
+  "title": "Christmas: Advent Calendar Countdown",
+  "kind": "debug",
+  "level": "beginner",
+  "category": "debug",
+  "summary": "The advent calendar should open 24 doors and then say Merry Christmas once, but it stops early and repeats itself.",
+  "instructions": "This program should print one line for each day of advent, from Day 1 to Day 24, showing the treat behind each door. After the very last door it should print \"Merry Christmas!\" once.\n\nRun it and read the output carefully. Count the days. How many doors open? How many times does \"Merry Christmas!\" appear?\n\nThere are TWO bugs. Hint: check what range() really counts up to, and check which lines are inside the for loop.",
+  "starter_code": "# Advent calendar: open a door for every day from 1 to 24,\n# then print a Christmas message ONCE at the end.\ntreats = [\"chocolate\", \"candy cane\", \"gingerbread man\", \"satsuma\"]\n\nfor day in range(1, 24):\n    treat = treats[day % 4]\n    print(\"Day\", day, \"- open the door to find a\", treat)\n    print(\"Merry Christmas!\")\n",
+  "extend_ideas": [
+   "Ask the user what today's date is in December (1 to 24) and only open the doors up to that day.",
+   "Add input validation: keep asking until the user types a number from 1 to 24.",
+   "Print how many days are left until Christmas Day (25 December)."
+  ]
+ },
+ {
+  "slug": "christmas-naughty-or-nice",
+  "title": "Christmas: Naughty or Nice Checker",
+  "kind": "debug",
+  "level": "beginner",
+  "category": "debug",
+  "summary": "Santa's checker should put scores of 50 or more on the Nice list, but it crashes, and the boundary is wrong too.",
+  "instructions": "Santa gives every child a behaviour score out of 100. A score of 50 or more puts them on the NICE list. Anything below 50 is NAUGHTY.\n\nRun the program and type a name and a score. It crashes! Read the error message at the bottom of the Shell: what type of error is it, and which line?\n\nOnce it runs, test it properly with boundary data. Try 49, 50 and 51. Does 50 give the right answer?\n\nThere are TWO bugs to find.",
+  "starter_code": "# Santa's Naughty or Nice checker\n# A behaviour score of 50 or more (out of 100) means NICE.\nname = input(\"Child's name: \")\nscore = input(\"Behaviour score out of 100: \")\n\nif score > 50:\n    print(name, \"is on the NICE list!\")\nelse:\n    print(name, \"is on the NAUGHTY list!\")\n",
+  "extend_ideas": [
+   "Validate the score: keep asking until it is between 0 and 100.",
+   "Add a third band: 80 or more is \"VERY NICE - extra presents!\". Think about the order of your if / elif / else.",
+   "Check a whole class: use a loop to enter 5 children, then print how many are on each list."
+  ]
+ },
+ {
+  "slug": "christmas-secret-santa",
+  "title": "Christmas: Secret Santa Picker",
+  "kind": "debug",
+  "level": "intermediate",
+  "category": "debug",
+  "summary": "The Secret Santa picker leaves someone out, and sometimes people have to buy a present for themselves.",
+  "instructions": "This program shuffles a list of names to make Secret Santa pairs. Every person in the list should buy ONE present for someone else, and nobody should ever get themselves.\n\nRun the program at least 5 times (the shuffle is random, so the result changes). Count how many people are buying a present each time. Do you ever see someone buying a present for themselves?\n\nThere are TWO problems. One is a mistake in the loop. The other is something the program never checks. Hint for the second one: you could keep shuffling until nobody has their own name.",
+  "starter_code": "# Secret Santa picker\nimport random\n\nnames = [\"Aiko\", \"Ben\", \"Chloe\", \"Dev\", \"Ella\", \"Finn\"]\nreceivers = names.copy()\nrandom.shuffle(receivers)\n\nfor i in range(len(names) - 1):\n    print(names[i], \"buys a present for\", receivers[i])\n",
+  "extend_ideas": [
+   "Let the user type in the names (ask how many people first) instead of using a fixed list.",
+   "Write each pair to a text file called secret_santa.txt so the teacher can keep a copy.",
+   "Make sure no two people swap with each other (Aiko buys for Ben AND Ben buys for Aiko). Hint: one neat way is to shuffle once, then each person buys for the NEXT person in the shuffled list."
+  ]
+ },
+ {
+  "slug": "christmas-present-queue",
+  "title": "Christmas: Present Wrapping Queue",
+  "kind": "debug",
+  "level": "intermediate",
+  "category": "debug",
+  "summary": "A linear search for a child's present only ever finds the first name, and gives up far too early.",
+  "instructions": "The elves have a queue of presents waiting to be wrapped. This program should search the queue (a linear search) and say where a child's present is, or say once that it isn't there.\n\nTest it with these names: Mia, Ava, Isla, mia and Tom. Which ones work? What does the program print for the ones that don't?\n\nThere are TWO bugs. Hint: read the else part very carefully. When does it run, and what does break do? Then think about upper and lower case letters.",
+  "starter_code": "# Elves search the wrapping queue for a child's present (linear search)\nqueue = [\"Mia\", \"Oliver\", \"Noah\", \"Ava\", \"Leo\", \"Isla\"]\n\nname = input(\"Which child's present are you looking for? \")\nfound = False\n\nfor position in range(len(queue)):\n    if queue[position] == name:\n        print(name, \"is at position\", position + 1, \"in the queue\")\n        found = True\n    else:\n        print(name, \"is not in the queue\")\n        break\n",
+  "extend_ideas": [
+   "Count how many comparisons the search makes and print it. What is the worst case for 6 names?",
+   "Add a menu so the elves can add a name to the end of the queue (append) or wrap the next present (remove the first name with pop(0)).",
+   "Sort the queue and write a binary search instead. How many comparisons does it need now?"
+  ]
+ },
+ {
+  "slug": "christmas-sleigh-sorter",
+  "title": "Christmas: Sleigh Weight Sorter",
+  "kind": "debug",
+  "level": "advanced",
+  "category": "debug",
+  "summary": "A bubble sort should put the presents in order of weight, but numbers vanish and the list never ends up sorted.",
+  "instructions": "Before loading the sleigh, the elves sort the presents from lightest to heaviest using a bubble sort. The output should be: [1, 3, 7, 9, 12, 18, 25]\n\nRun the program. Compare the \"Before\" and \"After\" lists. Have any weights disappeared or been copied?\n\nThere are TWO bugs. Fix the first one, then run it again: the second bug only shows up once the first one is fixed.\n\nHint 1: look at how the two values are swapped. What is in weights[j] after the first line of the swap runs?\nHint 2: which pair of items does the inner loop never compare?",
+  "starter_code": "# Sort the present weights (kg) from lightest to heaviest with a bubble sort\nweights = [12, 3, 25, 7, 18, 9, 1]\nprint(\"Before:\", weights)\n\nn = len(weights)\nfor i in range(n - 1):\n    for j in range(n - 2):\n        if weights[j] > weights[j + 1]:\n            weights[j] = weights[j + 1]\n            weights[j + 1] = weights[j]\n\nprint(\"After: \", weights)\nprint(\"Heaviest present:\", weights[-1], \"kg\")\n",
+  "extend_ideas": [
+   "Sort from heaviest to lightest instead, so the heaviest presents go in the bottom of the sleigh.",
+   "Add a swapped flag so the sort stops early if a whole pass makes no swaps. Print how many passes it needed.",
+   "Keep a second list of children's names and swap it at the same time, so each name stays with its present."
+  ]
  }
 ]

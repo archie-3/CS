@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Christmas: Naughty or Nice Checker · Computing Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;500&family=Chakra+Petch:wght@600;700&family=Oxanium:wght@600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="t-debug">
+<div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="../index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb"><a href="../debug.html">Year 10 › Python debug activities</a></span></div>
+<main class="shell">
+<a class="backlink" href="../debug.html">&larr; Back to Python debug activities</a>
+<div class="tags" style="margin-bottom:10px;">
+  <span class="tag debug">debug</span>
+  <span class="tag level">beginner</span>
+</div>
+<h1>Christmas: Naughty or Nice Checker</h1>
+<p style="max-width:60ch;">Santa&#x27;s checker should put scores of 50 or more on the Nice list, but it crashes, and the boundary is wrong too.</p>
+
+<div class="instructions"><div class="eyebrow">Instructions</div>Santa gives every child a behaviour score out of 100. A score of 50 or more puts them on the NICE list. Anything below 50 is NAUGHTY.
+
+Run the program and type a name and a score. It crashes! Read the error message at the bottom of the Shell: what type of error is it, and which line?
+
+Once it runs, test it properly with boundary data. Try 49, 50 and 51. Does 50 give the right answer?
+
+There are TWO bugs to find.</div>
+
+
+
+
+
+<div class="codepanel">
+  <div class="codebar">
+    <span>christmas-naughty-or-nice.py</span>
+    <div class="actions">
+      <button onclick="copyCode('src-christmas-naughty-or-nice', this)">Copy code</button>
+      <button onclick="downloadCode('src-christmas-naughty-or-nice', 'christmas-naughty-or-nice.py')">Download .py</button>
+    </div>
+  </div>
+  <pre><code class="language-python"># Santa&#x27;s Naughty or Nice checker
+# A behaviour score of 50 or more (out of 100) means NICE.
+name = input(&quot;Child&#x27;s name: &quot;)
+score = input(&quot;Behaviour score out of 100: &quot;)
+
+if score &gt; 50:
+    print(name, &quot;is on the NICE list!&quot;)
+else:
+    print(name, &quot;is on the NAUGHTY list!&quot;)
+</code></pre>
+</div>
+<textarea id="src-christmas-naughty-or-nice" style="position:absolute; left:-9999px; top:-9999px;" readonly># Santa&#x27;s Naughty or Nice checker
+# A behaviour score of 50 or more (out of 100) means NICE.
+name = input(&quot;Child&#x27;s name: &quot;)
+score = input(&quot;Behaviour score out of 100: &quot;)
+
+if score &gt; 50:
+    print(name, &quot;is on the NICE list!&quot;)
+else:
+    print(name, &quot;is on the NAUGHTY list!&quot;)
+</textarea>
+
+<div class="extendblock">
+  <div class="eyebrow">Once it's working, try this</div>
+  <ul><li>Validate the score: keep asking until it is between 0 and 100.</li>
+<li>Add a third band: 80 or more is &quot;VERY NICE - extra presents!&quot;. Think about the order of your if / elif / else.</li>
+<li>Check a whole class: use a loop to enter 5 children, then print how many are on each list.</li></ul>
+</div>
+
+</main>
+<footer>Debug it. Extend it. Make it yours, then run it in Thonny.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="../copy.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Christmas: Sleigh Weight Sorter · Computing Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;500&family=Chakra+Petch:wght@600;700&family=Oxanium:wght@600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="t-debug">
+<div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="../index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb"><a href="../debug.html">Year 10 › Python debug activities</a></span></div>
+<main class="shell">
+<a class="backlink" href="../debug.html">&larr; Back to Python debug activities</a>
+<div class="tags" style="margin-bottom:10px;">
+  <span class="tag debug">debug</span>
+  <span class="tag level">advanced</span>
+</div>
+<h1>Christmas: Sleigh Weight Sorter</h1>
+<p style="max-width:60ch;">A bubble sort should put the presents in order of weight, but numbers vanish and the list never ends up sorted.</p>
+
+<div class="instructions"><div class="eyebrow">Instructions</div>Before loading the sleigh, the elves sort the presents from lightest to heaviest using a bubble sort. The output should be: [1, 3, 7, 9, 12, 18, 25]
+
+Run the program. Compare the &quot;Before&quot; and &quot;After&quot; lists. Have any weights disappeared or been copied?
+
+There are TWO bugs. Fix the first one, then run it again: the second bug only shows up once the first one is fixed.
+
+Hint 1: look at how the two values are swapped. What is in weights[j] after the first line of the swap runs?
+Hint 2: which pair of items does the inner loop never compare?</div>
+
+
+
+
+
+<div class="codepanel">
+  <div class="codebar">
+    <span>christmas-sleigh-sorter.py</span>
+    <div class="actions">
+      <button onclick="copyCode('src-christmas-sleigh-sorter', this)">Copy code</button>
+      <button onclick="downloadCode('src-christmas-sleigh-sorter', 'christmas-sleigh-sorter.py')">Download .py</button>
+    </div>
+  </div>
+  <pre><code class="language-python"># Sort the present weights (kg) from lightest to heaviest with a bubble sort
+weights = [12, 3, 25, 7, 18, 9, 1]
+print(&quot;Before:&quot;, weights)
+
+n = len(weights)
+for i in range(n - 1):
+    for j in range(n - 2):
+        if weights[j] &gt; weights[j + 1]:
+            weights[j] = weights[j + 1]
+            weights[j + 1] = weights[j]
+
+print(&quot;After: &quot;, weights)
+print(&quot;Heaviest present:&quot;, weights[-1], &quot;kg&quot;)
+</code></pre>
+</div>
+<textarea id="src-christmas-sleigh-sorter" style="position:absolute; left:-9999px; top:-9999px;" readonly># Sort the present weights (kg) from lightest to heaviest with a bubble sort
+weights = [12, 3, 25, 7, 18, 9, 1]
+print(&quot;Before:&quot;, weights)
+
+n = len(weights)
+for i in range(n - 1):
+    for j in range(n - 2):
+        if weights[j] &gt; weights[j + 1]:
+            weights[j] = weights[j + 1]
+            weights[j + 1] = weights[j]
+
+print(&quot;After: &quot;, weights)
+print(&quot;Heaviest present:&quot;, weights[-1], &quot;kg&quot;)
+</textarea>
+
+<div class="extendblock">
+  <div class="eyebrow">Once it's working, try this</div>
+  <ul><li>Sort from heaviest to lightest instead, so the heaviest presents go in the bottom of the sleigh.</li>
+<li>Add a swapped flag so the sort stops early if a whole pass makes no swaps. Print how many passes it needed.</li>
+<li>Keep a second list of children&#x27;s names and swap it at the same time, so each name stays with its present.</li></ul>
+</div>
+
+</main>
+<footer>Debug it. Extend it. Make it yours, then run it in Thonny.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="../copy.js"></script>
+</body>
+</html>
