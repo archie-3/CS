@@ -61,7 +61,7 @@ TOPICS = {
 # ---------- Home page: year groups and their topics ----------
 # (label, href, swatch colour)
 YEARS = [
-    ("Year 7", [("Scratch", "y7-scratch-revision.html", "#f59e0b")]),
+    ("Year 7", [("Scratch", "y7-scratch-revision.html", "#f59e0b"), ("micro:bit & sensors", "y7-microbit-revision.html", "#0ea5e9")]),
     ("Year 8", [("micro:bit", "y8-microbit-revision.html", "#e5484d"), ("Networks & Cyber Security", "cyber.html", "#0b6f9a")]),
     ("Year 9", [("Python Turtle", "turtle.html", "linear-gradient(135deg,#d62828 50%,#1d4e9e 50%)"), ("What's inside a computer?", "hardware.html", "#1b7a52")]),
     ("Year 10", [("Key terms", "y10-key-terms-revision.html", "#7c4dcc"), ("Python debug activities", "debug.html", "#0e8f8a")]),

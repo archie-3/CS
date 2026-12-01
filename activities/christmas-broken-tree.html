@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Christmas: The Broken Tree · Computing Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;500&family=Chakra+Petch:wght@600;700&family=Oxanium:wght@600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="t-turtle">
+<div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="../index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb"><a href="../turtle.html">Year 9 › Python Turtle</a></span></div>
+<main class="shell">
+<a class="backlink" href="../turtle.html">&larr; Back to Python Turtle</a>
+<div class="tags" style="margin-bottom:10px;">
+  <span class="tag debug">debug</span>
+  <span class="tag level">beginner</span>
+</div>
+<h1>Christmas: The Broken Tree</h1>
+<p style="max-width:60ch;">The elves&#x27; Christmas tree program has two bugs. One triangle won&#x27;t join up and one won&#x27;t colour in properly.</p>
+
+<div class="instructions"><div class="eyebrow">Instructions</div>Run the program. It should draw a Christmas tree made of three green triangles stacked on top of each other, with a brown trunk. But the elves made TWO mistakes.
+
+Bug 1: one triangle doesn&#x27;t join up. Hint: to draw a triangle, the turtle turns 360 ÷ 3 = 120 degrees at each corner. Find the triangle that turns the wrong amount.
+
+Bug 2: one triangle isn&#x27;t coloured in properly, and the trunk looks strange too. Hint: every begin_fill() needs a matching end_fill(). Which triangle is missing one?
+
+Look at the target picture to see what the tree should look like.</div>
+
+
+
+<figure class="targetimg">
+  <div class="eyebrow">Your target picture</div>
+  <img src="../assets/xmas-tree-target.png" alt="Target picture for Christmas: The Broken Tree">
+</figure>
+
+<div class="codepanel">
+  <div class="codebar">
+    <span>christmas-broken-tree.py</span>
+    <div class="actions">
+      <button onclick="copyCode('src-christmas-broken-tree', this)">Copy code</button>
+      <button onclick="downloadCode('src-christmas-broken-tree', 'christmas-broken-tree.py')">Download .py</button>
+    </div>
+  </div>
+  <pre><code class="language-python">&#x27;&#x27;&#x27;Christmas: The Broken Tree
+The elves wrote this program to draw a Christmas tree,
+but there are TWO bugs hiding in it. Run it, look at the picture, then fix the code.&#x27;&#x27;&#x27;
+
+import turtle
+
+turtle.speed(0)
+turtle.hideturtle()
+
+# ---------- Bottom triangle ----------
+turtle.penup()
+turtle.goto(-120, -100)
+turtle.setheading(0)
+turtle.pendown()
+turtle.fillcolor(&quot;dark green&quot;)
+turtle.begin_fill()
+for i in range(3):
+    turtle.forward(240)
+    turtle.left(120)
+turtle.end_fill()
+
+# ---------- Middle triangle ----------
+turtle.penup()
+turtle.goto(-95, -10)
+turtle.setheading(0)
+turtle.pendown()
+turtle.fillcolor(&quot;green&quot;)
+turtle.begin_fill()
+for i in range(3):
+    turtle.forward(190)
+    turtle.left(100)
+turtle.end_fill()
+
+# ---------- Top triangle ----------
+turtle.penup()
+turtle.goto(-70, 70)
+turtle.setheading(0)
+turtle.pendown()
+turtle.fillcolor(&quot;forest green&quot;)
+turtle.begin_fill()
+for i in range(3):
+    turtle.forward(140)
+    turtle.left(120)
+
+
+# ---------- Trunk ----------
+turtle.penup()
+turtle.goto(-20, -100)
+turtle.setheading(0)
+turtle.pendown()
+turtle.fillcolor(&quot;saddle brown&quot;)
+turtle.begin_fill()
+for i in range(4):
+    turtle.forward(40)
+    turtle.right(90)
+turtle.end_fill()
+
+turtle.done()
+</code></pre>
+</div>
+<textarea id="src-christmas-broken-tree" style="position:absolute; left:-9999px; top:-9999px;" readonly>&#x27;&#x27;&#x27;Christmas: The Broken Tree
+The elves wrote this program to draw a Christmas tree,
+but there are TWO bugs hiding in it. Run it, look at the picture, then fix the code.&#x27;&#x27;&#x27;
+
+import turtle
+
+turtle.speed(0)
+turtle.hideturtle()
+
+# ---------- Bottom triangle ----------
+turtle.penup()
+turtle.goto(-120, -100)
+turtle.setheading(0)
+turtle.pendown()
+turtle.fillcolor(&quot;dark green&quot;)
+turtle.begin_fill()
+for i in range(3):
+    turtle.forward(240)
+    turtle.left(120)
+turtle.end_fill()
+
+# ---------- Middle triangle ----------
+turtle.penup()
+turtle.goto(-95, -10)
+turtle.setheading(0)
+turtle.pendown()
+turtle.fillcolor(&quot;green&quot;)
+turtle.begin_fill()
+for i in range(3):
+    turtle.forward(190)
+    turtle.left(100)
+turtle.end_fill()
+
+# ---------- Top triangle ----------
+turtle.penup()
+turtle.goto(-70, 70)
+turtle.setheading(0)
+turtle.pendown()
+turtle.fillcolor(&quot;forest green&quot;)
+turtle.begin_fill()
+for i in range(3):
+    turtle.forward(140)
+    turtle.left(120)
+
+
+# ---------- Trunk ----------
+turtle.penup()
+turtle.goto(-20, -100)
+turtle.setheading(0)
+turtle.pendown()
+turtle.fillcolor(&quot;saddle brown&quot;)
+turtle.begin_fill()
+for i in range(4):
+    turtle.forward(40)
+    turtle.right(90)
+turtle.end_fill()
+
+turtle.done()
+</textarea>
+
+<div class="extendblock">
+  <div class="eyebrow">Once it's debugged &mdash; extension tasks</div>
+  <p class="extend-lead">Work through these in order &mdash; each tier builds on the last.</p>
+  <div class="tiers"><div class="tier tier-bronze">
+  <div class="tier-badge">Bronze</div>
+  <ul><li>Fix both bugs so your tree matches the target picture.</li></ul>
+</div><div class="tier tier-silver">
+  <div class="tier-badge">Silver</div>
+  <ul><li>Change the greens to your own colours.</li>
+<li>Add a red pot under the trunk: a filled rectangle 80 wide and 40 tall.</li></ul>
+</div><div class="tier tier-gold">
+  <div class="tier-badge">Gold</div>
+  <ul><li>Add a fourth, smaller triangle at the very top. Which numbers do you need for goto and forward?</li></ul>
+</div></div>
+</div>
+
+</main>
+<footer>Debug it. Extend it. Make it yours, then run it in Thonny.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="../copy.js"></script>
+</body>
+</html>

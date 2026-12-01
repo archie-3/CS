@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Christmas: Turtle Christmas Card · Computing Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;500&family=Chakra+Petch:wght@600;700&family=Oxanium:wght@600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="t-turtle">
+<div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="../index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb"><a href="../turtle.html">Year 9 › Python Turtle</a></span></div>
+<main class="shell">
+<a class="backlink" href="../turtle.html">&larr; Back to Python Turtle</a>
+<div class="tags" style="margin-bottom:10px;">
+  <span class="tag extend">extend</span>
+  <span class="tag level">advanced</span>
+</div>
+<h1>Christmas: Turtle Christmas Card</h1>
+<p style="max-width:60ch;">Turn your decorated tree into a Christmas card with a night sky, falling snow, snowy ground and a greeting.</p>
+
+<div class="instructions"><div class="eyebrow">Instructions</div>Your tree, star and baubles are drawn for you. Follow the steps in the comments to turn it into a Christmas card.
+
+Step 1: Change the background to a night sky.
+Step 2: Use a loop and random to draw 150 snowflakes (white dots) in random places.
+Step 3: Draw a white filled rectangle along the bottom for snow on the ground.
+Step 4: Write a greeting with turtle.write.
+
+Commands you need:
+turtle.bgcolor(&quot;midnight blue&quot;)  ·  change the background colour
+random.randint(-250, 250)  ·  a random whole number
+turtle.dot(5, &quot;white&quot;)  ·  draw a snowflake
+turtle.begin_fill() … turtle.end_fill()  ·  colour in a shape
+turtle.write(&quot;Merry Christmas!&quot;, align=&quot;center&quot;, font=(&quot;Arial&quot;, 28, &quot;bold&quot;))  ·  write text
+
+Tip: things drawn later go ON TOP. If the snow covers your tree, move your snow code above the tree code.
+
+When it&#x27;s finished, take a screenshot of your card for your portfolio.</div>
+
+
+
+<figure class="targetimg">
+  <div class="eyebrow">Your target picture</div>
+  <img src="../assets/xmas-card-target.png" alt="Target picture for Christmas: Turtle Christmas Card">
+</figure>
+
+<div class="codepanel">
+  <div class="codebar">
+    <span>christmas-card.py</span>
+    <div class="actions">
+      <button onclick="copyCode('src-christmas-card', this)">Copy code</button>
+      <button onclick="downloadCode('src-christmas-card', 'christmas-card.py')">Download .py</button>
+    </div>
+  </div>
+  <pre><code class="language-python">&#x27;&#x27;&#x27;Christmas: Turtle Christmas Card
+Your decorated tree is drawn for you.
+Turn it into a Christmas card: night sky, falling snow, snowy ground and a greeting.
+Look at the target picture on the activity page.&#x27;&#x27;&#x27;
+
+import turtle
+import random
+
+turtle.speed(0)
+turtle.hideturtle()
+
+turtle.setup(520, 520)
+
+# ---------- The tree, star and baubles (done for you) ----------
+# ---------- Bottom triangle ----------
+turtle.penup()
+turtle.goto(-120, -100)
+turtle.setheading(0)
+turtle.pendown()
+turtle.fillcolor(&quot;dark green&quot;)
+turtle.begin_fill()
+for i in range(3):
+    turtle.forward(240)
+    turtle.left(120)
+turtle.end_fill()
+
+# ---------- Middle triangle ----------
+turtle.penup()
+turtle.goto(-95, -10)
+turtle.setheading(0)
+turtle.pendown()
+turtle.fillcolor(&quot;green&quot;)
+turtle.begin_fill()
+for i in range(3):
+    turtle.forward(190)
+    turtle.left(120)
+turtle.end_fill()
+
+# ---------- Top triangle ----------
+turtle.penup()
+turtle.goto(-70, 70)
+turtle.setheading(0)
+turtle.pendown()
+turtle.fillcolor(&quot;forest green&quot;)
+turtle.begin_fill()
+for i in range(3):
+    turtle.forward(140)
+    turtle.left(120)
+turtle.end_fill()
+
+# ---------- Trunk ----------
+turtle.penup()
+turtle.goto(-20, -100)
+turtle.setheading(0)
+turtle.pendown()
+turtle.fillcolor(&quot;saddle brown&quot;)
+turtle.begin_fill()
+for i in range(4):
+    turtle.forward(40)
+    turtle.right(90)
+turtle.end_fill()
+# ---------- STEP 1: gold star on top ----------
+# A 5-pointed star is a loop: repeat 5 times -&gt; forward(60), right(144)
+turtle.penup()
+turtle.goto(-30, 215)
+turtle.setheading(0)
+turtle.pendown()
+turtle.pencolor(&quot;gold&quot;)
+turtle.fillcolor(&quot;gold&quot;)
+turtle.begin_fill()
+for i in range(5):
+    turtle.forward(60)
+    turtle.right(144)
+turtle.end_fill()
+turtle.pencolor(&quot;black&quot;)
+# ---------- STEP 2 and 3: baubles ----------
+colours = [&quot;red&quot;, &quot;gold&quot;, &quot;blue&quot;, &quot;purple&quot;, &quot;silver&quot;, &quot;orange&quot;]
+turtle.penup()
+for i in range(15):
+    x = random.randint(-60, 60)
+    y = random.randint(-80, 120)
+    turtle.goto(x, y)
+    turtle.dot(15, random.choice(colours))
+
+# ---------- STEP 1: night sky ----------
+# Change the background colour. Try &quot;midnight blue&quot; or &quot;dark slate blue&quot;.
+# turtle.bgcolor(&quot;   &quot;)
+
+
+# ---------- STEP 2: falling snow ----------
+# Write a loop that draws 150 white dots in random places.
+# x can be from -250 to 250, y can be from -250 to 250.
+# Use turtle.penup(), turtle.goto(x, y) and turtle.dot(size, &quot;white&quot;)
+# Make the size random too: random.randint(3, 8)
+
+
+# ---------- STEP 3: snow on the ground ----------
+# Draw a white filled rectangle along the bottom of the window.
+# Start at (-250, -160), width 500, height 90.
+
+
+# ---------- STEP 4: your greeting ----------
+# turtle.write writes text on the screen. Move to (0, -230) first.
+# turtle.pencolor(&quot;red&quot;)
+# turtle.write(&quot;Merry Christmas!&quot;, align=&quot;center&quot;, font=(&quot;Arial&quot;, 28, &quot;bold&quot;))
+
+turtle.done()
+</code></pre>
+</div>
+<textarea id="src-christmas-card" style="position:absolute; left:-9999px; top:-9999px;" readonly>&#x27;&#x27;&#x27;Christmas: Turtle Christmas Card
+Your decorated tree is drawn for you.
+Turn it into a Christmas card: night sky, falling snow, snowy ground and a greeting.
+Look at the target picture on the activity page.&#x27;&#x27;&#x27;
+
+import turtle
+import random
+
+turtle.speed(0)
+turtle.hideturtle()
+
+turtle.setup(520, 520)
+
+# ---------- The tree, star and baubles (done for you) ----------
+# ---------- Bottom triangle ----------
+turtle.penup()
+turtle.goto(-120, -100)
+turtle.setheading(0)
+turtle.pendown()
+turtle.fillcolor(&quot;dark green&quot;)
+turtle.begin_fill()
+for i in range(3):
+    turtle.forward(240)
+    turtle.left(120)
+turtle.end_fill()
+
+# ---------- Middle triangle ----------
+turtle.penup()
+turtle.goto(-95, -10)
+turtle.setheading(0)
+turtle.pendown()
+turtle.fillcolor(&quot;green&quot;)
+turtle.begin_fill()
+for i in range(3):
+    turtle.forward(190)
+    turtle.left(120)
+turtle.end_fill()
+
+# ---------- Top triangle ----------
+turtle.penup()
+turtle.goto(-70, 70)
+turtle.setheading(0)
+turtle.pendown()
+turtle.fillcolor(&quot;forest green&quot;)
+turtle.begin_fill()
+for i in range(3):
+    turtle.forward(140)
+    turtle.left(120)
+turtle.end_fill()
+
+# ---------- Trunk ----------
+turtle.penup()
+turtle.goto(-20, -100)
+turtle.setheading(0)
+turtle.pendown()
+turtle.fillcolor(&quot;saddle brown&quot;)
+turtle.begin_fill()
+for i in range(4):
+    turtle.forward(40)
+    turtle.right(90)
+turtle.end_fill()
+# ---------- STEP 1: gold star on top ----------
+# A 5-pointed star is a loop: repeat 5 times -&gt; forward(60), right(144)
+turtle.penup()
+turtle.goto(-30, 215)
+turtle.setheading(0)
+turtle.pendown()
+turtle.pencolor(&quot;gold&quot;)
+turtle.fillcolor(&quot;gold&quot;)
+turtle.begin_fill()
+for i in range(5):
+    turtle.forward(60)
+    turtle.right(144)
+turtle.end_fill()
+turtle.pencolor(&quot;black&quot;)
+# ---------- STEP 2 and 3: baubles ----------
+colours = [&quot;red&quot;, &quot;gold&quot;, &quot;blue&quot;, &quot;purple&quot;, &quot;silver&quot;, &quot;orange&quot;]
+turtle.penup()
+for i in range(15):
+    x = random.randint(-60, 60)
+    y = random.randint(-80, 120)
+    turtle.goto(x, y)
+    turtle.dot(15, random.choice(colours))
+
+# ---------- STEP 1: night sky ----------
+# Change the background colour. Try &quot;midnight blue&quot; or &quot;dark slate blue&quot;.
+# turtle.bgcolor(&quot;   &quot;)
+
+
+# ---------- STEP 2: falling snow ----------
+# Write a loop that draws 150 white dots in random places.
+# x can be from -250 to 250, y can be from -250 to 250.
+# Use turtle.penup(), turtle.goto(x, y) and turtle.dot(size, &quot;white&quot;)
+# Make the size random too: random.randint(3, 8)
+
+
+# ---------- STEP 3: snow on the ground ----------
+# Draw a white filled rectangle along the bottom of the window.
+# Start at (-250, -160), width 500, height 90.
+
+
+# ---------- STEP 4: your greeting ----------
+# turtle.write writes text on the screen. Move to (0, -230) first.
+# turtle.pencolor(&quot;red&quot;)
+# turtle.write(&quot;Merry Christmas!&quot;, align=&quot;center&quot;, font=(&quot;Arial&quot;, 28, &quot;bold&quot;))
+
+turtle.done()
+</textarea>
+
+<div class="extendblock">
+  <div class="eyebrow">Once it's debugged &mdash; extension tasks</div>
+  <p class="extend-lead">Work through these in order &mdash; each tier builds on the last.</p>
+  <div class="tiers"><div class="tier tier-bronze">
+  <div class="tier-badge">Bronze</div>
+  <ul><li>Complete steps 1 to 4 so your card looks like the target.</li></ul>
+</div><div class="tier tier-silver">
+  <div class="tier-badge">Silver</div>
+  <ul><li>Add your name under the greeting in a smaller font.</li>
+<li>Add a moon: a big pale yellow dot in the sky.</li></ul>
+</div><div class="tier tier-gold">
+  <div class="tier-badge">Gold</div>
+  <ul><li>Add a second, smaller tree. Can you use variables for the x and y position so you only change two numbers to move it?</li></ul>
+</div></div>
+</div>
+
+</main>
+<footer>Debug it. Extend it. Make it yours, then run it in Thonny.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="../copy.js"></script>
+</body>
+</html>

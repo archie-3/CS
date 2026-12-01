@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Christmas: Reindeer Race · Computing Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;500&family=Chakra+Petch:wght@600;700&family=Oxanium:wght@600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="t-turtle">
+<div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="../index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb"><a href="../turtle.html">Year 9 › Python Turtle</a></span></div>
+<main class="shell">
+<a class="backlink" href="../turtle.html">&larr; Back to Python Turtle</a>
+<div class="tags" style="margin-bottom:10px;">
+  <span class="tag extend">extend</span>
+  <span class="tag level">advanced</span>
+</div>
+<h1>Christmas: Reindeer Race</h1>
+<p style="max-width:60ch;">A Christmas remix of Turtle Race. Add the start and finish lines, four reindeer (Rudolph is red!) and the race logic.</p>
+
+<div class="instructions"><div class="eyebrow">Instructions</div>This is the Turtle Race with a Christmas twist. The title already displays. Following the comments in order, extend the program to:
+1. Draw a start line (x = -200) and a finish line (x = 200).
+2. Add 4 reindeer turtles. Make Rudolph red and the others brown, lined up at the start line.
+3. Write a loop where, each time through, every reindeer moves forward a random number of steps between 1 and 8.
+4. Add an if statement that checks whether a reindeer has reached the finish line. If so, write who won and stop the race.
+
+Tip: a reindeer&#x27;s x position is reindeer.xcor()</div>
+
+
+
+<figure class="targetimg">
+  <div class="eyebrow">Your target picture</div>
+  <img src="../assets/xmas-race-target.png" alt="Target picture for Christmas: Reindeer Race">
+</figure>
+
+<div class="codepanel">
+  <div class="codebar">
+    <span>christmas-reindeer-race.py</span>
+    <div class="actions">
+      <button onclick="copyCode('src-christmas-reindeer-race', this)">Copy code</button>
+      <button onclick="downloadCode('src-christmas-reindeer-race', 'christmas-reindeer-race.py')">Download .py</button>
+    </div>
+  </div>
+  <pre><code class="language-python">#Python Reindeer Race
+import turtle
+import random
+
+#this code sets a snowy background &amp; writes the title
+myPen = turtle.Turtle()
+turtle.Screen().bgcolor(&quot;white&quot;)
+myPen.hideturtle()
+myPen.speed(10)
+myPen.penup()
+myPen.goto(0, 160)
+myPen.color(&quot;red&quot;)
+myPen.write(&quot;Reindeer Race!&quot;, align=&#x27;center&#x27;, font=(&quot;Arial&quot;, 24, &quot;bold&quot;))
+
+#insert the code to draw the start line below (x = -200)
+
+
+
+
+#insert the code to draw the finish line below (x = 200)
+
+
+
+
+#insert the code to add 4 reindeer below
+#Use .shape(&quot;turtle&quot;) and .color(&quot;saddle brown&quot;). Rudolph is red!
+#Line them up at the start line, one above the other.
+
+
+
+
+
+
+
+#Let&#x27;s start the race! Insert a loop so that each time it runs,
+#every reindeer moves forward a random number of steps between 1 and 8
+
+
+
+  #insert an if statement below so that when a reindeer reaches the finish line
+  #it is declared the winner and the race stops
+</code></pre>
+</div>
+<textarea id="src-christmas-reindeer-race" style="position:absolute; left:-9999px; top:-9999px;" readonly>#Python Reindeer Race
+import turtle
+import random
+
+#this code sets a snowy background &amp; writes the title
+myPen = turtle.Turtle()
+turtle.Screen().bgcolor(&quot;white&quot;)
+myPen.hideturtle()
+myPen.speed(10)
+myPen.penup()
+myPen.goto(0, 160)
+myPen.color(&quot;red&quot;)
+myPen.write(&quot;Reindeer Race!&quot;, align=&#x27;center&#x27;, font=(&quot;Arial&quot;, 24, &quot;bold&quot;))
+
+#insert the code to draw the start line below (x = -200)
+
+
+
+
+#insert the code to draw the finish line below (x = 200)
+
+
+
+
+#insert the code to add 4 reindeer below
+#Use .shape(&quot;turtle&quot;) and .color(&quot;saddle brown&quot;). Rudolph is red!
+#Line them up at the start line, one above the other.
+
+
+
+
+
+
+
+#Let&#x27;s start the race! Insert a loop so that each time it runs,
+#every reindeer moves forward a random number of steps between 1 and 8
+
+
+
+  #insert an if statement below so that when a reindeer reaches the finish line
+  #it is declared the winner and the race stops
+</textarea>
+
+<div class="extendblock">
+  <div class="eyebrow">Once it's debugged &mdash; extension tasks</div>
+  <p class="extend-lead">Work through these in order &mdash; each tier builds on the last.</p>
+  <div class="tiers"><div class="tier tier-bronze">
+  <div class="tier-badge">Bronze</div>
+  <ul><li>Draw the lines and add the 4 reindeer.</li>
+<li>Make the race run and stop when one reindeer wins.</li></ul>
+</div><div class="tier tier-silver">
+  <div class="tier-badge">Silver</div>
+  <ul><li>Write the winner&#x27;s name on the screen with turtle.write.</li>
+<li>Ask the user to guess the winner with input() before the race, and tell them if they were right.</li></ul>
+</div><div class="tier tier-gold">
+  <div class="tier-badge">Gold</div>
+  <ul><li>Put the reindeer in a list and use a for loop to move them all, so you could add 9 reindeer easily.</li></ul>
+</div></div>
+</div>
+
+</main>
+<footer>Debug it. Extend it. Make it yours, then run it in Thonny.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="../copy.js"></script>
+</body>
+</html>

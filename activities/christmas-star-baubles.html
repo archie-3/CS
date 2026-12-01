@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Christmas: Star and Baubles · Computing Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;500&family=Chakra+Petch:wght@600;700&family=Oxanium:wght@600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="t-turtle">
+<div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="../index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb"><a href="../turtle.html">Year 9 › Python Turtle</a></span></div>
+<main class="shell">
+<a class="backlink" href="../turtle.html">&larr; Back to Python Turtle</a>
+<div class="tags" style="margin-bottom:10px;">
+  <span class="tag extend">extend</span>
+  <span class="tag level">intermediate</span>
+</div>
+<h1>Christmas: Star and Baubles</h1>
+<p style="max-width:60ch;">Use a for loop to put a 5-pointed gold star on the tree, then use random to hang baubles all over it.</p>
+
+<div class="instructions"><div class="eyebrow">Instructions</div>The tree is already drawn for you. Follow the steps in the comments.
+
+Step 1: Finish the loop for the gold star. A 5-pointed star repeats forward and turn 5 times, turning 144 degrees each time.
+Step 2: One bauble is done for you. Copy it to add 4 more in different places and colours.
+Step 3: Finish the loop that adds 15 random baubles. Choose a y range that keeps them on the tree, and pick a random colour from the list.
+
+Commands you need:
+import random  ·  load the random commands
+for i in range(5):  ·  repeat the indented code 5 times
+turtle.right(144)  ·  turn right 144 degrees
+turtle.dot(20, &quot;red&quot;)  ·  draw a filled circle, size 20
+random.randint(-60, 60)  ·  a random whole number from -60 to 60
+random.choice(colours)  ·  pick a random item from the list
+
+Tip: if a bauble lands off the tree, make your x or y range smaller.</div>
+
+
+
+<figure class="targetimg">
+  <div class="eyebrow">Your target picture</div>
+  <img src="../assets/xmas-baubles-target.png" alt="Target picture for Christmas: Star and Baubles">
+</figure>
+
+<div class="codepanel">
+  <div class="codebar">
+    <span>christmas-star-baubles.py</span>
+    <div class="actions">
+      <button onclick="copyCode('src-christmas-star-baubles', this)">Copy code</button>
+      <button onclick="downloadCode('src-christmas-star-baubles', 'christmas-star-baubles.py')">Download .py</button>
+    </div>
+  </div>
+  <pre><code class="language-python">&#x27;&#x27;&#x27;Christmas: Star and Baubles
+The tree is already drawn for you.
+Add a gold star on top, then decorate the tree with baubles.
+Look at the target picture on the activity page.&#x27;&#x27;&#x27;
+
+import turtle
+import random
+
+turtle.speed(0)
+turtle.hideturtle()
+
+# ---------- The tree (done for you) ----------
+# ---------- Bottom triangle ----------
+turtle.penup()
+turtle.goto(-120, -100)
+turtle.setheading(0)
+turtle.pendown()
+turtle.fillcolor(&quot;dark green&quot;)
+turtle.begin_fill()
+for i in range(3):
+    turtle.forward(240)
+    turtle.left(120)
+turtle.end_fill()
+
+# ---------- Middle triangle ----------
+turtle.penup()
+turtle.goto(-95, -10)
+turtle.setheading(0)
+turtle.pendown()
+turtle.fillcolor(&quot;green&quot;)
+turtle.begin_fill()
+for i in range(3):
+    turtle.forward(190)
+    turtle.left(120)
+turtle.end_fill()
+
+# ---------- Top triangle ----------
+turtle.penup()
+turtle.goto(-70, 70)
+turtle.setheading(0)
+turtle.pendown()
+turtle.fillcolor(&quot;forest green&quot;)
+turtle.begin_fill()
+for i in range(3):
+    turtle.forward(140)
+    turtle.left(120)
+turtle.end_fill()
+
+# ---------- Trunk ----------
+turtle.penup()
+turtle.goto(-20, -100)
+turtle.setheading(0)
+turtle.pendown()
+turtle.fillcolor(&quot;saddle brown&quot;)
+turtle.begin_fill()
+for i in range(4):
+    turtle.forward(40)
+    turtle.right(90)
+turtle.end_fill()
+
+# ---------- STEP 1: gold star on top ----------
+# A 5-pointed star is a loop: repeat 5 times -&gt; forward(60), right(144)
+# Finish the loop below. (Remember the 12-pointed star? Same idea, different numbers.)
+turtle.penup()
+turtle.goto(-30, 215)
+turtle.setheading(0)
+turtle.pendown()
+turtle.pencolor(&quot;gold&quot;)
+turtle.fillcolor(&quot;gold&quot;)
+turtle.begin_fill()
+for i in range(2):          # change this: how many points does the star need?
+    turtle.forward(60)
+    turtle.right(90)        # change this: how many degrees?
+turtle.end_fill()
+turtle.pencolor(&quot;black&quot;)
+
+# ---------- STEP 2: baubles ----------
+# One bauble is done for you. turtle.dot(size, colour) draws a filled circle.
+turtle.penup()
+turtle.goto(-40, -40)
+turtle.dot(20, &quot;red&quot;)
+
+# Copy the 2 lines above to add 4 more baubles in different places and colours.
+
+
+# ---------- STEP 3: random baubles with a loop ----------
+# This loop adds 15 baubles in random places, but some land OFF the tree
+# and they are all red. Fix the y range, then use random.choice(colours).
+colours = [&quot;red&quot;, &quot;gold&quot;, &quot;blue&quot;, &quot;purple&quot;, &quot;silver&quot;, &quot;orange&quot;]
+for i in range(15):
+    x = random.randint(-60, 60)
+    y = random.randint(-200, 200)    # change this range so baubles stay on the tree
+    turtle.goto(x, y)
+    turtle.dot(15, &quot;red&quot;)            # change &quot;red&quot; to a random colour from the list
+
+turtle.done()
+</code></pre>
+</div>
+<textarea id="src-christmas-star-baubles" style="position:absolute; left:-9999px; top:-9999px;" readonly>&#x27;&#x27;&#x27;Christmas: Star and Baubles
+The tree is already drawn for you.
+Add a gold star on top, then decorate the tree with baubles.
+Look at the target picture on the activity page.&#x27;&#x27;&#x27;
+
+import turtle
+import random
+
+turtle.speed(0)
+turtle.hideturtle()
+
+# ---------- The tree (done for you) ----------
+# ---------- Bottom triangle ----------
+turtle.penup()
+turtle.goto(-120, -100)
+turtle.setheading(0)
+turtle.pendown()
+turtle.fillcolor(&quot;dark green&quot;)
+turtle.begin_fill()
+for i in range(3):
+    turtle.forward(240)
+    turtle.left(120)
+turtle.end_fill()
+
+# ---------- Middle triangle ----------
+turtle.penup()
+turtle.goto(-95, -10)
+turtle.setheading(0)
+turtle.pendown()
+turtle.fillcolor(&quot;green&quot;)
+turtle.begin_fill()
+for i in range(3):
+    turtle.forward(190)
+    turtle.left(120)
+turtle.end_fill()
+
+# ---------- Top triangle ----------
+turtle.penup()
+turtle.goto(-70, 70)
+turtle.setheading(0)
+turtle.pendown()
+turtle.fillcolor(&quot;forest green&quot;)
+turtle.begin_fill()
+for i in range(3):
+    turtle.forward(140)
+    turtle.left(120)
+turtle.end_fill()
+
+# ---------- Trunk ----------
+turtle.penup()
+turtle.goto(-20, -100)
+turtle.setheading(0)
+turtle.pendown()
+turtle.fillcolor(&quot;saddle brown&quot;)
+turtle.begin_fill()
+for i in range(4):
+    turtle.forward(40)
+    turtle.right(90)
+turtle.end_fill()
+
+# ---------- STEP 1: gold star on top ----------
+# A 5-pointed star is a loop: repeat 5 times -&gt; forward(60), right(144)
+# Finish the loop below. (Remember the 12-pointed star? Same idea, different numbers.)
+turtle.penup()
+turtle.goto(-30, 215)
+turtle.setheading(0)
+turtle.pendown()
+turtle.pencolor(&quot;gold&quot;)
+turtle.fillcolor(&quot;gold&quot;)
+turtle.begin_fill()
+for i in range(2):          # change this: how many points does the star need?
+    turtle.forward(60)
+    turtle.right(90)        # change this: how many degrees?
+turtle.end_fill()
+turtle.pencolor(&quot;black&quot;)
+
+# ---------- STEP 2: baubles ----------
+# One bauble is done for you. turtle.dot(size, colour) draws a filled circle.
+turtle.penup()
+turtle.goto(-40, -40)
+turtle.dot(20, &quot;red&quot;)
+
+# Copy the 2 lines above to add 4 more baubles in different places and colours.
+
+
+# ---------- STEP 3: random baubles with a loop ----------
+# This loop adds 15 baubles in random places, but some land OFF the tree
+# and they are all red. Fix the y range, then use random.choice(colours).
+colours = [&quot;red&quot;, &quot;gold&quot;, &quot;blue&quot;, &quot;purple&quot;, &quot;silver&quot;, &quot;orange&quot;]
+for i in range(15):
+    x = random.randint(-60, 60)
+    y = random.randint(-200, 200)    # change this range so baubles stay on the tree
+    turtle.goto(x, y)
+    turtle.dot(15, &quot;red&quot;)            # change &quot;red&quot; to a random colour from the list
+
+turtle.done()
+</textarea>
+
+<div class="extendblock">
+  <div class="eyebrow">Once it's debugged &mdash; extension tasks</div>
+  <p class="extend-lead">Work through these in order &mdash; each tier builds on the last.</p>
+  <div class="tiers"><div class="tier tier-bronze">
+  <div class="tier-badge">Bronze</div>
+  <ul><li>Finish the star loop so a gold star sits on top of the tree.</li>
+<li>Add 4 more baubles by copying the first one.</li></ul>
+</div><div class="tier tier-silver">
+  <div class="tier-badge">Silver</div>
+  <ul><li>Finish the random bauble loop.</li>
+<li>Add 2 new colours to the colours list.</li></ul>
+</div><div class="tier tier-gold">
+  <div class="tier-badge">Gold</div>
+  <ul><li>Make the bauble size random too.</li>
+<li>Baubles near the top of the tree should be closer together. Can you make the x range get smaller as y gets bigger? (Hint: the tree gets about 1 step narrower for every 2 steps up.)</li></ul>
+</div></div>
+</div>
+
+</main>
+<footer>Debug it. Extend it. Make it yours, then run it in Thonny.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="../copy.js"></script>
+</body>
+</html>

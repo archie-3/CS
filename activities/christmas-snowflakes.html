@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Christmas: Snowflake Factory · Computing Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;500&family=Chakra+Petch:wght@600;700&family=Oxanium:wght@600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="t-turtle">
+<div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="../index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb"><a href="../turtle.html">Year 9 › Python Turtle</a></span></div>
+<main class="shell">
+<a class="backlink" href="../turtle.html">&larr; Back to Python Turtle</a>
+<div class="tags" style="margin-bottom:10px;">
+  <span class="tag extend">extend</span>
+  <span class="tag level">advanced</span>
+</div>
+<h1>Christmas: Snowflake Factory</h1>
+<p style="max-width:60ch;">Use a function and a loop to draw a 6-armed snowflake, then a whole snowstorm. Gold: a Koch snowflake using recursion.</p>
+
+<div class="instructions"><div class="eyebrow">Instructions</div>The function arm(size) draws ONE arm of a snowflake and comes back to the middle.
+
+Step 1: The code only draws 2 arms. Change it into a for loop that calls arm(100) 6 times, turning 60 degrees each time (360 ÷ 6 = 60).
+Step 2: Make your own function called snowflake(size) that draws all 6 arms. Then use a loop to draw 10 snowflakes in random places with random sizes.
+
+Commands you need:
+def snowflake(size):  ·  make your own function
+snowflake(50)  ·  call your function
+turtle.penup(), turtle.goto(x, y), turtle.pendown()  ·  move without drawing
+random.randint(20, 60)  ·  a random size
+
+Gold challenge: the Koch snowflake. This shape is made of a line that is split into 4 smaller lines, and each of those is split again, and again. A function that calls itself is called recursion.
+
+def koch(length, level):
+    if level == 0:
+        turtle.forward(length)
+    else:
+        koch(length / 3, level - 1)
+        turtle.left(60)
+        koch(length / 3, level - 1)
+        turtle.right(120)
+        koch(length / 3, level - 1)
+        turtle.left(60)
+        koch(length / 3, level - 1)
+
+Call koch(300, 3) three times, turning right 120 degrees after each one. What happens when you change the level to 0, 1, 2 or 4?</div>
+
+
+
+<figure class="targetimg">
+  <div class="eyebrow">Your target picture</div>
+  <img src="../assets/xmas-snowflake-target.png" alt="Target picture for Christmas: Snowflake Factory">
+</figure>
+
+<div class="codepanel">
+  <div class="codebar">
+    <span>christmas-snowflakes.py</span>
+    <div class="actions">
+      <button onclick="copyCode('src-christmas-snowflakes', this)">Copy code</button>
+      <button onclick="downloadCode('src-christmas-snowflakes', 'christmas-snowflakes.py')">Download .py</button>
+    </div>
+  </div>
+  <pre><code class="language-python">&#x27;&#x27;&#x27;Christmas: Snowflake Factory
+A function draws ONE arm of a snowflake.
+Call it in a loop to make a whole snowflake, then make a snowstorm!&#x27;&#x27;&#x27;
+
+import turtle
+import random
+
+turtle.speed(0)
+turtle.hideturtle()
+turtle.bgcolor(&quot;light sky blue&quot;)
+turtle.pencolor(&quot;white&quot;)
+turtle.pensize(4)
+
+
+def arm(size):
+    # draws one arm of a snowflake, then comes back to the middle
+    turtle.forward(size)
+    # the little V at the end of the arm
+    turtle.left(45)
+    turtle.forward(size / 3)
+    turtle.backward(size / 3)
+    turtle.right(90)
+    turtle.forward(size / 3)
+    turtle.backward(size / 3)
+    turtle.left(45)
+    turtle.backward(size)
+
+
+# ---------- STEP 1: one snowflake ----------
+# This only draws 2 arms. A snowflake has 6 arms.
+# Change it to a loop that calls arm() 6 times and turns 360 / 6 = 60 degrees each time.
+arm(100)
+turtle.right(60)
+arm(100)
+
+
+# ---------- STEP 2: a snowstorm ----------
+# Make your own function called snowflake(size) that draws all 6 arms.
+# Then use a loop to draw 10 snowflakes in random places with random sizes.
+# Remember turtle.penup(), turtle.goto(x, y), turtle.pendown()
+
+
+turtle.done()
+</code></pre>
+</div>
+<textarea id="src-christmas-snowflakes" style="position:absolute; left:-9999px; top:-9999px;" readonly>&#x27;&#x27;&#x27;Christmas: Snowflake Factory
+A function draws ONE arm of a snowflake.
+Call it in a loop to make a whole snowflake, then make a snowstorm!&#x27;&#x27;&#x27;
+
+import turtle
+import random
+
+turtle.speed(0)
+turtle.hideturtle()
+turtle.bgcolor(&quot;light sky blue&quot;)
+turtle.pencolor(&quot;white&quot;)
+turtle.pensize(4)
+
+
+def arm(size):
+    # draws one arm of a snowflake, then comes back to the middle
+    turtle.forward(size)
+    # the little V at the end of the arm
+    turtle.left(45)
+    turtle.forward(size / 3)
+    turtle.backward(size / 3)
+    turtle.right(90)
+    turtle.forward(size / 3)
+    turtle.backward(size / 3)
+    turtle.left(45)
+    turtle.backward(size)
+
+
+# ---------- STEP 1: one snowflake ----------
+# This only draws 2 arms. A snowflake has 6 arms.
+# Change it to a loop that calls arm() 6 times and turns 360 / 6 = 60 degrees each time.
+arm(100)
+turtle.right(60)
+arm(100)
+
+
+# ---------- STEP 2: a snowstorm ----------
+# Make your own function called snowflake(size) that draws all 6 arms.
+# Then use a loop to draw 10 snowflakes in random places with random sizes.
+# Remember turtle.penup(), turtle.goto(x, y), turtle.pendown()
+
+
+turtle.done()
+</textarea>
+
+<div class="extendblock">
+  <div class="eyebrow">Once it's debugged &mdash; extension tasks</div>
+  <p class="extend-lead">Work through these in order &mdash; each tier builds on the last.</p>
+  <div class="tiers"><div class="tier tier-bronze">
+  <div class="tier-badge">Bronze</div>
+  <ul><li>Use a loop to draw one snowflake with 6 arms.</li></ul>
+</div><div class="tier tier-silver">
+  <div class="tier-badge">Silver</div>
+  <ul><li>Make a snowflake(size) function.</li>
+<li>Draw a snowstorm of 10 snowflakes in random places and sizes.</li></ul>
+</div><div class="tier tier-gold">
+  <div class="tier-badge">Gold</div>
+  <ul><li>Draw a Koch snowflake using the koch function in the instructions.</li>
+<li>Fill it in white and try different levels.</li></ul>
+</div></div>
+</div>
+
+</main>
+<footer>Debug it. Extend it. Make it yours, then run it in Thonny.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="../copy.js"></script>
+</body>
+</html>

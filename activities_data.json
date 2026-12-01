@@ -105,6 +105,170 @@
   "category": "turtle"
  },
  {
+  "slug": "christmas-broken-tree",
+  "title": "Christmas: The Broken Tree",
+  "kind": "debug",
+  "level": "beginner",
+  "summary": "The elves' Christmas tree program has two bugs. One triangle won't join up and one won't colour in properly.",
+  "instructions": "Run the program. It should draw a Christmas tree made of three green triangles stacked on top of each other, with a brown trunk. But the elves made TWO mistakes.\n\nBug 1: one triangle doesn't join up. Hint: to draw a triangle, the turtle turns 360 ÷ 3 = 120 degrees at each corner. Find the triangle that turns the wrong amount.\n\nBug 2: one triangle isn't coloured in properly, and the trunk looks strange too. Hint: every begin_fill() needs a matching end_fill(). Which triangle is missing one?\n\nLook at the target picture to see what the tree should look like.",
+  "starter_code": "'''Christmas: The Broken Tree\nThe elves wrote this program to draw a Christmas tree,\nbut there are TWO bugs hiding in it. Run it, look at the picture, then fix the code.'''\n\nimport turtle\n\nturtle.speed(0)\nturtle.hideturtle()\n\n# ---------- Bottom triangle ----------\nturtle.penup()\nturtle.goto(-120, -100)\nturtle.setheading(0)\nturtle.pendown()\nturtle.fillcolor(\"dark green\")\nturtle.begin_fill()\nfor i in range(3):\n    turtle.forward(240)\n    turtle.left(120)\nturtle.end_fill()\n\n# ---------- Middle triangle ----------\nturtle.penup()\nturtle.goto(-95, -10)\nturtle.setheading(0)\nturtle.pendown()\nturtle.fillcolor(\"green\")\nturtle.begin_fill()\nfor i in range(3):\n    turtle.forward(190)\n    turtle.left(100)\nturtle.end_fill()\n\n# ---------- Top triangle ----------\nturtle.penup()\nturtle.goto(-70, 70)\nturtle.setheading(0)\nturtle.pendown()\nturtle.fillcolor(\"forest green\")\nturtle.begin_fill()\nfor i in range(3):\n    turtle.forward(140)\n    turtle.left(120)\n\n\n# ---------- Trunk ----------\nturtle.penup()\nturtle.goto(-20, -100)\nturtle.setheading(0)\nturtle.pendown()\nturtle.fillcolor(\"saddle brown\")\nturtle.begin_fill()\nfor i in range(4):\n    turtle.forward(40)\n    turtle.right(90)\nturtle.end_fill()\n\nturtle.done()\n",
+  "target_image": "xmas-tree-target.png",
+  "category": "turtle",
+  "extend_tiers": [
+   {
+    "tier": "Bronze",
+    "tasks": [
+     "Fix both bugs so your tree matches the target picture."
+    ]
+   },
+   {
+    "tier": "Silver",
+    "tasks": [
+     "Change the greens to your own colours.",
+     "Add a red pot under the trunk: a filled rectangle 80 wide and 40 tall."
+    ]
+   },
+   {
+    "tier": "Gold",
+    "tasks": [
+     "Add a fourth, smaller triangle at the very top. Which numbers do you need for goto and forward?"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "christmas-star-baubles",
+  "title": "Christmas: Star and Baubles",
+  "kind": "extend",
+  "level": "intermediate",
+  "summary": "Use a for loop to put a 5-pointed gold star on the tree, then use random to hang baubles all over it.",
+  "instructions": "The tree is already drawn for you. Follow the steps in the comments.\n\nStep 1: Finish the loop for the gold star. A 5-pointed star repeats forward and turn 5 times, turning 144 degrees each time.\nStep 2: One bauble is done for you. Copy it to add 4 more in different places and colours.\nStep 3: Finish the loop that adds 15 random baubles. Choose a y range that keeps them on the tree, and pick a random colour from the list.\n\nCommands you need:\nimport random  ·  load the random commands\nfor i in range(5):  ·  repeat the indented code 5 times\nturtle.right(144)  ·  turn right 144 degrees\nturtle.dot(20, \"red\")  ·  draw a filled circle, size 20\nrandom.randint(-60, 60)  ·  a random whole number from -60 to 60\nrandom.choice(colours)  ·  pick a random item from the list\n\nTip: if a bauble lands off the tree, make your x or y range smaller.",
+  "starter_code": "'''Christmas: Star and Baubles\nThe tree is already drawn for you.\nAdd a gold star on top, then decorate the tree with baubles.\nLook at the target picture on the activity page.'''\n\nimport turtle\nimport random\n\nturtle.speed(0)\nturtle.hideturtle()\n\n# ---------- The tree (done for you) ----------\n# ---------- Bottom triangle ----------\nturtle.penup()\nturtle.goto(-120, -100)\nturtle.setheading(0)\nturtle.pendown()\nturtle.fillcolor(\"dark green\")\nturtle.begin_fill()\nfor i in range(3):\n    turtle.forward(240)\n    turtle.left(120)\nturtle.end_fill()\n\n# ---------- Middle triangle ----------\nturtle.penup()\nturtle.goto(-95, -10)\nturtle.setheading(0)\nturtle.pendown()\nturtle.fillcolor(\"green\")\nturtle.begin_fill()\nfor i in range(3):\n    turtle.forward(190)\n    turtle.left(120)\nturtle.end_fill()\n\n# ---------- Top triangle ----------\nturtle.penup()\nturtle.goto(-70, 70)\nturtle.setheading(0)\nturtle.pendown()\nturtle.fillcolor(\"forest green\")\nturtle.begin_fill()\nfor i in range(3):\n    turtle.forward(140)\n    turtle.left(120)\nturtle.end_fill()\n\n# ---------- Trunk ----------\nturtle.penup()\nturtle.goto(-20, -100)\nturtle.setheading(0)\nturtle.pendown()\nturtle.fillcolor(\"saddle brown\")\nturtle.begin_fill()\nfor i in range(4):\n    turtle.forward(40)\n    turtle.right(90)\nturtle.end_fill()\n\n# ---------- STEP 1: gold star on top ----------\n# A 5-pointed star is a loop: repeat 5 times -> forward(60), right(144)\n# Finish the loop below. (Remember the 12-pointed star? Same idea, different numbers.)\nturtle.penup()\nturtle.goto(-30, 215)\nturtle.setheading(0)\nturtle.pendown()\nturtle.pencolor(\"gold\")\nturtle.fillcolor(\"gold\")\nturtle.begin_fill()\nfor i in range(2):          # change this: how many points does the star need?\n    turtle.forward(60)\n    turtle.right(90)        # change this: how many degrees?\nturtle.end_fill()\nturtle.pencolor(\"black\")\n\n# ---------- STEP 2: baubles ----------\n# One bauble is done for you. turtle.dot(size, colour) draws a filled circle.\nturtle.penup()\nturtle.goto(-40, -40)\nturtle.dot(20, \"red\")\n\n# Copy the 2 lines above to add 4 more baubles in different places and colours.\n\n\n# ---------- STEP 3: random baubles with a loop ----------\n# This loop adds 15 baubles in random places, but some land OFF the tree\n# and they are all red. Fix the y range, then use random.choice(colours).\ncolours = [\"red\", \"gold\", \"blue\", \"purple\", \"silver\", \"orange\"]\nfor i in range(15):\n    x = random.randint(-60, 60)\n    y = random.randint(-200, 200)    # change this range so baubles stay on the tree\n    turtle.goto(x, y)\n    turtle.dot(15, \"red\")            # change \"red\" to a random colour from the list\n\nturtle.done()\n",
+  "target_image": "xmas-baubles-target.png",
+  "category": "turtle",
+  "extend_tiers": [
+   {
+    "tier": "Bronze",
+    "tasks": [
+     "Finish the star loop so a gold star sits on top of the tree.",
+     "Add 4 more baubles by copying the first one."
+    ]
+   },
+   {
+    "tier": "Silver",
+    "tasks": [
+     "Finish the random bauble loop.",
+     "Add 2 new colours to the colours list."
+    ]
+   },
+   {
+    "tier": "Gold",
+    "tasks": [
+     "Make the bauble size random too.",
+     "Baubles near the top of the tree should be closer together. Can you make the x range get smaller as y gets bigger? (Hint: the tree gets about 1 step narrower for every 2 steps up.)"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "christmas-card",
+  "title": "Christmas: Turtle Christmas Card",
+  "kind": "extend",
+  "level": "advanced",
+  "summary": "Turn your decorated tree into a Christmas card with a night sky, falling snow, snowy ground and a greeting.",
+  "instructions": "Your tree, star and baubles are drawn for you. Follow the steps in the comments to turn it into a Christmas card.\n\nStep 1: Change the background to a night sky.\nStep 2: Use a loop and random to draw 150 snowflakes (white dots) in random places.\nStep 3: Draw a white filled rectangle along the bottom for snow on the ground.\nStep 4: Write a greeting with turtle.write.\n\nCommands you need:\nturtle.bgcolor(\"midnight blue\")  ·  change the background colour\nrandom.randint(-250, 250)  ·  a random whole number\nturtle.dot(5, \"white\")  ·  draw a snowflake\nturtle.begin_fill() … turtle.end_fill()  ·  colour in a shape\nturtle.write(\"Merry Christmas!\", align=\"center\", font=(\"Arial\", 28, \"bold\"))  ·  write text\n\nTip: things drawn later go ON TOP. If the snow covers your tree, move your snow code above the tree code.\n\nWhen it's finished, take a screenshot of your card for your portfolio.",
+  "starter_code": "'''Christmas: Turtle Christmas Card\nYour decorated tree is drawn for you.\nTurn it into a Christmas card: night sky, falling snow, snowy ground and a greeting.\nLook at the target picture on the activity page.'''\n\nimport turtle\nimport random\n\nturtle.speed(0)\nturtle.hideturtle()\n\nturtle.setup(520, 520)\n\n# ---------- The tree, star and baubles (done for you) ----------\n# ---------- Bottom triangle ----------\nturtle.penup()\nturtle.goto(-120, -100)\nturtle.setheading(0)\nturtle.pendown()\nturtle.fillcolor(\"dark green\")\nturtle.begin_fill()\nfor i in range(3):\n    turtle.forward(240)\n    turtle.left(120)\nturtle.end_fill()\n\n# ---------- Middle triangle ----------\nturtle.penup()\nturtle.goto(-95, -10)\nturtle.setheading(0)\nturtle.pendown()\nturtle.fillcolor(\"green\")\nturtle.begin_fill()\nfor i in range(3):\n    turtle.forward(190)\n    turtle.left(120)\nturtle.end_fill()\n\n# ---------- Top triangle ----------\nturtle.penup()\nturtle.goto(-70, 70)\nturtle.setheading(0)\nturtle.pendown()\nturtle.fillcolor(\"forest green\")\nturtle.begin_fill()\nfor i in range(3):\n    turtle.forward(140)\n    turtle.left(120)\nturtle.end_fill()\n\n# ---------- Trunk ----------\nturtle.penup()\nturtle.goto(-20, -100)\nturtle.setheading(0)\nturtle.pendown()\nturtle.fillcolor(\"saddle brown\")\nturtle.begin_fill()\nfor i in range(4):\n    turtle.forward(40)\n    turtle.right(90)\nturtle.end_fill()\n# ---------- STEP 1: gold star on top ----------\n# A 5-pointed star is a loop: repeat 5 times -> forward(60), right(144)\nturtle.penup()\nturtle.goto(-30, 215)\nturtle.setheading(0)\nturtle.pendown()\nturtle.pencolor(\"gold\")\nturtle.fillcolor(\"gold\")\nturtle.begin_fill()\nfor i in range(5):\n    turtle.forward(60)\n    turtle.right(144)\nturtle.end_fill()\nturtle.pencolor(\"black\")\n# ---------- STEP 2 and 3: baubles ----------\ncolours = [\"red\", \"gold\", \"blue\", \"purple\", \"silver\", \"orange\"]\nturtle.penup()\nfor i in range(15):\n    x = random.randint(-60, 60)\n    y = random.randint(-80, 120)\n    turtle.goto(x, y)\n    turtle.dot(15, random.choice(colours))\n\n# ---------- STEP 1: night sky ----------\n# Change the background colour. Try \"midnight blue\" or \"dark slate blue\".\n# turtle.bgcolor(\"   \")\n\n\n# ---------- STEP 2: falling snow ----------\n# Write a loop that draws 150 white dots in random places.\n# x can be from -250 to 250, y can be from -250 to 250.\n# Use turtle.penup(), turtle.goto(x, y) and turtle.dot(size, \"white\")\n# Make the size random too: random.randint(3, 8)\n\n\n# ---------- STEP 3: snow on the ground ----------\n# Draw a white filled rectangle along the bottom of the window.\n# Start at (-250, -160), width 500, height 90.\n\n\n# ---------- STEP 4: your greeting ----------\n# turtle.write writes text on the screen. Move to (0, -230) first.\n# turtle.pencolor(\"red\")\n# turtle.write(\"Merry Christmas!\", align=\"center\", font=(\"Arial\", 28, \"bold\"))\n\nturtle.done()\n",
+  "target_image": "xmas-card-target.png",
+  "category": "turtle",
+  "extend_tiers": [
+   {
+    "tier": "Bronze",
+    "tasks": [
+     "Complete steps 1 to 4 so your card looks like the target."
+    ]
+   },
+   {
+    "tier": "Silver",
+    "tasks": [
+     "Add your name under the greeting in a smaller font.",
+     "Add a moon: a big pale yellow dot in the sky."
+    ]
+   },
+   {
+    "tier": "Gold",
+    "tasks": [
+     "Add a second, smaller tree. Can you use variables for the x and y position so you only change two numbers to move it?"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "christmas-snowflakes",
+  "title": "Christmas: Snowflake Factory",
+  "kind": "extend",
+  "level": "advanced",
+  "summary": "Use a function and a loop to draw a 6-armed snowflake, then a whole snowstorm. Gold: a Koch snowflake using recursion.",
+  "instructions": "The function arm(size) draws ONE arm of a snowflake and comes back to the middle.\n\nStep 1: The code only draws 2 arms. Change it into a for loop that calls arm(100) 6 times, turning 60 degrees each time (360 ÷ 6 = 60).\nStep 2: Make your own function called snowflake(size) that draws all 6 arms. Then use a loop to draw 10 snowflakes in random places with random sizes.\n\nCommands you need:\ndef snowflake(size):  ·  make your own function\nsnowflake(50)  ·  call your function\nturtle.penup(), turtle.goto(x, y), turtle.pendown()  ·  move without drawing\nrandom.randint(20, 60)  ·  a random size\n\nGold challenge: the Koch snowflake. This shape is made of a line that is split into 4 smaller lines, and each of those is split again, and again. A function that calls itself is called recursion.\n\ndef koch(length, level):\n    if level == 0:\n        turtle.forward(length)\n    else:\n        koch(length / 3, level - 1)\n        turtle.left(60)\n        koch(length / 3, level - 1)\n        turtle.right(120)\n        koch(length / 3, level - 1)\n        turtle.left(60)\n        koch(length / 3, level - 1)\n\nCall koch(300, 3) three times, turning right 120 degrees after each one. What happens when you change the level to 0, 1, 2 or 4?",
+  "starter_code": "'''Christmas: Snowflake Factory\nA function draws ONE arm of a snowflake.\nCall it in a loop to make a whole snowflake, then make a snowstorm!'''\n\nimport turtle\nimport random\n\nturtle.speed(0)\nturtle.hideturtle()\nturtle.bgcolor(\"light sky blue\")\nturtle.pencolor(\"white\")\nturtle.pensize(4)\n\n\ndef arm(size):\n    # draws one arm of a snowflake, then comes back to the middle\n    turtle.forward(size)\n    # the little V at the end of the arm\n    turtle.left(45)\n    turtle.forward(size / 3)\n    turtle.backward(size / 3)\n    turtle.right(90)\n    turtle.forward(size / 3)\n    turtle.backward(size / 3)\n    turtle.left(45)\n    turtle.backward(size)\n\n\n# ---------- STEP 1: one snowflake ----------\n# This only draws 2 arms. A snowflake has 6 arms.\n# Change it to a loop that calls arm() 6 times and turns 360 / 6 = 60 degrees each time.\narm(100)\nturtle.right(60)\narm(100)\n\n\n# ---------- STEP 2: a snowstorm ----------\n# Make your own function called snowflake(size) that draws all 6 arms.\n# Then use a loop to draw 10 snowflakes in random places with random sizes.\n# Remember turtle.penup(), turtle.goto(x, y), turtle.pendown()\n\n\nturtle.done()\n",
+  "target_image": "xmas-snowflake-target.png",
+  "category": "turtle",
+  "extend_tiers": [
+   {
+    "tier": "Bronze",
+    "tasks": [
+     "Use a loop to draw one snowflake with 6 arms."
+    ]
+   },
+   {
+    "tier": "Silver",
+    "tasks": [
+     "Make a snowflake(size) function.",
+     "Draw a snowstorm of 10 snowflakes in random places and sizes."
+    ]
+   },
+   {
+    "tier": "Gold",
+    "tasks": [
+     "Draw a Koch snowflake using the koch function in the instructions.",
+     "Fill it in white and try different levels."
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "christmas-reindeer-race",
+  "title": "Christmas: Reindeer Race",
+  "kind": "extend",
+  "level": "advanced",
+  "summary": "A Christmas remix of Turtle Race. Add the start and finish lines, four reindeer (Rudolph is red!) and the race logic.",
+  "instructions": "This is the Turtle Race with a Christmas twist. The title already displays. Following the comments in order, extend the program to:\n1. Draw a start line (x = -200) and a finish line (x = 200).\n2. Add 4 reindeer turtles. Make Rudolph red and the others brown, lined up at the start line.\n3. Write a loop where, each time through, every reindeer moves forward a random number of steps between 1 and 8.\n4. Add an if statement that checks whether a reindeer has reached the finish line. If so, write who won and stop the race.\n\nTip: a reindeer's x position is reindeer.xcor()",
+  "starter_code": "#Python Reindeer Race\nimport turtle\nimport random\n\n#this code sets a snowy background & writes the title\nmyPen = turtle.Turtle()\nturtle.Screen().bgcolor(\"white\")\nmyPen.hideturtle()\nmyPen.speed(10)\nmyPen.penup()\nmyPen.goto(0, 160)\nmyPen.color(\"red\")\nmyPen.write(\"Reindeer Race!\", align='center', font=(\"Arial\", 24, \"bold\"))\n\n#insert the code to draw the start line below (x = -200)\n\n\n\n\n#insert the code to draw the finish line below (x = 200)\n\n\n\n\n#insert the code to add 4 reindeer below\n#Use .shape(\"turtle\") and .color(\"saddle brown\"). Rudolph is red!\n#Line them up at the start line, one above the other.\n\n\n\n\n\n\n\n#Let's start the race! Insert a loop so that each time it runs,\n#every reindeer moves forward a random number of steps between 1 and 8\n\n\n\n  #insert an if statement below so that when a reindeer reaches the finish line\n  #it is declared the winner and the race stops\n",
+  "target_image": "xmas-race-target.png",
+  "category": "turtle",
+  "extend_tiers": [
+   {
+    "tier": "Bronze",
+    "tasks": [
+     "Draw the lines and add the 4 reindeer.",
+     "Make the race run and stop when one reindeer wins."
+    ]
+   },
+   {
+    "tier": "Silver",
+    "tasks": [
+     "Write the winner's name on the screen with turtle.write.",
+     "Ask the user to guess the winner with input() before the race, and tell them if they were right."
+    ]
+   },
+   {
+    "tier": "Gold",
+    "tasks": [
+     "Put the reindeer in a list and use a for loop to move them all, so you could add 9 reindeer easily."
+    ]
+   }
+  ]
+ },
+ {
   "slug": "quiz-debug",
   "title": "Debug the Quiz Program",
   "kind": "debug",
