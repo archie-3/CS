@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who Hacked Christmas?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+  :root {
+    --display: "Chakra Petch", "Segoe UI", Arial, sans-serif; --body: "Atkinson Hyperlegible", "Segoe UI", Arial, sans-serif; --mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+    --green: #17693A; --green-soft: #E8F3EA; --red: #C62828; --red-soft: #FCEFEF;
+    --gold: #A8770A; --ink: #1F2A24; --muted: #5B6B62; --line: #D9DED9; --bg: #FFFFFF;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--body); color: var(--ink); background: var(--bg); line-height: 1.5; }
+  .mono { font-family: var(--mono); }
+  header { position: relative; overflow: hidden; padding: 32px 20px 24px; border-bottom: 1px solid var(--line); }
+  .wrap { max-width: 860px; margin: 0 auto; position: relative; }
+  .tag { color: var(--red); font-weight: bold; font-size: 14px; letter-spacing: 1px; }
+  h1 { font-family: var(--display); color: var(--green); font-size: clamp(30px, 6vw, 46px); margin: 6px 0 4px; }
+  .sub { color: var(--muted); margin: 0; font-size: 17px; }
+  .flake { position: absolute; color: #B9D3E8; font-size: 28px; pointer-events: none; user-select: none; }
+  /* status bar */
+  .status { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 22px 0 0; }
+  .sys { border: 1px solid var(--line); border-radius: 10px; padding: 10px 8px; text-align: center; font-size: 13px; background: var(--red-soft); color: var(--red); }
+  .sys b { display: block; font-size: 18px; }
+  .sys.on { background: var(--green-soft); color: var(--green); border-color: #BBD9C2; }
+  main { padding: 24px 20px 60px; }
+  .terminal { background: var(--red-soft); border: 1px solid #EBC9C9; border-radius: 12px; padding: 16px 18px; margin-bottom: 24px; font-size: 15px; }
+  .terminal p { margin: 2px 0; }
+  .terminal .who { color: var(--red); font-weight: bold; }
+  .card { border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; margin-bottom: 18px; background: #fff; }
+  .card.locked { background: #F6F7F6; color: #9AA39D; }
+  .card h2 { font-family: var(--display); font-size: 22px; margin: 0 0 2px; color: var(--green); }
+  .card.locked h2 { color: #9AA39D; }
+  .meta { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+  .card.locked .meta { color: #A9B0AB; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  input[type=text] { flex: 1 1 320px; font: 18px var(--mono); padding: 12px 14px; border: 2px solid var(--line); border-radius: 10px; text-transform: uppercase; color: var(--ink); }
+  input[type=text]:focus { outline: none; border-color: var(--green); }
+  button { font: bold 16px var(--body); padding: 12px 20px; border-radius: 10px; border: 0; cursor: pointer; background: var(--green); color: #fff; }
+  button:disabled { opacity: .6; cursor: default; }
+  button.ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); font-weight: normal; font-size: 14px; padding: 8px 14px; }
+  .feedback { margin-top: 12px; font-size: 15px; min-height: 1px; }
+  .feedback.bad { color: var(--red); }
+  .hint { margin-top: 10px; background: #FFF8E6; border: 1px solid #F0DDA8; color: #6B4E05; border-radius: 10px; padding: 10px 14px; font-size: 15px; }
+  .reveal { margin-top: 4px; background: var(--green-soft); border: 1px solid #BBD9C2; border-radius: 12px; padding: 14px 16px; }
+  .reveal .t { font-weight: bold; color: var(--green); font-size: 18px; margin: 0 0 6px; }
+  .reveal .m { font-family: var(--mono); font-weight: bold; font-size: 18px; margin: 0 0 10px; word-break: break-word; }
+  .keybox { display: inline-block; background: #fff; border: 2px dashed var(--green); border-radius: 10px; padding: 8px 14px; margin: 2px 0 10px; }
+  .keybox span { display: block; font-size: 13px; color: var(--muted); }
+  .keybox strong { font-family: var(--mono); font-size: 22px; color: var(--green); }
+  .quip { margin: 0; color: var(--red); font-style: italic; font-size: 15px; }
+  .quip::before { content: "SCROOGE.exe: "; font-style: normal; font-weight: bold; }
+  .win { text-align: center; border: 2px solid var(--green); background: var(--green-soft); }
+  .win h2 { font-size: 28px; }
+  footer { text-align: center; padding: 0 20px 40px; }
+  @media (max-width: 560px) { .status { grid-template-columns: repeat(3, 1fr); } }
+</style>
+<!--cl-frame--><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap"><link rel="stylesheet" href="site.css"><!--/cl-frame--></head>
+<body>
+<!--cl-frame--><div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb"><a href="cyber.html">Year 8 › Networks &amp; Cyber Security</a></span></div><!--/cl-frame--><header>
+  <span class="flake" style="right:6%;top:14px">❄</span>
+  <span class="flake" style="right:16%;top:46px;font-size:20px">❄</span>
+  <span class="flake" style="right:3%;top:80px;font-size:18px">❄</span>
+  <div class="wrap">
+    <div class="tag mono">[ CHRISTMAS CANCELLED ]</div>
+    <h1>Who Hacked Christmas?</h1>
+    <p class="sub">Cyber Response Terminal: enter each decoded message to unlock the next system.</p>
+    <div class="status" id="status"></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="terminal mono">
+      <p class="who">&gt; SCROOGE.exe ONLINE</p>
+      <p>&gt; Bah, humbug! I have locked the school's Christmas.</p>
+      <p>&gt; Crack my codes in order. Each one gives you the key to the next.</p>
+      <p>&gt; Spaces and punctuation don't matter. Spelling does.</p>
+    </div>
+    <div id="cards"></div>
+  </div>
+</main>
+
+<footer>
+  <button class="ghost" id="reset" type="button">Reset progress (teacher)</button>
+</footer>
+
+<script>
+const DATA = [{"n":1,"method":"Binary","system":"Christmas lights","ask":"Type the decoded message (letters only).","hints":["Use the place values 128, 64, 32, 16, 8, 4, 2, 1 and add up the 1s.","One of the bytes is 32. That is not a letter: it is a space!"],"sealed":{"salt":"bJe56PzN2iRni3j/iwqsjg==","iv":"GR4efCHtWGVOqH7K","ct":"lOQJFTaInwcJEoOOjhVVlXoVAuFikPkFa6pCQpYXscYBxGGvY2MORVe7sbIZIQb5xOpgCuTWKQo1Zrv35rJcrqsisqny3prL6PDB+HwA/cHHLBPQpSTdGcOjutRM36C4jTAc2OSl2ChhD4I7vBJdIbMXeJM2ZJJrvqYdhNspMv+zyOhhroDvdo/RGm/Ozud8t8ZqPukRkRRNKH5wsjQHi6SRFpZy838wsZeFA0MXQxbM5DhXzJU5iLUUEMdrzA=="}},{"n":2,"method":"Caesar cipher","system":"Disco playlist","ask":"Type the whole decoded message.","hints":["Shift each letter BACK by the key from Clue 1.","Y shifted back 7 places is R."],"sealed":{"salt":"vUbhWbPQx+4Y81wo4feA7g==","iv":"XUt8G8ymTLg1nK6P","ct":"JSv2VPlQuY5inbEG+aIblnKL65Gt3DdEiVNphGR2sfeNqOuiVFn6QpqsQBTUpfeLZqm9Vv+Jglou8btcnchn/BDhQLLVNzB7aviEggJruHt5tET6UGXUATqBEPI8y7KL9f0pyPg6XF2gywy8lDYw8LVgKdHqOv1n6mZUOo+1xBX6Kln8HuTl44hvQSIJwQuDOnmH+PZB/yIfStBo42WuSgB1vheKBPrdWPLx0VNzcOqNkGw8WtxLAjDlGA=="}},{"n":3,"method":"Keyword substitution","system":"Secret Santa list","ask":"Type the whole decoded message.","hints":["Write the keyword from Clue 2, then the rest of the alphabet with no repeated letters.","Find each cipher letter in the BOTTOM row and read the letter above it."],"sealed":{"salt":"DofRKyaA7PCmtBNhiB34Pg==","iv":"Ft5ii6gfq3VQ2LLi","ct":"ypJPayoQIr4qbZzvzfKVFXCWVaSnhIfadx6xT8rAG+0nKUHGC3zw49JZPI2AKdGp2LDRQfJVQl3bKeLqeYFf7LxOOWlN65ctLbGNZo4EreXIPNeSjvBGBbXTkF7ebMbj7dU6xcE/xa1/wUjOGbJs3fwSIjqL63xZAn0I8T0gUi+w+yD2aJuWPvWPHEW4XicbYDTFQn0iPfgQQmB2Wcmwv6UtM97dXSQBz2oCuV65jzt/6/pHqnFRWOWqk27tv3oSyBN2atI="}},{"n":4,"method":"Rail fence cipher","system":"Christmas dinner menu","ask":"Type the whole decoded message.","hints":["Top rail gets 5 letters, middle rail 9, bottom rail 4.","Read the zigzag: top, middle, bottom, middle, top…"],"sealed":{"salt":"7xhITivCGMM8kkEIMn0kBQ==","iv":"OAFW6Sk+dBBkDIZq","ct":"g3irS+JLlKY6GAp+G8QTjcTBJNh+kowuP9/N7IBzbPjZ0wMv4OOxVYtZoEX+FQdfu5w4++XTiPgYFvaEaQlZ7nGhFYizpjsSFQsST/E89iq8X0RGW/p+GCbdAGUujWRjGhXpFt4g6vOBFiJPZLBzLSt+iEd0jnAohfuCwm5nAgAah28UUXuAxnwCqvifyo3g8KmmAPuqZqpIOJ/VEdVcDY+M4NJoJKfPFf+HbuRe9yINj3I0ymuArsoopm8qg7BQvHqct5mGAlwv/oc25g=="}},{"n":5,"method":"Vigenère cipher","system":"CCTV","ask":"Type the whole decoded message.","hints":["Write the keyword from Clue 4 over and over above the cipher letters.","The first letter is Z. Find how far back the keyword letter above it tells you to shift."],"sealed":{"salt":"vXB4J7SoF5W2eLzZcieu0g==","iv":"UMGJoaZwsRfYCxmT","ct":"yA3abd2FBaxG2IkvUHmFdAJx8ftPUFYMA46OHwX9BZWnCLomytXyufdhLN6XN1I/v6E0/HAhhhqsGI0OL4ry2pbK0MSbO62Z9TaWudrcVwHtKLTUR6Mz58kPoqJMMm6N8CviCZsuP6F7ioCy2kTPaDFVSJYwrxjfhuaf6ouUgKdfEXyb1mbv+F1bo8304nURyRwMfGeZhCoMZfuOt1LFnIwuHG7foT5zbQda62syMRzt85Cb3wtPOfXCBfdi"}},{"n":6,"method":"Final accusation","system":"Catch the hacker","ask":"Who hacked Christmas? Type their surname.","hints":["Check your suspect file. Only one teacher should be left."],"sealed":{"salt":"2A4qjlt819cptB3ghwQdZA==","iv":"X0veSXUYJLNZZbXg","ct":"njSmh011ETS5R1hz1AEuCs/IxM25KKRGBU9g+6Ki5ZNoYzul1DVym0cIjy6n1MKdYeql8rdQUHJNBEwXoZIUL3V8ierKptnGkVwT/daFvrTja7g23s5TuNbO0/a17+pR62MiFZ0lSMIqW7l4KqL9vKlWp6EbtI9oSK3IXecsPdHSpdB3V68EWQNL3KCKq5Gk6mW2fqEGAUQD1OonMyvouxQvJPI6BXbP41K3YsNiVay0WHUGNCadhhcZ7MuKrxqSYaaOAmgn3Kd+gKaluc5j5n2oH2ovwi1/8eru+boxv4V01MRHcgBH6wM9+qM8J9S9WqlK5ufjQHi2gY8GXe1qBGrb/+9+l2EVRNw9vR5pGcEiZiewZtla0Ydyty90Ou+TX9GwVf/69LWPvlG2PEgBdISe7C2H+sM="}}];
+const STORE = 'whc-progress-v1';
+const QUIPS = [
+  'Wrong! Bah, humbug!',
+  'Not even close. Try again, little elf.',
+  'Incorrect. Christmas stays cancelled.',
+  'Ha! My code is safe. Check your working.',
+  'Wrong again. Perhaps sprouts for everyone?'
+];
+
+let state = { solved: {}, wrong: {} };
+try { const s = JSON.parse(localStorage.getItem(STORE) || 'null'); if (s && s.solved) state = s; } catch (e) {}
+function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }
+
+const norm = (s, n) => { let t = s.toUpperCase().replace(/[^A-Z]/g, ''); if (n === 6) t = t.replace(/^(MRS|MISS|MS|MR)/, ''); return t; };
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+
+async function tryOpen(stage, guess) {
+  const { salt, iv, ct } = stage.sealed;
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(norm(guess, stage.n)), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: unb64(salt), iterations: 100000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  try {
+    const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(iv) }, key, unb64(ct));
+    return JSON.parse(new TextDecoder().decode(pt));
+  } catch (e) { return null; }
+}
+
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+function renderStatus() {
+  const box = document.getElementById('status'); box.innerHTML = '';
+  DATA.filter(s => s.n <= 5).forEach(s => {
+    const on = !!state.solved[s.n];
+    const d = el('div', 'sys' + (on ? ' on' : ''));
+    d.append(el('b', null, on ? '🔓' : '🔒'), document.createTextNode(s.system));
+    box.append(d);
+  });
+}
+
+function revealBlock(r, n) {
+  const d = el('div', 'reveal');
+  d.append(el('p', 't', r.title));
+  d.append(el('p', 'm', r.msg));
+  const k = el('div', 'keybox'); k.append(el('span', null, r.keyLabel), el('strong', null, r.key)); d.append(k);
+  if (n <= 5) d.append(el('p', 'meta', 'Now cross off any suspects who don’t match this clue in your Case File.'));
+  d.append(el('p', 'quip', r.quip));
+  return d;
+}
+
+function render() {
+  renderStatus();
+  const wrap = document.getElementById('cards'); wrap.innerHTML = '';
+  let open = true;
+  DATA.forEach(stage => {
+    const solved = state.solved[stage.n];
+    const unlocked = open;
+    const card = el('section', 'card' + (unlocked ? '' : ' locked') + (stage.n === 6 && solved ? ' win' : ''));
+    card.append(el('h2', null, stage.n <= 5 ? `Clue ${stage.n}: ${stage.method}` : 'Final step: catch the hacker'));
+    card.append(el('p', 'meta', unlocked ? (stage.n <= 5 ? `Unlocks: ${stage.system}` : 'Name the hacker to save Christmas') : '🔒 Locked: crack the clue above first'));
+    if (solved) {
+      card.append(revealBlock(solved, stage.n));
+    } else if (unlocked) {
+      const form = el('form', 'row');
+      const input = el('input'); input.type = 'text'; input.autocomplete = 'off'; input.spellcheck = false;
+      input.placeholder = stage.ask; input.setAttribute('aria-label', stage.ask);
+      const btn = el('button', null, 'Unlock'); btn.type = 'submit';
+      form.append(input, btn);
+      const fb = el('div', 'feedback');
+      const hintBox = el('div');
+      const wrongs = state.wrong[stage.n] || 0;
+      const showHints = n => { hintBox.innerHTML = ''; stage.hints.slice(0, n).forEach((h, i) => hintBox.append(el('div', 'hint', `Hint ${i + 1}: ${h}`))); };
+      showHints(Math.floor(wrongs / 3));
+      form.addEventListener('submit', async ev => {
+        ev.preventDefault();
+        if (!input.value.trim()) return;
+        btn.disabled = true; btn.textContent = 'Checking…'; fb.className = 'feedback'; fb.textContent = '';
+        const r = await tryOpen(stage, input.value);
+        if (r) { state.solved[stage.n] = r; save(); render(); }
+        else {
+          state.wrong[stage.n] = (state.wrong[stage.n] || 0) + 1; save();
+          fb.className = 'feedback bad'; fb.textContent = 'SCROOGE.exe: ' + QUIPS[Math.floor(Math.random() * QUIPS.length)];
+          if (state.wrong[stage.n] % 3 === 0) { showHints(state.wrong[stage.n] / 3); fb.textContent += ' (A hint has appeared.)'; }
+          btn.disabled = false; btn.textContent = 'Unlock';
+        }
+      });
+      card.append(form, fb, hintBox);
+      setTimeout(() => input.focus({ preventScroll: true }), 0);
+    }
+    wrap.append(card);
+    if (!solved) open = false;
+  });
+}
+
+document.getElementById('reset').addEventListener('click', () => {
+  if (!confirm('Reset all progress on this device?')) return;
+  state = { solved: {}, wrong: {} }; save(); render(); window.scrollTo(0, 0);
+});
+
+render();
+</script>
+</body>
+</html>
