@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elves' Present Workshop</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@600;700&display=swap">
+<style>
+:root{--pine:#1f4d36;--berry:#b3122e;--gold:#d99a0b;--snow:#f4f8f5;--ink:#14261c;--muted:#4d6155;--line:#d3e2d8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;font-family:"Atkinson Hyperlegible",system-ui,sans-serif;color:var(--ink);background:var(--snow);font-size:17px;line-height:1.55}
+.hero{background:var(--pine);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.9) 0 2px,transparent 3px),radial-gradient(circle,rgba(255,255,255,.5) 0 1.5px,transparent 2.5px);background-size:46px 46px,29px 29px;background-position:0 0,13px 17px;-webkit-mask-image:linear-gradient(90deg,transparent 45%,#000);mask-image:linear-gradient(90deg,transparent 45%,#000);pointer-events:none}
+.hin{max-width:1100px;margin:0 auto;padding:36px 20px 40px;display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:24px;align-items:center;position:relative;z-index:1}
+.hin img{width:150px;height:150px;background:#fff;border-radius:24px;padding:18px}
+.eyebrow{color:#ffd36b;font-weight:700;font-size:14px}
+h1{font-family:Lexend,sans-serif;font-size:clamp(32px,5vw,48px);line-height:1.05;margin:6px 0 10px;text-wrap:balance}
+.hero p{margin:0;color:#dcebe1;max-width:58ch}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px 40px}
+.intro{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;justify-content:space-between;margin:26px 0 12px}
+.intro h2{font-family:Lexend,sans-serif;font-size:26px;margin:0;color:var(--berry)}
+.intro p{margin:0;color:var(--muted);font-size:15px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tile{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px 10px;display:grid;justify-items:center;gap:6px;text-align:center;text-decoration:none;color:var(--ink);transition:transform .15s,border-color .15s}
+.tile:hover,.tile:focus-visible{transform:translateY(-3px);border-color:var(--berry)}
+.ic{border-radius:50%;padding:10px;flex:none}
+.k{font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px}
+.k-game{background:#fbe3e7;color:#7d0c20}.k-toy{background:#fff1cf;color:#7a5200}.k-fitness{background:#e3f1e8;color:#1f4d36}
+.gift{background:#fff;border:2px solid var(--line);border-radius:18px;padding:22px;margin-top:22px}
+.ghead{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.ghead h2{font-family:Lexend,sans-serif;font-size:28px;margin:2px 0 0;color:var(--berry);line-height:1.1}
+.gbody{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+.code{margin:0;background:#f7f7fb;border-radius:14px;padding:14px}
+.code figcaption{font-weight:700;color:var(--pine);margin-bottom:8px}
+.code img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;border-radius:8px}
+.hints{margin-top:10px;font-size:15px;background:#fff8e1;border-radius:10px;padding:8px 12px}
+.box{background:var(--snow);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.box h3{margin:0 0 6px;font-size:18px;color:var(--pine)}
+.box p{margin:0 0 6px}.box ol{margin:0;padding-left:22px}
+.better{background:#fdf0f2}.better h3{color:var(--berry)}
+.based{font-size:15px;color:var(--muted);margin:0 0 12px}.based a{color:var(--pine);font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{background:var(--berry);color:#fff;text-decoration:none;font-weight:700;padding:11px 16px;border-radius:12px;min-height:44px;display:inline-flex;align-items:center}
+.back{color:var(--pine);font-weight:700}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:860px){.gbody{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.hin{grid-template-columns:1fr}.hin img{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<!--cl-frame--><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap"><link rel="stylesheet" href="site.css"><!--/cl-frame--></head>
+<body>
+<!--cl-frame--><div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb"><a href="christmas.html">Christmas</a></span></div><!--/cl-frame--><header class="hero"><div class="hin">
+  <div><div class="eyebrow">Christmas · micro:bit</div><h1>The Elves' Present Workshop</h1>
+  <p>Santa needs toys, games and fitness gadgets for Christmas. Pick a gift, code it in MakeCode, then make it even better!</p></div>
+  <img src="assets/elves/present.png" alt="">
+</div></header>
+<main class="wrap">
+  <div class="intro" id="gifts"><h2>Gift ideas: choose one!</h2><p>Every gift uses only the micro:bit. Sounds need a V2 micro:bit or headphones.</p></div>
+  <nav class="tiles" aria-label="Gift ideas"><a class="tile" href="#hot-pudding"><img class="ic" style="background:#b3122e" src="assets/elves/hot-pudding-icon.png" alt="" width="56" height="56"><b>Hot Pudding</b><span class="k k-game">Game</span></a><a class="tile" href="#reindeer-reflexes"><img class="ic" style="background:#1f6b45" src="assets/elves/reindeer-reflexes-icon.png" alt="" width="56" height="56"><b>Reindeer Reflexes</b><span class="k k-game">Game</span></a><a class="tile" href="#ask-santa"><img class="ic" style="background:#d99a0b" src="assets/elves/ask-santa-icon.png" alt="" width="56" height="56"><b>Ask Santa</b><span class="k k-toy">Toy</span></a><a class="tile" href="#christmas-charades"><img class="ic" style="background:#b3122e" src="assets/elves/christmas-charades-icon.png" alt="" width="56" height="56"><b>Christmas Charades</b><span class="k k-game">Game</span></a><a class="tile" href="#tug-of-war"><img class="ic" style="background:#1f6b45" src="assets/elves/tug-of-war-icon.png" alt="" width="56" height="56"><b>Tug of War</b><span class="k k-game">Game</span></a><a class="tile" href="#snow-shaker"><img class="ic" style="background:#d99a0b" src="assets/elves/snow-shaker-icon.png" alt="" width="56" height="56"><b>Snow Shaker Challenge</b><span class="k k-fitness">Fitness</span></a><a class="tile" href="#elf-workout"><img class="ic" style="background:#b3122e" src="assets/elves/elf-workout-icon.png" alt="" width="56" height="56"><b>Elf Workout Timer</b><span class="k k-fitness">Fitness</span></a><a class="tile" href="#catch-the-star"><img class="ic" style="background:#1f6b45" src="assets/elves/catch-the-star-icon.png" alt="" width="56" height="56"><b>Catch the Star</b><span class="k k-game">Game</span></a></nav>
+  <section class="gift" id="hot-pudding">
+  <div class="ghead"><img class="ic" style="background:#b3122e" src="assets/elves/hot-pudding-icon.png" alt="" width="48" height="48"><div><span class="k k-game">Game</span><h2>Hot Pudding</h2></div></div>
+  <div class="gbody">
+    <figure class="code"><figcaption>Example code</figcaption><img src="assets/elves/hot-pudding-code.png" alt="MakeCode blocks for Hot Pudding" loading="lazy"></figure>
+    <div class="side">
+      <div class="box"><h3>How it works</h3><p>Press A and pass the micro:bit round the circle while it shows the Christmas pudding.</p><p>When it says HOT!, whoever is holding it is out.</p></div>
+      <div class="box better"><h3>Ideas to make it better</h3><ol><li>Play a tick sound every second to build up the tension.</li><li>Make it tick faster when the timer gets near the end.</li><li>Count how many rounds have been played and show it on button B.</li></ol></div>
+      <p class="based">Based on the MakeCode tutorial: <a href="https://makecode.microbit.org/projects/hot-potato" target="_blank" rel="noopener">Hot Potato ↗</a></p>
+      <div class="acts"><a class="btn" href="https://makecode.microbit.org/" target="_blank" rel="noopener">Open MakeCode ↗</a><a class="back" href="#gifts">← All gifts</a></div>
+    </div>
+  </div>
+</section><section class="gift" id="reindeer-reflexes">
+  <div class="ghead"><img class="ic" style="background:#1f6b45" src="assets/elves/reindeer-reflexes-icon.png" alt="" width="48" height="48"><div><span class="k k-game">Game</span><h2>Reindeer Reflexes</h2></div></div>
+  <div class="gbody">
+    <figure class="code"><figcaption>Example code</figcaption><img src="assets/elves/reindeer-reflexes-code.png" alt="MakeCode blocks for Reindeer Reflexes" loading="lazy"><div class="hints"><b>Block hints:</b> plot is in LEDs · Search for running time (ms) · This uses the Math block −</div></figure>
+    <div class="side">
+      <div class="box"><h3>How it works</h3><p>Press A, then wait for Rudolph&#x27;s red nose to light up. Press B as fast as you can. Your reaction time shows in milliseconds.</p></div>
+      <div class="box better"><h3>Ideas to make it better</h3><ol><li>Catch cheats: if B is pressed before the nose lights up, show TOO SOON!</li><li>Keep the best (lowest) time in a variable and show it when the logo is pressed.</li><li>Make it a 2-player race: the first person to press their button wins.</li></ol></div>
+      <p class="based">Based on the MakeCode tutorial: <a href="https://makecode.microbit.org/projects/reaction-time" target="_blank" rel="noopener">Reaction Time ↗</a></p>
+      <div class="acts"><a class="btn" href="https://makecode.microbit.org/" target="_blank" rel="noopener">Open MakeCode ↗</a><a class="back" href="#gifts">← All gifts</a></div>
+    </div>
+  </div>
+</section><section class="gift" id="ask-santa">
+  <div class="ghead"><img class="ic" style="background:#d99a0b" src="assets/elves/ask-santa-icon.png" alt="" width="48" height="48"><div><span class="k k-toy">Toy</span><h2>Ask Santa</h2></div></div>
+  <div class="gbody">
+    <figure class="code"><figcaption>Example code</figcaption><img src="assets/elves/ask-santa-code.png" alt="MakeCode blocks for Ask Santa" loading="lazy"><div class="hints"><b>Block hints:</b> This uses an Array block</div></figure>
+    <div class="side">
+      <div class="box"><h3>How it works</h3><p>Like a magic 8-ball. Ask Santa a yes or no question, then shake the micro:bit to get his answer.</p></div>
+      <div class="box better"><h3>Ideas to make it better</h3><ol><li>Add more answers. Use length of array − 1 so the random number always fits.</li><li>Play a jingle while Santa is thinking.</li><li>Show a spinning animation before the answer appears.</li></ol></div>
+      
+      <div class="acts"><a class="btn" href="https://makecode.microbit.org/" target="_blank" rel="noopener">Open MakeCode ↗</a><a class="back" href="#gifts">← All gifts</a></div>
+    </div>
+  </div>
+</section><section class="gift" id="christmas-charades">
+  <div class="ghead"><img class="ic" style="background:#b3122e" src="assets/elves/christmas-charades-icon.png" alt="" width="48" height="48"><div><span class="k k-game">Game</span><h2>Christmas Charades</h2></div></div>
+  <div class="gbody">
+    <figure class="code"><figcaption>Example code</figcaption><img src="assets/elves/christmas-charades-code.png" alt="MakeCode blocks for Christmas Charades" loading="lazy"><div class="hints"><b>Block hints:</b> This uses an Array block</div></figure>
+    <div class="side">
+      <div class="box"><h3>How it works</h3><p>Hold the micro:bit on your forehead, facing your friends. Press A for a Christmas word. Your friends act it out. Guess it, then tilt the screen down to score.</p></div>
+      <div class="box better"><h3>Ideas to make it better</h3><ol><li>Add more Christmas words.</li><li>Add a 60-second time limit using running time.</li><li>Remove each word from the list once it&#x27;s used so it never repeats.</li></ol></div>
+      <p class="based">Based on the MakeCode tutorial: <a href="https://makecode.microbit.org/projects/heads-guess" target="_blank" rel="noopener">Heads Guess! ↗</a></p>
+      <div class="acts"><a class="btn" href="https://makecode.microbit.org/" target="_blank" rel="noopener">Open MakeCode ↗</a><a class="back" href="#gifts">← All gifts</a></div>
+    </div>
+  </div>
+</section><section class="gift" id="tug-of-war">
+  <div class="ghead"><img class="ic" style="background:#1f6b45" src="assets/elves/tug-of-war-icon.png" alt="" width="48" height="48"><div><span class="k k-game">Game</span><h2>Tug of War</h2></div></div>
+  <div class="gbody">
+    <figure class="code"><figcaption>Example code</figcaption><img src="assets/elves/tug-of-war-code.png" alt="MakeCode blocks for Tug of War" loading="lazy"><div class="hints"><b>Block hints:</b> plot is in LEDs</div></figure>
+    <div class="side">
+      <div class="box"><h3>How it works</h3><p>Elves v Reindeer! Two players. The elves press button A and the reindeer press button B. Each press pulls the light one step.</p><p>Pull it off your side to win!</p></div>
+      <div class="box better"><h3>Ideas to make it better</h3><ol><li>Reset the game after someone wins.</li><li>Play to the best of 3.</li><li>Add sound effects for every pull and a tune for the winner.</li></ol></div>
+      <p class="based">Based on the MakeCode tutorial: <a href="https://makecode.microbit.org/projects/tug-of-led" target="_blank" rel="noopener">Tug-Of-LED ↗</a></p>
+      <div class="acts"><a class="btn" href="https://makecode.microbit.org/" target="_blank" rel="noopener">Open MakeCode ↗</a><a class="back" href="#gifts">← All gifts</a></div>
+    </div>
+  </div>
+</section><section class="gift" id="snow-shaker">
+  <div class="ghead"><img class="ic" style="background:#d99a0b" src="assets/elves/snow-shaker-icon.png" alt="" width="48" height="48"><div><span class="k k-fitness">Fitness</span><h2>Snow Shaker Challenge</h2></div></div>
+  <div class="gbody">
+    <figure class="code"><figcaption>Example code</figcaption><img src="assets/elves/snow-shaker-code.png" alt="MakeCode blocks for Snow Shaker Challenge" loading="lazy"><div class="hints"><b>Block hints:</b> This uses the Math block +</div></figure>
+    <div class="side">
+      <div class="box"><h3>How it works</h3><p>Press A and shake the micro:bit (or hold it and do star jumps!) as many times as you can in 10 seconds.</p></div>
+      <div class="box better"><h3>Ideas to make it better</h3><ol><li>Add a 3, 2, 1 countdown before GO!</li><li>Keep a high score and show NEW RECORD! when it&#x27;s beaten.</li></ol></div>
+      <p class="based">Based on the MakeCode tutorial: <a href="https://makecode.microbit.org/projects/step-counter" target="_blank" rel="noopener">Step counter ↗</a></p>
+      <div class="acts"><a class="btn" href="https://makecode.microbit.org/" target="_blank" rel="noopener">Open MakeCode ↗</a><a class="back" href="#gifts">← All gifts</a></div>
+    </div>
+  </div>
+</section><section class="gift" id="elf-workout">
+  <div class="ghead"><img class="ic" style="background:#b3122e" src="assets/elves/elf-workout-icon.png" alt="" width="48" height="48"><div><span class="k k-fitness">Fitness</span><h2>Elf Workout Timer</h2></div></div>
+  <div class="gbody">
+    <figure class="code"><figcaption>Example code</figcaption><img src="assets/elves/elf-workout-code.png" alt="MakeCode blocks for Elf Workout Timer" loading="lazy"></figure>
+    <div class="side">
+      <div class="box"><h3>How it works</h3><p>The elves need to be fit for Christmas Eve! Press A for 3 rounds of 20-second star jumps. A beep tells you when each round ends.</p></div>
+      <div class="box better"><h3>Ideas to make it better</h3><ol><li>Add a 10-second rest between rounds.</li><li>Use a list of exercises (JUMP, SQUAT, RUN) so each round is different.</li><li>Show which round you are on before it starts.</li></ol></div>
+      
+      <div class="acts"><a class="btn" href="https://makecode.microbit.org/" target="_blank" rel="noopener">Open MakeCode ↗</a><a class="back" href="#gifts">← All gifts</a></div>
+    </div>
+  </div>
+</section><section class="gift" id="catch-the-star">
+  <div class="ghead"><img class="ic" style="background:#1f6b45" src="assets/elves/catch-the-star-icon.png" alt="" width="48" height="48"><div><span class="k k-game">Game</span><h2>Catch the Star</h2></div></div>
+  <div class="gbody">
+    <figure class="code"><figcaption>Example code</figcaption><img src="assets/elves/catch-the-star-code.png" alt="MakeCode blocks for Catch the Star" loading="lazy"><div class="hints"><b>Block hints:</b> This uses the Game blocks</div></figure>
+    <div class="side">
+      <div class="box"><h3>How it works</h3><p>The star zooms back and forth across the screen.</p><p>Press A when it&#x27;s exactly in the middle to catch it.</p><p>Miss it, and it&#x27;s game over!</p></div>
+      <div class="box better"><h3>Ideas to make it better</h3><ol><li>Make the star faster every time you score (make the pause shorter).</li><li>Play a sound when you catch the star.</li><li>Add a second star on another row for button B.</li></ol></div>
+      <p class="based">Based on the MakeCode tutorial: <a href="https://makecode.microbit.org/projects/snap-the-dot" target="_blank" rel="noopener">Snap the dot ↗</a></p>
+      <div class="acts"><a class="btn" href="https://makecode.microbit.org/" target="_blank" rel="noopener">Open MakeCode ↗</a><a class="back" href="#gifts">← All gifts</a></div>
+    </div>
+  </div>
+</section>
+</main>
+</body>
+</html>

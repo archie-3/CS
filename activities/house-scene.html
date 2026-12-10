@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Scene: House and Sun · Computing Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;500&family=Chakra+Petch:wght@600;700&family=Oxanium:wght@600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="t-turtle">
+<div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="../index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb"><a href="../turtle-intro.html">Year 8 › Python Turtle</a></span></div>
+<main class="shell">
+<a class="backlink" href="../turtle-intro.html">&larr; Back to Python Turtle</a>
+<div class="tags" style="margin-bottom:10px;">
+  <span class="tag debug">debug</span>
+  <span class="tag level">beginner</span>
+</div>
+<h1>My Scene: House and Sun</h1>
+<p style="max-width:60ch;">The house is drawn, but the roof lands inside it! Fix the bug, then build your scene.</p>
+
+<div class="instructions"><div class="eyebrow">Instructions</div>Run the program. The walls are a square 200 high, starting at y = -150, so the top of the walls is at y = -150 + 200 = 50. The roof starts in the wrong place. Fix the numbers in the roof&#x27;s goto(). Then build your scene: add a door (a rectangle), two windows (use a loop), and a sun (a filled circle) with rays drawn by a loop. Use the target picture to help.</div>
+
+
+
+<figure class="targetimg">
+  <div class="eyebrow">Your target picture</div>
+  <img src="../assets/house-scene-target.png" alt="Target picture for My Scene: House and Sun">
+</figure>
+
+<div class="codepanel">
+  <div class="codebar">
+    <span>house-scene.py</span>
+    <div class="actions">
+      <button onclick="copyCode('src-house-scene', this)">Copy code</button>
+      <button onclick="downloadCode('src-house-scene', 'house-scene.py')">Download .py</button>
+    </div>
+  </div>
+  <pre><code class="language-python"># My scene: house and sun (STARTER: there is a bug!)
+import turtle
+
+t = turtle.Turtle()
+t.speed(0)
+t.pensize(2)
+
+# ----- House walls: a square -----
+t.penup()
+t.goto(-100, -150)
+t.pendown()
+t.color(&quot;black&quot;, &quot;khaki&quot;)
+t.begin_fill()
+for i in range(4):
+    t.forward(200)
+    t.left(90)
+t.end_fill()
+
+# ----- Roof: a triangle on top of the walls -----
+# BUG: the roof is in the wrong place. Fix the goto() numbers.
+t.penup()
+t.goto(-100, -150)
+t.pendown()
+t.color(&quot;black&quot;, &quot;brown&quot;)
+t.begin_fill()
+for i in range(3):
+    t.forward(200)
+    t.left(120)
+t.end_fill()
+
+# ----- Add the door, windows and sun here -----
+
+t.hideturtle()
+turtle.done()
+</code></pre>
+</div>
+<textarea id="src-house-scene" style="position:absolute; left:-9999px; top:-9999px;" readonly># My scene: house and sun (STARTER: there is a bug!)
+import turtle
+
+t = turtle.Turtle()
+t.speed(0)
+t.pensize(2)
+
+# ----- House walls: a square -----
+t.penup()
+t.goto(-100, -150)
+t.pendown()
+t.color(&quot;black&quot;, &quot;khaki&quot;)
+t.begin_fill()
+for i in range(4):
+    t.forward(200)
+    t.left(90)
+t.end_fill()
+
+# ----- Roof: a triangle on top of the walls -----
+# BUG: the roof is in the wrong place. Fix the goto() numbers.
+t.penup()
+t.goto(-100, -150)
+t.pendown()
+t.color(&quot;black&quot;, &quot;brown&quot;)
+t.begin_fill()
+for i in range(3):
+    t.forward(200)
+    t.left(120)
+t.end_fill()
+
+# ----- Add the door, windows and sun here -----
+
+t.hideturtle()
+turtle.done()
+</textarea>
+
+<div class="extendblock">
+  <div class="eyebrow">Once it's debugged &mdash; extension tasks</div>
+  <p class="extend-lead">Work through these in order &mdash; each tier builds on the last.</p>
+  <div class="tiers"><div class="tier tier-bronze">
+  <div class="tier-badge">Bronze</div>
+  <ul><li>Fix the roof and add a door.</li></ul>
+</div><div class="tier tier-silver">
+  <div class="tier-badge">Silver</div>
+  <ul><li>Add two windows and a sun with 12 rays drawn by a loop.</li></ul>
+</div><div class="tier tier-gold">
+  <div class="tier-badge">Gold</div>
+  <ul><li>Make it yours: a tree, fence, clouds, night sky, or a whole street of houses.</li></ul>
+</div></div>
+</div>
+
+</main>
+<footer>Debug it. Extend it. Make it yours, then run it in Thonny.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="../copy.js"></script>
+</body>
+</html>

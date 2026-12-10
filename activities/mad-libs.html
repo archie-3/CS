@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mad Libs and level-up calculator · Computing Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;500&family=Chakra+Petch:wght@600;700&family=Oxanium:wght@600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="t-debug">
+<div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="../index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb"><a href="../python-programs.html">Year 9 › Fun Python programs</a></span></div>
+<main class="shell">
+<a class="backlink" href="../python-programs.html">&larr; Back to Fun Python programs</a>
+<div class="tags" style="margin-bottom:10px;">
+  <span class="tag extend">extend</span>
+  <span class="tag level">beginner</span>
+</div>
+<h1>Mad Libs and level-up calculator</h1>
+<p style="max-width:60ch;">Lesson 2: input() and converting data types.</p>
+
+<div class="instructions"><div class="eyebrow">Instructions</div>Fill the two ___ blanks: one asks the player for a word, the other turns the XP text into a whole number. Run the program and try it with 250 XP. Bug hunt: what happens if you take int() away?</div>
+
+
+
+
+
+<div class="codepanel">
+  <div class="codebar">
+    <span>mad-libs.py</span>
+    <div class="actions">
+      <button onclick="copyCode('src-mad-libs', this)">Copy code</button>
+      <button onclick="downloadCode('src-mad-libs', 'mad-libs.py')">Download .py</button>
+    </div>
+  </div>
+  <pre><code class="language-python"># ------------------------------------------------
+# Program: Mad Libs and Level-up Calculator
+# Author:  (your name)
+# Date:    (today&#x27;s date)
+# Purpose: Ask the player for words and numbers, then use them
+# ------------------------------------------------
+
+# ----- Part 1: Mad Libs (strings) -----
+animal = input(&quot;Type an animal: &quot;)
+food = ___(&quot;Type a food: &quot;)
+place = input(&quot;Type a place: &quot;)
+
+print()
+print(&quot;One day a&quot;, animal, &quot;walked into&quot;, place + &quot;.&quot;)
+print(&quot;It was very hungry, so it ate 100&quot;, food + &quot;!&quot;)
+
+# ----- Part 2: Level-up calculator (numbers) -----
+xp = input(&quot;How many XP points do you have? &quot;)
+xp = ___(xp)               # convert text to a whole number
+level = xp // 100 + 1      # every 100 XP = 1 level
+points_needed = 100 - (xp % 100)
+
+print(&quot;You are level&quot;, level)
+print(&quot;You need&quot;, points_needed, &quot;more XP to level up.&quot;)
+</code></pre>
+</div>
+<textarea id="src-mad-libs" style="position:absolute; left:-9999px; top:-9999px;" readonly># ------------------------------------------------
+# Program: Mad Libs and Level-up Calculator
+# Author:  (your name)
+# Date:    (today&#x27;s date)
+# Purpose: Ask the player for words and numbers, then use them
+# ------------------------------------------------
+
+# ----- Part 1: Mad Libs (strings) -----
+animal = input(&quot;Type an animal: &quot;)
+food = ___(&quot;Type a food: &quot;)
+place = input(&quot;Type a place: &quot;)
+
+print()
+print(&quot;One day a&quot;, animal, &quot;walked into&quot;, place + &quot;.&quot;)
+print(&quot;It was very hungry, so it ate 100&quot;, food + &quot;!&quot;)
+
+# ----- Part 2: Level-up calculator (numbers) -----
+xp = input(&quot;How many XP points do you have? &quot;)
+xp = ___(xp)               # convert text to a whole number
+level = xp // 100 + 1      # every 100 XP = 1 level
+points_needed = 100 - (xp % 100)
+
+print(&quot;You are level&quot;, level)
+print(&quot;You need&quot;, points_needed, &quot;more XP to level up.&quot;)
+</textarea>
+
+<div class="extendblock">
+  <div class="eyebrow">Once it's working, try this</div>
+  <ul><li>Add 3 more words to your story.</li>
+<li>Use float() to work out an average of 3 scores.</li></ul>
+</div>
+
+</main>
+<footer>Debug it. Extend it. Make it yours, then run it in Thonny.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="../copy.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guessing game · Computing Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;500&family=Chakra+Petch:wght@600;700&family=Oxanium:wght@600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="t-debug">
+<div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="../index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb"><a href="../python-programs.html">Year 9 › Fun Python programs</a></span></div>
+<main class="shell">
+<a class="backlink" href="../python-programs.html">&larr; Back to Fun Python programs</a>
+<div class="tags" style="margin-bottom:10px;">
+  <span class="tag extend">extend</span>
+  <span class="tag level">intermediate</span>
+</div>
+<h1>Guessing game</h1>
+<p style="max-width:60ch;">Lesson 5: Random numbers, loops and counting.</p>
+
+<div class="instructions"><div class="eyebrow">Instructions</div>Fill the three ___ blanks: the random function, the counter, and the comparison for &#x27;too low&#x27;. Play 3 times. What is the best strategy?</div>
+
+
+
+
+
+<div class="codepanel">
+  <div class="codebar">
+    <span>guessing-game.py</span>
+    <div class="actions">
+      <button onclick="copyCode('src-guessing-game', this)">Copy code</button>
+      <button onclick="downloadCode('src-guessing-game', 'guessing-game.py')">Download .py</button>
+    </div>
+  </div>
+  <pre><code class="language-python"># ------------------------------------------------
+# Program: Guessing Game
+# Author:  (your name)
+# Date:    (today&#x27;s date)
+# Purpose: The computer picks a secret number and the player guesses it
+# ------------------------------------------------
+
+# ----- Imports -----
+import random
+
+# ----- Variables -----
+secret = random.___(1, 50)   # a random whole number from 1 to 50
+guess = 0
+guesses = 0                      # counter
+
+# ----- Main program -----
+print(&quot;I am thinking of a number from 1 to 50.&quot;)
+
+while guess != secret:
+    guess = int(input(&quot;Your guess: &quot;))
+    guesses = ___
+
+    if guess &gt; secret:
+        print(&quot;Too high!&quot;)
+    elif guess ___ secret:
+        print(&quot;Too low!&quot;)
+
+print(&quot;You got it in&quot;, guesses, &quot;guesses!&quot;)
+</code></pre>
+</div>
+<textarea id="src-guessing-game" style="position:absolute; left:-9999px; top:-9999px;" readonly># ------------------------------------------------
+# Program: Guessing Game
+# Author:  (your name)
+# Date:    (today&#x27;s date)
+# Purpose: The computer picks a secret number and the player guesses it
+# ------------------------------------------------
+
+# ----- Imports -----
+import random
+
+# ----- Variables -----
+secret = random.___(1, 50)   # a random whole number from 1 to 50
+guess = 0
+guesses = 0                      # counter
+
+# ----- Main program -----
+print(&quot;I am thinking of a number from 1 to 50.&quot;)
+
+while guess != secret:
+    guess = int(input(&quot;Your guess: &quot;))
+    guesses = ___
+
+    if guess &gt; secret:
+        print(&quot;Too high!&quot;)
+    elif guess ___ secret:
+        print(&quot;Too low!&quot;)
+
+print(&quot;You got it in&quot;, guesses, &quot;guesses!&quot;)
+</textarea>
+
+<div class="extendblock">
+  <div class="eyebrow">Once it's working, try this</div>
+  <ul><li>Add easy, medium and hard levels.</li>
+<li>Allow only 7 guesses.</li></ul>
+</div>
+
+</main>
+<footer>Debug it. Extend it. Make it yours, then run it in Thonny.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="../copy.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Emoji Face · Computing Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;500&family=Chakra+Petch:wght@600;700&family=Oxanium:wght@600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="t-turtle">
+<div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="../index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb"><a href="../turtle-intro.html">Year 8 › Python Turtle</a></span></div>
+<main class="shell">
+<a class="backlink" href="../turtle-intro.html">&larr; Back to Python Turtle</a>
+<div class="tags" style="margin-bottom:10px;">
+  <span class="tag debug">debug</span>
+  <span class="tag level">beginner</span>
+</div>
+<h1>Emoji Face</h1>
+<p style="max-width:60ch;">A smiley face, but one eye is in the wrong place! Fix the bug, then add a mouth.</p>
+
+<div class="instructions"><div class="eyebrow">Instructions</div>Run the program. The face and the left eye are fine, but the right eye is in the wrong place. Eyes have the same y coordinate and opposite x coordinates. Fix the numbers in the right eye&#x27;s goto(). Then add a mouth: t.circle(80, 120) draws part of a circle. Use the target picture to help.</div>
+
+
+
+<figure class="targetimg">
+  <div class="eyebrow">Your target picture</div>
+  <img src="../assets/emoji-face-target.png" alt="Target picture for Emoji Face">
+</figure>
+
+<div class="codepanel">
+  <div class="codebar">
+    <span>emoji-face.py</span>
+    <div class="actions">
+      <button onclick="copyCode('src-emoji-face', this)">Copy code</button>
+      <button onclick="downloadCode('src-emoji-face', 'emoji-face.py')">Download .py</button>
+    </div>
+  </div>
+  <pre><code class="language-python"># Emoji face (STARTER: there is a bug!)
+import turtle
+
+t = turtle.Turtle()
+t.speed(0)
+t.pensize(3)
+
+# ----- Face: a big yellow circle -----
+# circle() draws from the BOTTOM of the circle, so we start at (0, -150)
+t.penup()
+t.goto(0, -150)
+t.pendown()
+t.color(&quot;black&quot;, &quot;gold&quot;)
+t.begin_fill()
+t.circle(150)
+t.end_fill()
+
+# ----- Left eye -----
+t.penup()
+t.goto(-50, 40)
+t.pendown()
+t.color(&quot;black&quot;, &quot;black&quot;)
+t.begin_fill()
+t.circle(20)
+t.end_fill()
+
+# ----- Right eye -----
+# BUG: the right eye is in the wrong place. Fix the goto() numbers.
+t.penup()
+t.goto(-50, -100)
+t.pendown()
+t.begin_fill()
+t.circle(20)
+t.end_fill()
+
+# ----- Add a mouth here -----
+
+t.hideturtle()
+turtle.done()
+</code></pre>
+</div>
+<textarea id="src-emoji-face" style="position:absolute; left:-9999px; top:-9999px;" readonly># Emoji face (STARTER: there is a bug!)
+import turtle
+
+t = turtle.Turtle()
+t.speed(0)
+t.pensize(3)
+
+# ----- Face: a big yellow circle -----
+# circle() draws from the BOTTOM of the circle, so we start at (0, -150)
+t.penup()
+t.goto(0, -150)
+t.pendown()
+t.color(&quot;black&quot;, &quot;gold&quot;)
+t.begin_fill()
+t.circle(150)
+t.end_fill()
+
+# ----- Left eye -----
+t.penup()
+t.goto(-50, 40)
+t.pendown()
+t.color(&quot;black&quot;, &quot;black&quot;)
+t.begin_fill()
+t.circle(20)
+t.end_fill()
+
+# ----- Right eye -----
+# BUG: the right eye is in the wrong place. Fix the goto() numbers.
+t.penup()
+t.goto(-50, -100)
+t.pendown()
+t.begin_fill()
+t.circle(20)
+t.end_fill()
+
+# ----- Add a mouth here -----
+
+t.hideturtle()
+turtle.done()
+</textarea>
+
+<div class="extendblock">
+  <div class="eyebrow">Once it's debugged &mdash; extension tasks</div>
+  <p class="extend-lead">Work through these in order &mdash; each tier builds on the last.</p>
+  <div class="tiers"><div class="tier tier-bronze">
+  <div class="tier-badge">Bronze</div>
+  <ul><li>Fix the eye and add a smile.</li></ul>
+</div><div class="tier tier-silver">
+  <div class="tier-badge">Silver</div>
+  <ul><li>Use a loop to draw both eyes.</li>
+<li>Add cheeks or glasses.</li></ul>
+</div><div class="tier tier-gold">
+  <div class="tier-badge">Gold</div>
+  <ul><li>Draw a different emotion: sad, surprised or sleepy.</li>
+<li>Draw 3 faces in a row.</li></ul>
+</div></div>
+</div>
+
+</main>
+<footer>Debug it. Extend it. Make it yours, then run it in Thonny.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="../copy.js"></script>
+</body>
+</html>

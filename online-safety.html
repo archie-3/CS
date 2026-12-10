@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online safety</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@600;700&display=swap">
+<style>
+/* VOICE calm, kind, practical  IDEA a safety shield badge  PICTURE four activity cards  COLOUR deep teal, sky, warm yellow  TYPE Lexend + Atkinson */
+:root{--teal:#0f5f63;--teal2:#137c80;--sky:#e6f4f4;--sun:#f6c445;--ink:#132b2c;--muted:#4b6566;--line:#cfe3e3;--ok:#1d7a46;--okbg:#e3f4ea;--no:#b3261e;--nobg:#fbe5e3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;font-family:"Atkinson Hyperlegible",system-ui,sans-serif;color:var(--ink);background:#fff;font-size:17px;line-height:1.55}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+h1,h2,h3{font-family:Lexend,sans-serif;line-height:1.1}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+</style>
+<!--cl-frame--><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap"><link rel="stylesheet" href="site.css"><!--/cl-frame--></head>
+<body>
+<!--cl-frame--><div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb">Online safety</span></div><!--/cl-frame-->
+<style>
+.hero{background:var(--teal);color:#fff}
+.hin{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:24px;align-items:center;padding:36px 20px 34px}
+.hero h1{font-size:clamp(32px,5vw,48px);margin:0 0 8px}
+.hero p{margin:0;color:#d8eeee;max-width:62ch}
+.shield{width:150px;height:150px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+.jump a{background:var(--sky);color:var(--teal);font-weight:700;text-decoration:none;padding:8px 14px;border-radius:999px;font-size:15px}
+@media(max-width:600px){.hin{grid-template-columns:1fr}.shield{display:none}}
+</style>
+<header class="hero"><div class="wrap hin">
+  <div><h1>Online safety</h1>
+  <p>Activities for every year group: keep your information private, spot scams, make strong passwords and know what to do if something online worries you.</p></div>
+  <svg class="shield" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 8 102 22v34c0 28-18 46-42 56C36 102 18 84 18 56V22Z" fill="#137c80" stroke="#f6c445" stroke-width="5"/><path d="M40 60l14 14 28-30" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div></header>
+
+<main class="wrap">
+<style>
+.yearpick{margin:22px 0 0}
+.yearpick h2{font-size:24px;color:var(--teal);margin:0 0 10px}
+.ygrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.yb{display:block;text-decoration:none;color:#fff;border-radius:16px;padding:16px 18px;transition:transform .15s}
+.yb:hover,.yb:focus-visible{transform:translateY(-3px)}
+.yb small{display:block;font-weight:700;opacity:.85;letter-spacing:.05em;text-transform:uppercase;font-size:13px}
+.yb b{display:block;font-family:Lexend,sans-serif;font-size:22px;margin:2px 0 4px}
+.yb span{font-size:15px;opacity:.92}
+</style>
+<section class="yearpick" aria-labelledby="yp-h"><h2 id="yp-h">Choose your year group</h2><div class="ygrid">
+<a class="yb" href="os-y7.html" style="background:#b4430e"><small>Year 7</small><b>Digital Defenders</b><span>Privacy, phishing, passwords, cyberbullying</span></a>
+<a class="yb" href="os-y8.html" style="background:#1d3f8f"><small>Year 8</small><b>Cyber Detectives</b><span>Malware, viruses, fake news, algorithms</span></a>
+<a class="yb" href="os-y9.html" style="background:#5b2a9e"><small>Year 9</small><b>AI and the Truth</b><span>AI bias, deepfakes, filter bubbles, human in the loop</span></a>
+<a class="yb" href="os-y10.html" style="background:#22303f"><small>Year 10</small><b>Cyber Security</b><span>OxfordAQA iGCSE 3.6: threats, prevention and exam practice</span></a>
+</div></section>
+<h2 style="font-size:24px;color:var(--teal);margin:26px 0 0">Activities for all ages</h2>
+<nav class="jump" aria-label="Sections"><a href="#share">Share or keep private?</a><a href="#phish">Phish or real?</a><a href="#password">Password power-up</a><a href="#whatif">What would you do?</a><a href="#ai">AI: smart or risky?</a><a href="#games">Games and lessons</a></nav>
+
+<style>
+.act{border:2px solid var(--line);border-radius:18px;padding:22px;margin-top:22px}
+.act h2{font-size:26px;margin:0;color:var(--teal)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px}
+.pill{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--sky);color:var(--teal)}
+.pill.ks{background:#fff4d1;color:#7a5600}
+.intro{margin:0 0 14px;color:var(--muted)}
+.q{background:var(--sky);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.q p{margin:0 0 10px;font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--teal);background:#fff;color:var(--teal);cursor:pointer}
+.btn:hover{background:var(--teal);color:#fff}
+.btn[disabled]{cursor:default;opacity:.55}
+.btn.picked{background:var(--teal);color:#fff;opacity:1}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.fb.ok{display:block;background:var(--okbg);color:#14532d}
+.fb.no{display:block;background:var(--nobg);color:#7f1d1d}
+.score{font-weight:700;color:var(--teal);margin:6px 0 0}
+.reset{margin-top:6px;background:transparent;border:0;color:var(--teal);text-decoration:underline;font:inherit;cursor:pointer;min-height:44px}
+.msg{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 10px;font-weight:400}
+.msg b{display:block;font-size:14px;color:var(--muted)}
+</style>
+
+<section class="act" id="share">
+  <h2>Share or keep private?</h2>
+  <div class="meta"><span class="pill ks">KS2 · Years 5–7</span><span class="pill">Privacy and security</span></div>
+  <p class="intro">Some information is fine to share online. Some should stay private, because it could help a stranger find you or get into your accounts. Choose for each one.</p>
+  <div id="shareQs"></div>
+  <p class="score" id="shareScore" aria-live="polite"></p>
+  <button class="reset" data-reset="share">Start again</button>
+</section>
+
+<section class="act" id="phish">
+  <h2>Phish or real?</h2>
+  <div class="meta"><span class="pill ks">KS2 and KS3 · Years 6–9</span><span class="pill">Privacy and security</span><span class="pill">Managing online information</span></div>
+  <p class="intro">Phishing messages try to trick you into clicking a link or giving away information. Read each message. Is it a phish, or is it probably real? (These are made-up examples.)</p>
+  <div id="phishQs"></div>
+  <p class="score" id="phishScore" aria-live="polite"></p>
+  <button class="reset" data-reset="phish">Start again</button>
+</section>
+
+<style>
+.pw{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}
+.pw label{font-weight:700;display:block;margin-bottom:6px}
+.pw input{font:inherit;font-size:18px;width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:12px}
+.meter{height:16px;border-radius:999px;background:#e5eded;overflow:hidden;margin:12px 0 6px}
+.meter i{display:block;height:100%;width:0;background:var(--no);transition:width .2s,background .2s}
+.verdict{font-weight:700;font-size:20px;margin:4px 0}
+.checks{list-style:none;padding:0;margin:8px 0 0}
+.checks li{padding:4px 0}
+.checks li::before{content:"✗ ";color:var(--no);font-weight:700}
+.checks li.done::before{content:"✓ ";color:var(--ok)}
+.tip{background:#fff4d1;border-radius:14px;padding:14px 16px}
+.tip h3{margin:0 0 6px;font-size:18px;color:#7a5600}
+.tip p{margin:0 0 8px}
+@media(max-width:760px){.pw{grid-template-columns:1fr}}
+</style>
+<section class="act" id="password">
+  <h2>Password power-up</h2>
+  <div class="meta"><span class="pill ks">KS2 and KS3 · Years 6–9</span><span class="pill">Privacy and security</span></div>
+  <p class="intro"><b>Never type a real password here.</b> Make up a practice one and watch how strong it gets. Nothing you type is saved or sent anywhere.</p>
+  <div class="pw">
+    <div>
+      <label for="pwIn">Practice password</label>
+      <input id="pwIn" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. purple tractor spoon">
+      <div class="meter" aria-hidden="true"><i id="pwBar"></i></div>
+      <p class="verdict" id="pwVerdict" aria-live="polite">Start typing…</p>
+      <ul class="checks" id="pwChecks"></ul>
+    </div>
+    <div class="tip"><h3>Three random words</h3>
+      <p>The UK's National Cyber Security Centre recommends joining three random words, like <b>purple tractor spoon</b>. Long passwords are hard to crack but easy to remember.</p>
+      <p>Use a different password for every account, and never share it, even with friends.</p></div>
+  </div>
+</section>
+
+<section class="act" id="whatif">
+  <h2>What would you do?</h2>
+  <div class="meta"><span class="pill ks">KS2 and KS3 · Years 5–9</span><span class="pill">Online relationships</span><span class="pill">Online bullying</span><span class="pill">Health and well-being</span></div>
+  <p class="intro">Choose the best thing to do. There is always someone who can help: a parent or carer, a teacher, or another trusted adult.</p>
+  <div id="whatQs"></div>
+  <p class="score" id="whatScore" aria-live="polite"></p>
+  <button class="reset" data-reset="what">Start again</button>
+</section>
+
+<style>
+.aitips{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 16px}
+.aitip{background:#fff4d1;border-radius:14px;padding:12px 14px}
+.aitip b{display:block;font-family:Lexend,sans-serif;color:#7a5600;font-size:17px;margin-bottom:2px}
+.aitip span{font-size:15px}
+.act h3{font-size:19px;color:var(--teal);margin:20px 0 10px}
+</style>
+<section class="act" id="ai">
+  <h2>AI: smart or risky?</h2>
+  <div class="meta"><span class="pill ks">KS2 and KS3 · Years 5–9</span><span class="pill">Managing online information</span><span class="pill">Privacy and security</span><span class="pill">Copyright and ownership</span></div>
+  <p class="intro">AI tools such as chatbots and picture makers can be very useful. But AI can be wrong, and people can use it to make fake pictures, videos and voices. Remember these four rules, then choose the best answer.</p>
+  <div class="aitips">
+    <div class="aitip"><b>1. Keep it private</b><span>Never give an AI your full name, school, address or photos of you.</span></div>
+    <div class="aitip"><b>2. Check it</b><span>AI can make mistakes. Check facts with another trusted website.</span></div>
+    <div class="aitip"><b>3. Is it real?</b><span>Pictures, videos and voices can be made by AI. Stop and think before you believe or share.</span></div>
+    <div class="aitip"><b>4. Be fair</b><span>Say when you used AI. Never make fake pictures of real people.</span></div>
+  </div>
+  <div id="aiQs"></div>
+  <p class="score" id="aiScore" aria-live="polite"></p>
+  <button class="reset" data-reset="ai">Start again</button>
+  <h3>Learn more about AI</h3>
+  <div class="cards" id="aiCards"></div>
+</section>
+
+<style>
+.games h2{font-size:26px;color:var(--teal);margin:34px 0 4px}
+.games .lead{margin:0 0 12px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--sky);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);display:grid;gap:4px;border:2px solid transparent;transition:transform .15s,border-color .15s}
+.card b{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.card small{font-weight:700;color:#7a5600}
+.card span{font-size:15px}
+.card:hover,.card:focus-visible{transform:translateY(-2px);border-color:var(--teal2)}
+.help{margin:28px 0 40px;background:var(--teal);color:#fff;border-radius:18px;padding:20px 22px}
+.help h2{margin:0 0 6px;font-size:22px}
+.help p{margin:0 0 6px;color:#e3f3f3}
+.help a{color:#fff;font-weight:700}
+</style>
+<section class="games" id="games">
+  <h2>Games and lessons</h2>
+  <p class="lead">Free UK resources. Games for pupils, and lessons for teachers to use in class.</p>
+  <div class="cards" id="gameCards"></div>
+</section>
+
+<section class="help">
+  <h2>Worried about something online?</h2>
+  <p>Tell a trusted adult: a parent or carer, your form tutor, or any teacher at school. You will not be in trouble.</p>
+  <p>Free helplines in Thailand:</p>
+  <ul class="lines">
+    <li><b>1387</b> Childline Thailand (สายเด็ก): for anyone under 18, free, 24 hours</li>
+    <li><b>1300</b> Social Assistance Centre (ศูนย์ช่วยเหลือสังคม): help if a child is being hurt or is not safe, 24 hours</li>
+    <li><b>1441</b> Online scam hotline (AOC): if you or your family have been tricked online, 24 hours</li>
+    <li><b>1323</b> Mental health hotline: if you feel very sad or worried</li>
+  </ul>
+</section>
+<style>.lines{margin:6px 0 0;padding-left:20px;color:#e3f3f3}.lines li{margin:4px 0}.lines b{color:var(--sun);font-size:19px;margin-right:6px}</style>
+</main>
+
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const SHARE = [
+  ["Your favourite football team", "share", "Fine to share. It doesn't tell anyone where you are or how to get into your accounts."],
+  ["Your home address", "private", "Keep private. It tells strangers exactly where to find you."],
+  ["Your passwords", "private", "Keep private, even from friends. Only a parent or carer should know them."],
+  ["A drawing you made (with no name on it)", "share", "Fine to share. Creative work without personal details is safe to post."],
+  ["A photo of you in your school uniform", "private", "Keep private. Your uniform shows which school you go to."],
+  ["Your full date of birth", "private", "Keep private. It is often used to check who you are, so scammers want it."],
+  ["Your favourite film", "share", "Fine to share. It's an opinion, not personal information."],
+  ["Your live location", "private", "Keep private. Turn location sharing off, or only share it with family."],
+  ["Your phone number", "private", "Keep private. Only give it to people you know in real life."],
+  ["A tip for beating a level in a game", "share", "Fine to share. Helping others is a great use of the internet!"]
+];
+const PHISH = [
+  ["From: Prize Team", "Congratulations!!! You have WON a free tablet. Click here in the next 10 minutes to claim it before it's gone!", "phish", "Phish. A prize you didn't enter, lots of !!!, and a rush to click are all red flags."],
+  ["From: Your school", "Reminder: sports day is on Friday. Please bring a water bottle and a hat.", "real", "Probably real. It asks for nothing, has no link and matches what you would expect from school."],
+  ["From: GameStore Support", "Your account will be DELETED today. Log in here and type your password to keep it.", "phish", "Phish. A threat, a deadline and a request for your password. Real companies never ask for your password."],
+  ["From: Grandma", "Hi love, see you on Sunday for lunch. Don't forget your coat!", "real", "Probably real. It's from someone you know, about something you expect, and asks for nothing."],
+  ["From: Free Coins", "Get 10,000 free game coins! Just enter your username, password and your parent's card number.", "phish", "Phish. 'Free' coins that need your password and a bank card are a scam."],
+  ["From: Unknown number", "Hi, I'm new in your class! What's your address so I can come round?", "phish", "Be careful. You can't tell who this really is. Don't share your address; tell a trusted adult."]
+];
+const WHAT = [
+  ["Someone keeps posting mean comments about you in a group chat.", [["Post mean comments back", false, "That can make things worse, and you could get in trouble too."], ["Screenshot it, block them and tell a trusted adult", true, "Yes. Keep evidence, block and report, and get support from an adult."], ["Ignore it and tell no one", false, "You don't have to deal with this alone. Tell a trusted adult."]]],
+  ["A player you don't know in an online game asks you to chat privately on another app.", [["Say no, stay in the game chat and tell a trusted adult", true, "Yes. People online aren't always who they say they are."], ["Agree, because they seem friendly", false, "Friendly strangers can still be unsafe. Don't move to private chats."], ["Give them your username on the other app", false, "Keep your other accounts private from people you don't know."]]],
+  ["You see a video online that upsets or scares you.", [["Keep watching to see what happens", false, "You can always stop. It's OK to close it."], ["Share it with friends", false, "Sharing spreads upsetting content to others."], ["Close it and tell a trusted adult how it made you feel", true, "Yes. Talking about it helps, and the adult can help you report it."]]],
+  ["A friend shares a 'shocking' news story that seems unbelievable.", [["Share it straight away", false, "Check first. False stories spread quickly."], ["Check if trusted news websites are reporting it too", true, "Yes. If trusted sources aren't reporting it, it may be fake."], ["Believe it because lots of people liked it", false, "Lots of likes doesn't make something true."]]],
+  ["You have been playing on your phone for hours and feel tired and grumpy.", [["Take a break and do something offline", true, "Yes. Breaks help your mood, sleep and focus."], ["Keep going: just one more level", false, "Apps are designed to keep you playing. You decide when to stop."], ["Play under the covers after bedtime", false, "Screens before bed make it harder to sleep."]]]
+];
+const AIQ = [
+  ["An AI chatbot asks for your name, your school and where you live.", [["Tell it, because it is only a computer", false, "AI apps can store what you type. Keep personal information private."], ["Don't tell it. Keep personal information private", true, "Yes. Never share your name, school or address with an AI."], ["Only tell it your school", false, "Your school is personal information too. Keep it private."]]],
+  ["An AI gives you an answer for your homework about a famous scientist.", [["Copy it straight into your work", false, "AI can be wrong, and copying is not your own work."], ["Believe it, because AI is always right", false, "AI makes mistakes and can even make up facts."], ["Check it with another trusted website or a book", true, "Yes. Always check AI answers with a trusted source."]]],
+  ["You see a video of a famous footballer saying something shocking.", [["Share it with everyone straight away", false, "Stop first. The video could be fake."], ["It could be made by AI. Check trusted news first", true, "Yes. AI can make fake videos, called deepfakes. Check before you believe or share."], ["Write an angry comment", false, "The video might not be real. Check first."]]],
+  ["A friend wants to use an AI app to make a funny fake picture of a classmate.", [["Help, because it is only a joke", false, "Fake pictures of real people can really hurt them, even as a joke."], ["Share it if it is funny", false, "Sharing a fake picture of someone without asking can hurt them."], ["Say no. If a fake picture is shared, tell a trusted adult", true, "Yes. Never make fake pictures of real people. Tell an adult if you see one."]]],
+  ["You get a voice message that sounds like your cousin. It asks for money urgently.", [["Check first: call your cousin back or ask an adult", true, "Yes. AI can copy voices. Always check with the real person."], ["Send the money quickly", false, "Scammers use AI to copy voices and rush you. Check first."], ["Reply with your parent's bank details", false, "Never share bank details. This could be a scam."]]],
+  ["Your teacher says you can use AI to get ideas for a story.", [["Let AI write the whole story and say it is yours", false, "That is not fair. Your teacher wants to see your own work."], ["Use AI for ideas, write it yourself and say you used AI", true, "Yes. Use AI to help you think, then be honest about it."], ["Don't write anything", false, "AI can help you start. Then you do the writing."]]],
+  ["You feel lonely and talk to an AI chatbot for hours every night.", [["Keep it secret from everyone", false, "You don't have to keep it secret. Talking to people helps."], ["Stop talking to real friends, because the AI is better", false, "AI is not a real friend. It cannot care about you like people do."], ["AI can be fun, but talk to real people you trust too", true, "Yes. If you feel lonely or sad, talk to a trusted adult or friend."]]]
+];
+const AICARDS = [
+  ["Experience AI", "Teachers · KS3 · ages 11–14", "Free lessons from the Raspberry Pi Foundation and Google DeepMind: what AI is, how it learns and bias.", "https://experience-ai.org/"],
+  ["Generative AI: advice for young people", "KS3 · ages 11+", "How generative AI works, the risks and how to use it safely (Hwb, Welsh Government).", "https://hwb.gov.wales/keeping-safe-online/generative-ai"],
+  ["Childnet: Generative AI cheat sheet", "Parents and carers", "A 2-page leaflet with young people's tips on using AI. Good to share with families.", "https://www.childnet.com/?p=12042"]
+];
+const GAMES = [
+  ["CyberSprinters", "KS2 · ages 7–11", "NCSC game: race against the clock and make smart choices to beat the cyber criminals.", "https://www.ncsc.gov.uk/collection/cybersprinters/the-game"],
+  ["Interland: Be Internet Legends", "KS2 · ages 7–11", "Google game with four lands: be Sharp, Alert, Secure and Kind online.", "https://beinternetawesome.withgoogle.com/en_uk/"],
+  ["CEOP Education (Thinkuknow)", "KS2 and KS3", "Choose your age: 8–10 for the Band Runner game, 11–18 for advice on friends, games and apps.", "https://www.thinkuknow.co.uk/"],
+  ["NCSC Key Stage 3 resources", "KS3 · ages 11–14", "Cyber security activities and games for secondary pupils.", "https://www.ncsc.gov.uk/cyber-skills/key-stage-3-resources"],
+  ["Childnet resources", "Teachers · KS2 and KS3", "Free online safety lessons, films and activities from the UK charity Childnet.", "https://www.childnet.com/resources/"],
+  ["UK Safer Internet Centre", "Teachers · all ages", "Safer Internet Day education packs and year-round resources.", "https://saferinternet.org.uk/education"],
+  ["ProjectEVOLVE", "Teachers · all ages", "Free toolkit mapped to the UK 'Education for a Connected World' framework (free sign-up).", "https://swgfl.org.uk/products/project-evolve/"]
+];
+
+function quiz(id, items, render, scoreId) {
+  const box = document.getElementById(id), sc = document.getElementById(scoreId);
+  let right = 0, done = 0;
+  box.innerHTML = items.map((it, i) => render(it, i)).join("");
+  sc.textContent = "";
+  box.onclick = e => {
+    const b = e.target.closest("button[data-q]"); if (!b) return;
+    const q = b.closest(".q"); if (q.dataset.done) return;
+    q.dataset.done = "1"; done++;
+    q.querySelectorAll("button").forEach(x => x.disabled = true); b.classList.add("picked");
+    const good = b.dataset.good === "1"; if (good) right++;
+    const fb = q.querySelector(".fb"); fb.textContent = (good ? "✓ " : "✗ ") + b.dataset.why; fb.className = "fb " + (good ? "ok" : "no");
+    sc.textContent = done === items.length ? `You got ${right} out of ${items.length}.` + (right === items.length ? " Brilliant!" : " Try again to beat your score.") : "";
+  };
+}
+function renderShare(it, i) {
+  const opt = (v, label) => `<button class="btn" data-q="${i}" data-good="${it[1] === v ? 1 : 0}" data-why="${esc(it[2])}">${label}</button>`;
+  return `<div class="q"><p>${esc(it[0])}</p><div class="btns">${opt("share", "Share")}${opt("private", "Keep private")}</div><div class="fb" role="status"></div></div>`;
+}
+function renderPhish(it, i) {
+  const opt = (v, label) => `<button class="btn" data-q="${i}" data-good="${it[2] === v ? 1 : 0}" data-why="${esc(it[3])}">${label}</button>`;
+  return `<div class="q"><div class="msg"><b>${esc(it[0])}</b>${esc(it[1])}</div><div class="btns">${opt("phish", "Phish")}${opt("real", "Probably real")}</div><div class="fb" role="status"></div></div>`;
+}
+function renderWhat(it, i) {
+  return `<div class="q"><p>${esc(it[0])}</p><div class="btns">${it[1].map(o => `<button class="btn" data-q="${i}" data-good="${o[1] ? 1 : 0}" data-why="${esc(o[2])}">${esc(o[0])}</button>`).join("")}</div><div class="fb" role="status"></div></div>`;
+}
+const RUN = {share: () => quiz("shareQs", SHARE, renderShare, "shareScore"), phish: () => quiz("phishQs", PHISH, renderPhish, "phishScore"), what: () => quiz("whatQs", WHAT, renderWhat, "whatScore"), ai: () => quiz("aiQs", AIQ, renderWhat, "aiScore")};
+Object.values(RUN).forEach(f => f());
+document.querySelectorAll("[data-reset]").forEach(b => b.addEventListener("click", () => RUN[b.dataset.reset]()));
+
+const cardHTML = g => `<a class="card" href="${g[3]}" target="_blank" rel="noopener"><small>${esc(g[1])}</small><b>${esc(g[0])} <span aria-hidden="true">↗</span></b><span>${esc(g[2])}</span></a>`;
+document.getElementById("aiCards").innerHTML = AICARDS.map(cardHTML).join("");
+document.getElementById("gameCards").innerHTML = GAMES.map(g => `<a class="card" href="${g[3]}" target="_blank" rel="noopener"><small>${esc(g[1])}</small><b>${esc(g[0])} <span aria-hidden="true">↗</span></b><span>${esc(g[2])}</span></a>`).join("");
+
+const COMMON = ["password", "123456", "qwerty", "iloveyou", "football", "letmein", "abc123", "admin"];
+const pwIn = document.getElementById("pwIn"), bar = document.getElementById("pwBar"), verdict = document.getElementById("pwVerdict"), checks = document.getElementById("pwChecks");
+function rate() {
+  const p = pwIn.value, words = p.trim().split(/[\s\-_.]+/).filter(w => w.length >= 3);
+  const tests = [
+    ["At least 12 characters", p.length >= 12],
+    ["Three or more words", words.length >= 3],
+    ["Not a common password", p.length > 0 && !COMMON.some(c => p.toLowerCase().includes(c))],
+    ["Includes a number or symbol (bonus)", /[\d\W_]/.test(p.replace(/\s/g, ""))]
+  ];
+  const pts = tests.reduce((n, t, i) => n + (t[1] ? (i === 3 ? 0.5 : 1) : 0), 0) + Math.min(p.length / 24, 1);
+  const pct = p ? Math.min(100, Math.round(pts / 4.5 * 100)) : 0;
+  bar.style.width = pct + "%";
+  bar.style.background = pct < 40 ? "var(--no)" : pct < 75 ? "var(--sun)" : "var(--ok)";
+  verdict.textContent = !p ? "Start typing…" : pct < 40 ? "Weak: easy to guess" : pct < 75 ? "OK: make it longer" : "Strong: great password!";
+  checks.innerHTML = tests.map(t => `<li class="${t[1] ? "done" : ""}">${t[0]}</li>`).join("");
+}
+pwIn.addEventListener("input", rate); rate();
+}
+</script>
+</body>
+</html>

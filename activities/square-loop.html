@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Predict, Test: the Square · Computing Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;500&family=Chakra+Petch:wght@600;700&family=Oxanium:wght@600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="t-turtle">
+<div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="../index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb"><a href="../turtle-intro.html">Year 8 › Python Turtle</a></span></div>
+<main class="shell">
+<a class="backlink" href="../turtle-intro.html">&larr; Back to Python Turtle</a>
+<div class="tags" style="margin-bottom:10px;">
+  <span class="tag extend">extend</span>
+  <span class="tag level">beginner</span>
+</div>
+<h1>Predict, Test: the Square</h1>
+<p style="max-width:60ch;">Two squares: one with 8 lines of code, one with a for loop.</p>
+
+<div class="instructions"><div class="eyebrow">Instructions</div>Before you run it, PREDICT: draw on paper what you think the program will make. Then TEST: run it in Thonny. Were you right? The first square uses 8 lines of code. The second square uses a for loop to repeat 2 lines 4 times. The lines inside the loop are indented by 4 spaces.</div>
+
+
+
+
+
+<div class="codepanel">
+  <div class="codebar">
+    <span>square-loop.py</span>
+    <div class="actions">
+      <button onclick="copyCode('src-square-loop', this)">Copy code</button>
+      <button onclick="downloadCode('src-square-loop', 'square-loop.py')">Download .py</button>
+    </div>
+  </div>
+  <pre><code class="language-python"># Square: without a loop, then with a loop
+import turtle
+
+t = turtle.Turtle()
+t.shape(&quot;turtle&quot;)
+t.pensize(3)
+
+# Square 1: 8 lines of code
+t.color(&quot;red&quot;)
+t.forward(100)
+t.right(90)
+t.forward(100)
+t.right(90)
+t.forward(100)
+t.right(90)
+t.forward(100)
+t.right(90)
+
+# Move to a new place without drawing
+t.penup()
+t.goto(150, 0)
+t.pendown()
+
+# Square 2: the same square with a for loop
+t.color(&quot;green&quot;)
+for i in range(4):
+    t.forward(100)
+    t.right(90)
+
+turtle.done()
+</code></pre>
+</div>
+<textarea id="src-square-loop" style="position:absolute; left:-9999px; top:-9999px;" readonly># Square: without a loop, then with a loop
+import turtle
+
+t = turtle.Turtle()
+t.shape(&quot;turtle&quot;)
+t.pensize(3)
+
+# Square 1: 8 lines of code
+t.color(&quot;red&quot;)
+t.forward(100)
+t.right(90)
+t.forward(100)
+t.right(90)
+t.forward(100)
+t.right(90)
+t.forward(100)
+t.right(90)
+
+# Move to a new place without drawing
+t.penup()
+t.goto(150, 0)
+t.pendown()
+
+# Square 2: the same square with a for loop
+t.color(&quot;green&quot;)
+for i in range(4):
+    t.forward(100)
+    t.right(90)
+
+turtle.done()
+</textarea>
+
+<div class="extendblock">
+  <div class="eyebrow">Once it's debugged &mdash; extension tasks</div>
+  <p class="extend-lead">Work through these in order &mdash; each tier builds on the last.</p>
+  <div class="tiers"><div class="tier tier-bronze">
+  <div class="tier-badge">Bronze</div>
+  <ul><li>Change the size of the squares.</li></ul>
+</div><div class="tier tier-silver">
+  <div class="tier-badge">Silver</div>
+  <ul><li>Draw a row of 3 squares using goto().</li></ul>
+</div><div class="tier tier-gold">
+  <div class="tier-badge">Gold</div>
+  <ul><li>Make a square spiral: make each line 10 longer than the last.</li></ul>
+</div></div>
+</div>
+
+</main>
+<footer>Debug it. Extend it. Make it yours, then run it in Thonny.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="../copy.js"></script>
+</body>
+</html>

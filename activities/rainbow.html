@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rainbow Stripes · Computing Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;500&family=Chakra+Petch:wght@600;700&family=Oxanium:wght@600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="t-turtle">
+<div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="../index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb"><a href="../turtle-intro.html">Year 8 › Python Turtle</a></span></div>
+<main class="shell">
+<a class="backlink" href="../turtle-intro.html">&larr; Back to Python Turtle</a>
+<div class="tags" style="margin-bottom:10px;">
+  <span class="tag extend">extend</span>
+  <span class="tag level">beginner</span>
+</div>
+<h1>Rainbow Stripes</h1>
+<p style="max-width:60ch;">A loop goes through a list of colours to draw a rainbow.</p>
+
+<div class="instructions"><div class="eyebrow">Instructions</div>Run the program. colours is a list. The for loop takes each colour in turn and draws a stripe, then y = y - 40 moves down for the next stripe. Change the order of the colours, then add a 7th colour.</div>
+
+
+
+
+
+<div class="codepanel">
+  <div class="codebar">
+    <span>rainbow.py</span>
+    <div class="actions">
+      <button onclick="copyCode('src-rainbow', this)">Copy code</button>
+      <button onclick="downloadCode('src-rainbow', 'rainbow.py')">Download .py</button>
+    </div>
+  </div>
+  <pre><code class="language-python"># Rainbow stripes: a loop goes through a list of colours
+import turtle
+
+t = turtle.Turtle()
+t.speed(0)
+
+# a list of colours
+colours = [&quot;red&quot;, &quot;orange&quot;, &quot;yellow&quot;, &quot;green&quot;, &quot;blue&quot;, &quot;purple&quot;]
+y = 150                 # top of the first stripe
+
+for colour in colours:
+    t.penup()
+    t.goto(-200, y)
+    t.pendown()
+    t.color(colour)
+    t.begin_fill()
+    for i in range(2):          # rectangle 400 x 40
+        t.forward(400)
+        t.right(90)
+        t.forward(40)
+        t.right(90)
+    t.end_fill()
+    y = y - 40                  # move down for the next stripe
+
+t.hideturtle()
+turtle.done()
+</code></pre>
+</div>
+<textarea id="src-rainbow" style="position:absolute; left:-9999px; top:-9999px;" readonly># Rainbow stripes: a loop goes through a list of colours
+import turtle
+
+t = turtle.Turtle()
+t.speed(0)
+
+# a list of colours
+colours = [&quot;red&quot;, &quot;orange&quot;, &quot;yellow&quot;, &quot;green&quot;, &quot;blue&quot;, &quot;purple&quot;]
+y = 150                 # top of the first stripe
+
+for colour in colours:
+    t.penup()
+    t.goto(-200, y)
+    t.pendown()
+    t.color(colour)
+    t.begin_fill()
+    for i in range(2):          # rectangle 400 x 40
+        t.forward(400)
+        t.right(90)
+        t.forward(40)
+        t.right(90)
+    t.end_fill()
+    y = y - 40                  # move down for the next stripe
+
+t.hideturtle()
+turtle.done()
+</textarea>
+
+<div class="extendblock">
+  <div class="eyebrow">Once it's debugged &mdash; extension tasks</div>
+  <p class="extend-lead">Work through these in order &mdash; each tier builds on the last.</p>
+  <div class="tiers"><div class="tier tier-bronze">
+  <div class="tier-badge">Bronze</div>
+  <ul><li>Change the colours and their order.</li></ul>
+</div><div class="tier tier-silver">
+  <div class="tier-badge">Silver</div>
+  <ul><li>Add a 7th stripe. What else must change?</li>
+<li>Make thinner or wider stripes.</li></ul>
+</div><div class="tier tier-gold">
+  <div class="tier-badge">Gold</div>
+  <ul><li>Draw vertical stripes, or a striped banner in your own colours.</li></ul>
+</div></div>
+</div>
+
+</main>
+<footer>Debug it. Extend it. Make it yours, then run it in Thonny.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="../copy.js"></script>
+</body>
+</html>

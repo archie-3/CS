@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Year 7 Online safety: Digital Defenders</title>
+<meta name="description" content="Year 7 online safety: Learn to protect your information, spot scams, make strong passwords and stand up to cyberbullying.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@600;700&display=swap">
+<style>:root{--c:#b4430e;--lt:#fdeee4;--acc:#ffd166;--c2:color-mix(in srgb,#b4430e 70%,#fff)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;font-family:"Atkinson Hyperlegible",system-ui,sans-serif;color:#17202a;background:#fff;font-size:17px;line-height:1.55}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+h1,h2,h3{font-family:Lexend,sans-serif;line-height:1.15}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.hero{background:var(--c);color:#fff}
+.hin{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:24px;align-items:center;padding:34px 20px}
+.kick{font-weight:700;color:var(--acc);letter-spacing:.06em;text-transform:uppercase;font-size:14px;margin:0 0 6px}
+.hero h1{font-size:clamp(32px,5vw,50px);margin:0 0 8px}
+.hero p.sub{margin:0;opacity:.92;max-width:62ch}
+.badge{width:140px;height:140px}
+@media(max-width:620px){.hin{grid-template-columns:1fr}.badge{display:none}}
+.yrs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.yrs a{font-weight:700;text-decoration:none;padding:7px 14px;border-radius:999px;font-size:15px;background:var(--lt);color:var(--c)}
+.yrs a[aria-current]{background:var(--c);color:#fff}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.jump a{color:var(--c);font-weight:700;font-size:15px}
+section.blk{margin-top:30px}
+h2{font-size:28px;color:var(--c);margin:0 0 6px}
+.lead{margin:0 0 14px;color:#4a5560}
+.ladder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rung{border-radius:14px;padding:14px 16px;background:var(--lt);border-top:6px solid var(--c)}
+.rung b{display:block;font-family:Lexend,sans-serif;color:var(--c)}
+.rung:nth-child(1){border-top-color:#9aa6b2}.rung:nth-child(3){border-top-color:var(--acc)}
+.cur{font-size:14px;color:#4a5560;margin:10px 0 0}
+@media(max-width:760px){.ladder{grid-template-columns:1fr}}
+.threats{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.th{border:2px solid var(--lt);border-radius:16px;padding:16px 18px;background:#fff}
+.spec{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--c);color:#fff;margin-bottom:6px}
+.spec.beyond{background:#fff;color:#6b7680;border:1px dashed #9aa6b2}
+.th p.why{font-size:15px;background:var(--lt);border-radius:10px;padding:8px 10px;margin:0}
+.def{margin-top:12px;background:var(--lt);border-left:6px solid var(--c);border-radius:10px;padding:12px 14px}
+.def b{color:var(--c);font-family:Lexend,sans-serif}
+.th h3{margin:0 0 4px;color:var(--c);font-size:21px}
+.th p{margin:0 0 10px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.spot,.fix{border-radius:12px;padding:10px 12px;font-size:15px}
+.spot{background:#fff1ef}.fix{background:#e9f7ef}
+.spot b,.fix b{display:block;font-size:13px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:4px}
+.spot b{color:#a3261a}.fix b{color:#17673b}
+.spot ul,.fix ul{margin:0;padding-left:18px}
+.spot li,.fix li{margin:2px 0}
+@media(max-width:420px){.cols{grid-template-columns:1fr}}
+.act{border:2px solid var(--lt);border-radius:18px;padding:20px 22px;margin-top:18px}
+.act h3{font-size:23px;margin:0 0 4px;color:var(--c)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--lt);color:var(--c);margin-bottom:8px}
+.q{background:var(--lt);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.q p{margin:0 0 10px;font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--c);background:#fff;color:var(--c);cursor:pointer;text-align:left}
+.btn:hover{background:var(--c);color:#fff}
+.btn[disabled]{cursor:default;opacity:.5}
+.btn.picked{background:var(--c);color:#fff;opacity:1}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.fb.ok{display:block;background:#e3f4ea;color:#14532d}
+.fb.no{display:block;background:#fbe5e3;color:#7f1d1d}
+.score{font-weight:700;color:var(--c);margin:6px 0 0}
+.reset{background:transparent;border:0;color:var(--c);text-decoration:underline;font:inherit;cursor:pointer;min-height:44px;padding:0}
+.mail{background:#fff;border:2px solid #d6dde4;border-radius:12px;padding:14px 16px;line-height:2}
+.mail .hd{display:block;font-size:14px;color:#4a5560;border-bottom:1px solid #e3e8ed;margin-bottom:6px;padding-bottom:4px;line-height:1.5}
+.seg{font:inherit;background:transparent;border:0;border-bottom:2px dashed #b8c2cc;padding:2px 2px;margin:0 1px;cursor:pointer;color:inherit;text-align:left;line-height:1.6}
+.seg:hover{background:#fff6d6}
+.seg[aria-pressed="true"]{background:#ffe08a;border-bottom-color:#b07d00}
+.seg.hit{background:#c9efd6;border-bottom-color:#17673b}
+.seg.miss{background:#ffd9d4;border-bottom-color:#a3261a}
+.seg.wrong{background:#eceff2;text-decoration:line-through}
+.seg[disabled]{cursor:default}
+.check{margin-top:12px;font:inherit;font-weight:700;min-height:44px;padding:8px 20px;border-radius:12px;border:0;background:var(--c);color:#fff;cursor:pointer}
+.reasons{margin:12px 0 0;padding-left:20px}
+.reasons li{margin:4px 0}
+.reasons li.missed::marker{color:#a3261a}
+.rv{background:var(--lt);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.rv p{margin:0 0 8px;font-weight:700}
+.rv textarea{width:100%;min-height:70px;font:inherit;font-size:16px;padding:10px;border:2px solid #d6dde4;border-radius:10px;resize:vertical}
+.rv .ans{display:none;background:#fff;border-left:5px solid var(--c);border-radius:8px;padding:10px 12px;margin-top:10px}
+.rv .ans.show{display:block}
+.fq{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.fqt{font-weight:700;font-size:19px;margin:0 0 10px}
+.bank{background:#fff8dc;border-radius:12px;padding:10px 12px;margin-bottom:12px;line-height:2}
+.bank span{display:inline-block;background:#fff;border:1px solid #e6d27a;border-radius:999px;padding:0 10px;margin:0 4px;font-size:15px;line-height:1.7}
+.fl{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;align-items:start;background:var(--lt);border-radius:12px;padding:10px 12px;margin-bottom:8px;line-height:2.2}
+.fn{width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;display:grid;place-items:center;line-height:1;margin-top:4px}
+.fl input{font:inherit;font-size:16px;border:0;border-bottom:2px solid var(--c);background:#fff;border-radius:6px 6px 0 0;padding:2px 8px;width:min(260px,100%);margin:0 4px}
+.copied{font-weight:700;color:var(--c)}
+.tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.task{border:3px solid var(--c);border-radius:18px;padding:18px 20px;background:#fff}
+.tnum{display:inline-block;background:var(--acc);color:#17202a;font-weight:700;font-size:13px;padding:2px 10px;border-radius:999px}
+.task h3{margin:6px 0 4px;color:var(--c);font-size:22px}
+.tmeta{font-size:15px;color:#4a5560;margin:0 0 8px}
+.task ol{margin:0 0 12px;padding-left:22px}
+.task ol li{margin:4px 0}
+.tcheck{background:var(--lt);border-radius:12px;padding:10px 12px}
+.tcheck b{color:var(--c)}
+.tcheck ul{margin:4px 0 0;padding-left:0;list-style:none}
+.tcheck li::before{content:"☐ ";color:var(--c);font-weight:700}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.wc{font:inherit;text-align:left;min-height:96px;border-radius:14px;border:2px solid var(--c);background:#fff;color:#17202a;padding:12px 14px;cursor:pointer}
+.wc b{font-family:Lexend,sans-serif;color:var(--c);font-size:18px}
+.wc span{display:none;font-size:15px}
+.wc small{display:block;color:#6b7680;font-size:13px;margin-top:6px}
+.wc[aria-pressed="true"]{background:var(--lt)}
+.wc[aria-pressed="true"] span{display:block}
+.wc[aria-pressed="true"] small{display:none}
+.help{margin:34px 0 40px;background:var(--c);color:#fff;border-radius:18px;padding:20px 22px}
+.help h2{margin:0 0 6px;font-size:22px;color:#fff}
+.help p{margin:0 0 6px;opacity:.94}
+.lines{margin:6px 0 0;padding-left:20px}
+.lines li{margin:4px 0}
+.lines b{color:var(--acc);font-size:19px;margin-right:6px}
+</style>
+<!--cl-frame--><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap"><link rel="stylesheet" href="site.css"><!--/cl-frame--></head>
+<body>
+<!--cl-frame--><div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb"><a href="online-safety.html">Online safety</a></span></div><!--/cl-frame--><header class="hero"><div class="wrap hin">
+  <div><p class="kick">Year 7 · Online safety</p><h1>Digital Defenders</h1><p class="sub">Learn to protect your information, spot scams, make strong passwords and stand up to cyberbullying.</p></div>
+  <svg class="badge" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 8 102 22v34c0 28-18 46-42 56C36 102 18 84 18 56V22Z" fill="var(--c2)" stroke="var(--acc)" stroke-width="5"/><path d="M40 60l14 14 28-30" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div></header>
+<main class="wrap">
+<nav class="yrs" aria-label="Year groups"><a href="os-y7.html" aria-current="page">Year 7</a><a href="os-y8.html">Year 8</a><a href="os-y9.html">Year 9</a><a href="os-y10.html">Year 10</a><a href="online-safety.html">All ages</a></nav>
+<nav class="jump" aria-label="On this page"><a href="#learn">What you will learn</a><a href="#threats">Threats and solutions</a><a href="#activities">Activities</a><a href="#words">Key words</a><a href="#next">Next task</a></nav>
+
+<section class="blk" id="learn">
+  <h2>What you will learn</h2>
+  <p class="lead">Digital literacy, AI and security (C4). Where are you now? Where can you get to?</p>
+  <div class="ladder"><div class="rung"><b>Working towards</b>I can name personal information to keep private, and a trusted adult I can tell.</div><div class="rung"><b>Secure</b>I can spot the signs of phishing and cyberbullying, and choose a safe response.</div><div class="rung"><b>Extending</b>I can explain why scammers and bullies use these tricks, and give advice to a younger pupil.</div></div>
+</section>
+
+<section class="blk" id="threats">
+  <h2>Threats and solutions</h2>
+  <p class="lead">For each threat: what it is, how to spot it, and what to do.</p>
+  <div class="threats"><article class="th"><h3>Oversharing</h3><p>Everything you post leaves a digital footprint. Strangers can use it to find you.</p><div class="cols"><div class="spot"><b>How to spot it</b><ul><li>Photos in your school uniform</li><li>Location tags or your street in the background</li><li>Your full name, birthday or phone number on a profile</li></ul></div><div class="fix"><b>What to do</b><ul><li>Make your accounts private</li><li>Turn off location sharing</li><li>Ask: would I be happy for my teacher to see this?</li></ul></div></div></article><article class="th"><h3>Phishing and scams</h3><p>Fake messages that try to trick you into clicking a link or giving away information.</p><div class="cols"><div class="spot"><b>How to spot it</b><ul><li>It rushes you: &#x27;act now!&#x27;</li><li>It&#x27;s too good to be true: free prizes or coins</li><li>It asks for your password or a code</li><li>Strange sender, link or spelling mistakes</li></ul></div><div class="fix"><b>What to do</b><ul><li>Don&#x27;t click links or open attachments</li><li>Check with a trusted adult</li><li>Report it, then delete it</li></ul></div></div></article><article class="th"><h3>Weak passwords</h3><p>If someone guesses your password, they can take over your account.</p><div class="cols"><div class="spot"><b>How to spot it</b><ul><li>Short passwords like 123456</li><li>Your name, pet or birthday</li><li>The same password on every account</li></ul></div><div class="fix"><b>What to do</b><ul><li>Use three random words</li><li>A different password for each account</li><li>Turn on 2-step verification</li></ul></div></div></article><article class="th"><h3>Cyberbullying</h3><p>Hurting someone online again and again, on purpose.</p><div class="cols"><div class="spot"><b>How to spot it</b><ul><li>Mean messages or comments</li><li>Leaving someone out of group chats on purpose</li><li>Sharing embarrassing photos</li><li>Fake accounts pretending to be someone</li></ul></div><div class="fix"><b>What to do</b><ul><li>Don&#x27;t reply</li><li>Screenshot, block and report</li><li>Tell a trusted adult</li><li>Be an upstander: support the person</li></ul></div></div></article><article class="th"><h3>Apps that keep you hooked</h3><p>Many games and apps are designed to keep you playing for longer.</p><div class="cols"><div class="spot"><b>How to spot it</b><ul><li>Streaks you &#x27;must not lose&#x27;</li><li>Endless scrolling and autoplay</li><li>Loot boxes and daily rewards</li></ul></div><div class="fix"><b>What to do</b><ul><li>Set a time limit</li><li>Turn off notifications</li><li>Take breaks and do something offline</li></ul></div></div></article></div>
+</section>
+
+
+<section class="blk" id="activities">
+  <h2>Activities</h2>
+  <p class="lead">Nothing you type or click here is saved or sent anywhere.</p>
+  <div class="act" id="flags"><h3>Spot the red flags</h3><span class="tag">Click the red flags</span><p class="lead">This message arrived in a pupil&#x27;s inbox. Click every part that looks suspicious, then press Check.</p><div id="box-flags"></div><button class="reset" data-reset="flags">Start again</button></div><div class="act" id="banter"><h3>Banter or bullying?</h3><span class="tag">Choose an answer</span><p class="lead">Banter is a joke that everyone enjoys. If it hurts someone or keeps happening, it is bullying.</p><div id="box-banter"></div><button class="reset" data-reset="banter">Start again</button></div><div class="act" id="defender"><h3>Be a Digital Defender</h3><span class="tag">Choose an answer</span><p class="lead">Choose the safest thing to do.</p><div id="box-defender"></div><button class="reset" data-reset="defender">Start again</button></div>
+</section>
+
+<section class="blk" id="words">
+  <h2>Key words</h2>
+  <p class="lead">Say the word, guess the meaning, then tap to check.</p>
+  <div class="words"><button class="wc" aria-pressed="false"><b>Personal information</b><span>Information about you, such as your name, address, school or birthday.</span><small>Tap to see the meaning</small></button><button class="wc" aria-pressed="false"><b>Digital footprint</b><span>The trail of everything you post and do online.</span><small>Tap to see the meaning</small></button><button class="wc" aria-pressed="false"><b>Phishing</b><span>A fake message that tries to trick you into giving information or clicking a link.</span><small>Tap to see the meaning</small></button><button class="wc" aria-pressed="false"><b>Scam</b><span>A trick to steal your money, information or account.</span><small>Tap to see the meaning</small></button><button class="wc" aria-pressed="false"><b>2-step verification</b><span>A second check, like a code on your phone, when you log in.</span><small>Tap to see the meaning</small></button><button class="wc" aria-pressed="false"><b>Cyberbullying</b><span>Hurting someone online again and again, on purpose.</span><small>Tap to see the meaning</small></button><button class="wc" aria-pressed="false"><b>Upstander</b><span>Someone who helps when they see bullying, instead of just watching.</span><small>Tap to see the meaning</small></button><button class="wc" aria-pressed="false"><b>Block</b><span>Stop someone from contacting you.</span><small>Tap to see the meaning</small></button><button class="wc" aria-pressed="false"><b>Report</b><span>Tell the app or website about something harmful.</span><small>Tap to see the meaning</small></button><button class="wc" aria-pressed="false"><b>Privacy settings</b><span>Settings that control who can see your posts and information.</span><small>Tap to see the meaning</small></button></div>
+</section>
+
+<section class="blk" id="next">
+  <h2>Next task to share with your teacher</h2>
+  <p class="lead">Finished the activities? Choose a task. You can make it in Google Slides, Canva or on paper, then share it with your teacher.</p>
+  <div class="tasks"><article class="task"><span class="tnum">Task 1</span><h3>Design a scam (then catch it!)</h3><p class="tmeta"><b>Time:</b> 20–25 minutes · <b>Make:</b> A fake scam message or pop-up, made in Google Slides, Canva or on paper.</p><ol><li>Choose a type: email, text message, game chat or pop-up.</li><li>Hide at least 4 red flags in it (rushing you, a prize, a strange link, a spelling mistake…).</li><li>Swap with a partner. Can they find all your red flags?</li><li>On the back or a second slide, list your red flags and explain each one.</li></ol><div class="tcheck"><b>Success checklist</b><ul><li>At least 4 red flags</li><li>Each red flag explained</li><li>No real names, logos or links</li></ul></div></article><article class="task"><span class="tnum">Task 2</span><h3>Staying-safe poster for Year 5</h3><p class="tmeta"><b>Time:</b> 20–25 minutes · <b>Make:</b> A poster or one slide: &#x27;5 ways to stay safe online&#x27;.</p><ol><li>Write 5 tips, one for each threat on this page.</li><li>Use short sentences that a 9-year-old can read.</li><li>Add an icon or picture for each tip.</li><li>Add: &#x27;Tell a trusted adult&#x27; and one Thai helpline number.</li></ol><div class="tcheck"><b>Success checklist</b><ul><li>5 clear tips</li><li>Pictures or icons</li><li>Easy words for younger children</li></ul></div></article></div>
+</section>
+
+<section class="help">
+  <h2>Worried about something online?</h2>
+  <p>Tell a trusted adult: a parent or carer, your form tutor, or any teacher at school. You will not be in trouble.</p>
+  <p>Free helplines in Thailand:</p>
+  <ul class="lines">
+    <li><b>1387</b> Childline Thailand (สายเด็ก): for anyone under 18, free, 24 hours</li>
+    <li><b>1300</b> Social Assistance Centre (ศูนย์ช่วยเหลือสังคม): help if a child is being hurt or is not safe, 24 hours</li>
+    <li><b>1441</b> Online scam hotline (AOC): if you or your family have been tricked online, 24 hours</li>
+    <li><b>1323</b> Mental health hotline: if you feel very sad or worried</li>
+  </ul>
+</section>
+</main>
+<script type="application/json" id="acts">[{"type": "flags", "id": "flags", "title": "Spot the red flags", "intro": "This message arrived in a pupil's inbox. Click every part that looks suspicious, then press Check.", "head": "From: GameZone Rewards <rewards@gamezone-free-prizes.biz>", "parts": [["Dear Player,", null], ["CONGRATULATIONS!!! You have won 50,000 free coins!", "Too good to be true. You didn't enter a competition."], ["To claim your prize,", null], ["you must log in in the next 15 minutes", "It rushes you so you don't stop and think."], ["or your account will be deleted.", "A threat to scare you."], ["Click here: gamezone-free-prizes.biz/claim", "The web address is not the real company's website."], ["and type your username and password.", "Real companies never ask for your password."], ["Thank you,", null], ["GameZone Teem", "Spelling mistake: 'Teem' should be 'Team'."]]}, {"type": "choice", "id": "banter", "title": "Banter or bullying?", "intro": "Banter is a joke that everyone enjoys. If it hurts someone or keeps happening, it is bullying.", "labels": ["Banter", "Cyberbullying"], "items": [["Your friend sends a funny GIF about your football team losing. You both laugh.", 0, "Banter. You both enjoy it and nobody is hurt."], ["Every day, a group posts laughing emojis under someone's photos to make fun of them.", 1, "Cyberbullying. It happens again and again, on purpose."], ["Someone makes a fake account using a classmate's name and photo.", 1, "Cyberbullying. Pretending to be someone to embarrass them is serious. Report it."], ["A classmate is left out of the class group chat on purpose, every time.", 1, "Cyberbullying. Leaving someone out on purpose, again and again, hurts."], ["Your cousin teases you about losing a game, you tease back, then you play again together.", 0, "Banter. It's friendly and equal, and you both carry on happily."], ["Someone shares an embarrassing photo of a pupil without asking, and asks others to share it.", 1, "Cyberbullying. Never share it. Tell a trusted adult."]]}, {"type": "choice", "id": "defender", "title": "Be a Digital Defender", "intro": "Choose the safest thing to do.", "items": [["Your best friend asks for your game password so they can level up your character.", [["Give it to them, because they're your best friend", false, "Even friends can fall out or share it by accident. Keep passwords private."], ["Say no, keep your password private", true, "Yes. Only a parent or carer should know your passwords."], ["Give it to them, then change it later", false, "They could change it first and lock you out."]]], ["You want to post a photo from your birthday party.", [["Post it with the location tagged", false, "Location tags show strangers where you are."], ["Post it, but check nobody's uniform, address or location is showing", true, "Yes. Check for personal details first, and ask friends before posting them."], ["Post it on a public account so everyone can see", false, "A private account is safer. Only people you know should see your photos."]]], ["You see someone being bullied in a group chat.", [["Join in so you are not the next target", false, "Joining in makes it worse for the person being bullied."], ["Leave the chat and say nothing", false, "That's better than joining in, but they still need help."], ["Support them, screenshot it and tell a trusted adult", true, "Yes. This is being an upstander."]]], ["A game asks you to log in every day or you will lose your 100-day streak.", [["Log in, even when you should be asleep", false, "Streaks are designed to hook you. Sleep matters more."], ["Remember streaks are designed to keep you playing. You decide", true, "Yes. Games and apps use tricks like streaks. You are in control."], ["Ask a friend to log in for you", false, "That means sharing your password. Never do this."]]], ["A pop-up says: 'You are the 1,000,000th visitor! Click to win a phone!'", [["Close it without clicking", true, "Yes. It's a scam pop-up. Close it."], ["Click it, just to see", false, "Clicking can take you to scam sites or download malware."], ["Enter your details to win", false, "Never give personal details to pop-ups."]]]]}]</script>
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ACTS = JSON.parse(document.getElementById("acts").textContent);
+
+function choice(a, box) {
+  const items = a.items.map(it => a.labels ? {q: it[0], opts: a.labels.map((l, i) => [l, i === it[1], it[2]])} : {q: it[0], opts: it[1]});
+  let right = 0, done = 0;
+  box.innerHTML = items.map((it, i) => `<div class="q"><p>${esc(it.q)}</p><div class="btns">${it.opts.map(o => `<button class="btn" data-good="${o[1] ? 1 : 0}" data-why="${esc(o[2])}">${esc(o[0])}</button>`).join("")}</div><div class="fb" role="status"></div></div>`).join("") + `<p class="score" aria-live="polite"></p>`;
+  const sc = box.querySelector(".score");
+  box.onclick = e => {
+    const b = e.target.closest(".btn"); if (!b) return;
+    const q = b.closest(".q"); if (q.dataset.done) return;
+    q.dataset.done = 1; done++;
+    q.querySelectorAll(".btn").forEach(x => x.disabled = true); b.classList.add("picked");
+    const good = b.dataset.good === "1"; if (good) right++;
+    const fb = q.querySelector(".fb"); fb.textContent = (good ? "✓ " : "✗ ") + b.dataset.why; fb.className = "fb " + (good ? "ok" : "no");
+    if (done === items.length) sc.textContent = `You got ${right} out of ${items.length}.` + (right === items.length ? " Brilliant!" : " Try again to beat your score.");
+  };
+}
+
+function flags(a, box) {
+  box.innerHTML = `<div class="mail"><span class="hd">${esc(a.head)}</span>${a.parts.map((p, i) => `<button class="seg" aria-pressed="false" data-i="${i}">${esc(p[0])}</button>`).join(" ")}</div><button class="check">Check</button><ol class="reasons" hidden></ol><p class="score" aria-live="polite"></p>`;
+  const segs = [...box.querySelectorAll(".seg")];
+  segs.forEach(s => s.onclick = () => s.setAttribute("aria-pressed", s.getAttribute("aria-pressed") === "true" ? "false" : "true"));
+  box.querySelector(".check").onclick = e => {
+    e.target.disabled = true;
+    let found = 0, wrong = 0; const total = a.parts.filter(p => p[1]).length, ol = box.querySelector(".reasons");
+    ol.innerHTML = "";
+    segs.forEach((s, i) => {
+      const on = s.getAttribute("aria-pressed") === "true", flag = a.parts[i][1];
+      s.disabled = true;
+      if (flag) { s.classList.add(on ? "hit" : "miss"); if (on) found++; ol.insertAdjacentHTML("beforeend", `<li class="${on ? "" : "missed"}"><b>${on ? "✓ Found" : "✗ Missed"}:</b> “${esc(a.parts[i][0])}” – ${esc(flag)}</li>`); }
+      else if (on) { s.classList.add("wrong"); wrong++; }
+    });
+    ol.hidden = false;
+    box.querySelector(".score").textContent = `You found ${found} of ${total} red flags.` + (wrong ? ` ${wrong} of your choices ${wrong === 1 ? "was" : "were"} not suspicious.` : "") + (found === total && !wrong ? " Brilliant detective work!" : "");
+  };
+}
+
+function reveal(a, box) {
+  box.innerHTML = a.items.map((it, i) => `<div class="rv"><p>${esc(it[0])}</p><textarea aria-label="Your answer" placeholder="Type your answer here (it is not saved)"></textarea><button class="btn" aria-expanded="false">Show model answer</button><div class="ans">${it[1]}</div></div>`).join("");
+  box.onclick = e => {
+    const b = e.target.closest(".btn"); if (!b) return;
+    const ans = b.nextElementSibling, open = !ans.classList.contains("show");
+    ans.classList.toggle("show", open); b.setAttribute("aria-expanded", open); b.textContent = open ? "Hide model answer" : "Show model answer";
+  };
+}
+
+function frame(a, box) {
+  box.innerHTML = `<div class="fq">${a.items.map((it, i) => `<button class="btn${i ? "" : " picked"}" data-f="${i}">Question ${i + 1}</button>`).join("")}</div><div class="fbody"></div>`;
+  const body = box.querySelector(".fbody");
+  const show = i => {
+    const it = a.items[i];
+    box.querySelectorAll("[data-f]").forEach(b => b.classList.toggle("picked", +b.dataset.f === i));
+    body.innerHTML = `<p class="fqt">${esc(it[0])}</p><div class="bank"><b>Word bank:</b> ${it[2].map(w => `<span>${esc(w)}</span>`).join("")}</div>` +
+      it[1].map((line, n) => `<div class="fl"><span class="fn">${n + 1}</span><div>${esc(line).split("___").map((t, k, arr) => t + (k < arr.length - 1 ? `<input type="text" aria-label="Sentence ${n + 1}, gap ${k + 1}" autocomplete="off">` : "")).join("")}</div></div>`).join("") +
+      `<button class="check copy">Copy my paragraph</button> <span class="copied" aria-live="polite"></span>`;
+    body.querySelector(".copy").onclick = () => {
+      const text = [...body.querySelectorAll(".fl > div")].map(d => [...d.childNodes].map(n => n.nodeType === 3 ? n.textContent : (n.value || "___")).join("")).join(" ");
+      const done = ok => body.querySelector(".copied").textContent = ok ? "Copied! Paste it into your portfolio." : "Select your sentences and copy them yourself.";
+      try { navigator.clipboard.writeText(text).then(() => done(true), () => done(false)); } catch (e) { done(false); }
+    };
+  };
+  box.querySelector(".fq").onclick = e => { const b = e.target.closest("[data-f]"); if (b) show(+b.dataset.f); };
+  show(0);
+}
+
+const RUN = {choice, flags, reveal, frame};
+function start(id) { const a = ACTS.find(x => x.id === id); RUN[a.type](a, document.getElementById("box-" + id)); }
+ACTS.forEach(a => start(a.id));
+document.querySelectorAll("[data-reset]").forEach(b => b.addEventListener("click", () => start(b.dataset.reset)));
+document.querySelectorAll(".wc").forEach(c => c.addEventListener("click", () => c.setAttribute("aria-pressed", c.getAttribute("aria-pressed") === "true" ? "false" : "true")));
+}
+</script>
+</body>
+</html>

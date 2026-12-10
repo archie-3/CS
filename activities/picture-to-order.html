@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Draw a Picture to Order · Computing Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;500&family=Chakra+Petch:wght@600;700&family=Oxanium:wght@600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="t-turtle">
+<div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="../index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb"><a href="../turtle-intro.html">Year 8 › Python Turtle</a></span></div>
+<main class="shell">
+<a class="backlink" href="../turtle-intro.html">&larr; Back to Python Turtle</a>
+<div class="tags" style="margin-bottom:10px;">
+  <span class="tag extend">extend</span>
+  <span class="tag level">intermediate</span>
+</div>
+<h1>Draw a Picture to Order</h1>
+<p style="max-width:60ch;">The shape café: ask for colour, size and shape, then draw it. Another one?</p>
+
+<div class="instructions"><div class="eyebrow">Instructions</div>Run the program and order 3 shapes. The answers are stored in variables. int() turns the size into a number. The while loop keeps taking orders until you type no. Bug hunt: what happens if you type big for the size? Why?</div>
+
+
+
+
+
+<div class="codepanel">
+  <div class="codebar">
+    <span>picture-to-order.py</span>
+    <div class="actions">
+      <button onclick="copyCode('src-picture-to-order', this)">Copy code</button>
+      <button onclick="downloadCode('src-picture-to-order', 'picture-to-order.py')">Download .py</button>
+    </div>
+  </div>
+  <pre><code class="language-python"># Draw a picture to order: ask for colour, size and shape
+import turtle
+
+t = turtle.Turtle()
+t.pensize(3)
+t.speed(0)
+
+again = &quot;yes&quot;
+while again == &quot;yes&quot;:
+    colour = input(&quot;Colour? &quot;)
+    # int() turns the answer into a number
+    size = int(input(&quot;Size (10 to 150)? &quot;))
+    shape = input(&quot;square, triangle or circle? &quot;).lower()
+
+    t.color(colour)
+    if shape == &quot;square&quot;:
+        for i in range(4):
+            t.forward(size)
+            t.left(90)
+    elif shape == &quot;triangle&quot;:
+        for i in range(3):
+            t.forward(size)
+            t.left(120)
+    else:
+        t.circle(size / 2)
+
+    t.penup()
+    t.forward(size + 30)      # move along
+    t.pendown()
+    again = input(&quot;Another one? yes or no: &quot;).lower()
+
+turtle.done()
+</code></pre>
+</div>
+<textarea id="src-picture-to-order" style="position:absolute; left:-9999px; top:-9999px;" readonly># Draw a picture to order: ask for colour, size and shape
+import turtle
+
+t = turtle.Turtle()
+t.pensize(3)
+t.speed(0)
+
+again = &quot;yes&quot;
+while again == &quot;yes&quot;:
+    colour = input(&quot;Colour? &quot;)
+    # int() turns the answer into a number
+    size = int(input(&quot;Size (10 to 150)? &quot;))
+    shape = input(&quot;square, triangle or circle? &quot;).lower()
+
+    t.color(colour)
+    if shape == &quot;square&quot;:
+        for i in range(4):
+            t.forward(size)
+            t.left(90)
+    elif shape == &quot;triangle&quot;:
+        for i in range(3):
+            t.forward(size)
+            t.left(120)
+    else:
+        t.circle(size / 2)
+
+    t.penup()
+    t.forward(size + 30)      # move along
+    t.pendown()
+    again = input(&quot;Another one? yes or no: &quot;).lower()
+
+turtle.done()
+</textarea>
+
+<div class="extendblock">
+  <div class="eyebrow">Once it's debugged &mdash; extension tasks</div>
+  <p class="extend-lead">Work through these in order &mdash; each tier builds on the last.</p>
+  <div class="tiers"><div class="tier tier-bronze">
+  <div class="tier-badge">Bronze</div>
+  <ul><li>Add comments to explain each part.</li></ul>
+</div><div class="tier tier-silver">
+  <div class="tier-badge">Silver</div>
+  <ul><li>Add more shapes.</li></ul>
+</div><div class="tier tier-gold">
+  <div class="tier-badge">Gold</div>
+  <ul><li>Only accept sizes from 10 to 150.</li>
+<li>Count how many shapes were drawn.</li></ul>
+</div></div>
+</div>
+
+</main>
+<footer>Debug it. Extend it. Make it yours, then run it in Thonny.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="../copy.js"></script>
+</body>
+</html>

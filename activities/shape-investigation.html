@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shape Investigation · Computing Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;500&family=Chakra+Petch:wght@600;700&family=Oxanium:wght@600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="t-turtle">
+<div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="../index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb"><a href="../turtle-intro.html">Year 8 › Python Turtle</a></span></div>
+<main class="shell">
+<a class="backlink" href="../turtle-intro.html">&larr; Back to Python Turtle</a>
+<div class="tags" style="margin-bottom:10px;">
+  <span class="tag extend">extend</span>
+  <span class="tag level">beginner</span>
+</div>
+<h1>Shape Investigation</h1>
+<p style="max-width:60ch;">One loop draws any regular shape. Change the number of sides and find the rule.</p>
+
+<div class="instructions"><div class="eyebrow">Instructions</div>The variable sides stores the number of sides. The angle is worked out with angle = 360 / sides. Change sides to 3, 4, 5, 6 and 8. For each shape: predict, test, then screenshot it. Fill in your table: sides, repeats and angle. What is the rule?</div>
+
+
+
+
+
+<div class="codepanel">
+  <div class="codebar">
+    <span>shape-investigation.py</span>
+    <div class="actions">
+      <button onclick="copyCode('src-shape-investigation', this)">Copy code</button>
+      <button onclick="downloadCode('src-shape-investigation', 'shape-investigation.py')">Download .py</button>
+    </div>
+  </div>
+  <pre><code class="language-python"># Shape investigation: draw regular shapes with a loop
+import turtle
+
+t = turtle.Turtle()
+t.shape(&quot;turtle&quot;)
+t.pensize(3)
+
+sides = 5                 # change this number!
+angle = 360 / sides       # the turn angle for any regular shape
+
+t.color(&quot;purple&quot;, &quot;lavender&quot;)
+t.begin_fill()
+for i in range(sides):
+    t.forward(100)
+    t.right(angle)
+t.end_fill()
+
+turtle.done()
+</code></pre>
+</div>
+<textarea id="src-shape-investigation" style="position:absolute; left:-9999px; top:-9999px;" readonly># Shape investigation: draw regular shapes with a loop
+import turtle
+
+t = turtle.Turtle()
+t.shape(&quot;turtle&quot;)
+t.pensize(3)
+
+sides = 5                 # change this number!
+angle = 360 / sides       # the turn angle for any regular shape
+
+t.color(&quot;purple&quot;, &quot;lavender&quot;)
+t.begin_fill()
+for i in range(sides):
+    t.forward(100)
+    t.right(angle)
+t.end_fill()
+
+turtle.done()
+</textarea>
+
+<div class="extendblock">
+  <div class="eyebrow">Once it's debugged &mdash; extension tasks</div>
+  <p class="extend-lead">Work through these in order &mdash; each tier builds on the last.</p>
+  <div class="tiers"><div class="tier tier-bronze">
+  <div class="tier-badge">Bronze</div>
+  <ul><li>Draw a triangle, square, hexagon and octagon in different colours.</li></ul>
+</div><div class="tier tier-silver">
+  <div class="tier-badge">Silver</div>
+  <ul><li>Draw a circle: 360 tiny steps of 1.</li></ul>
+</div><div class="tier tier-gold">
+  <div class="tier-badge">Gold</div>
+  <ul><li>Draw a pattern: repeat your shape 12 times, turning 30 degrees each time.</li></ul>
+</div></div>
+</div>
+
+</main>
+<footer>Debug it. Extend it. Make it yours, then run it in Thonny.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="../copy.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Own program: plan · Computing Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;500&family=Chakra+Petch:wght@600;700&family=Oxanium:wght@600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="t-debug">
+<div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="../index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb"><a href="../python-programs.html">Year 9 › Fun Python programs</a></span></div>
+<main class="shell">
+<a class="backlink" href="../python-programs.html">&larr; Back to Fun Python programs</a>
+<div class="tags" style="margin-bottom:10px;">
+  <span class="tag extend">extend</span>
+  <span class="tag level">intermediate</span>
+</div>
+<h1>Own program: plan</h1>
+<p style="max-width:60ch;">Lesson 9: Decomposition and design.</p>
+
+<div class="instructions"><div class="eyebrow">Instructions</div>Use this template for your own program. Fill in the header comment first. Keep every section: imports, constants, functions, main program. Build in small steps and test after every step.</div>
+
+
+
+
+
+<div class="codepanel">
+  <div class="codebar">
+    <span>own-program.py</span>
+    <div class="actions">
+      <button onclick="copyCode('src-own-program', this)">Copy code</button>
+      <button onclick="downloadCode('src-own-program', 'own-program.py')">Download .py</button>
+    </div>
+  </div>
+  <pre><code class="language-python"># ------------------------------------------------
+# Program: (name of your program)
+# Author:  (your name)
+# Date:    (today&#x27;s date)
+# Purpose: (one sentence: what does your program do?)
+# ------------------------------------------------
+
+# ----- Imports -----
+import random
+
+# ----- Constants (values that do not change) -----
+MAX_TURNS = 3
+
+# ----- Functions -----
+def say_hello(name):
+    &quot;&quot;&quot;Greet the player by name.&quot;&quot;&quot;
+    print(&quot;Welcome,&quot;, name + &quot;!&quot;)
+
+
+# ----- Main program -----
+player = input(&quot;What is your name? &quot;)
+say_hello(player)
+
+# Build your program here, one small step at a time.
+# Test after every step!
+</code></pre>
+</div>
+<textarea id="src-own-program" style="position:absolute; left:-9999px; top:-9999px;" readonly># ------------------------------------------------
+# Program: (name of your program)
+# Author:  (your name)
+# Date:    (today&#x27;s date)
+# Purpose: (one sentence: what does your program do?)
+# ------------------------------------------------
+
+# ----- Imports -----
+import random
+
+# ----- Constants (values that do not change) -----
+MAX_TURNS = 3
+
+# ----- Functions -----
+def say_hello(name):
+    &quot;&quot;&quot;Greet the player by name.&quot;&quot;&quot;
+    print(&quot;Welcome,&quot;, name + &quot;!&quot;)
+
+
+# ----- Main program -----
+player = input(&quot;What is your name? &quot;)
+say_hello(player)
+
+# Build your program here, one small step at a time.
+# Test after every step!
+</textarea>
+
+<div class="extendblock">
+  <div class="eyebrow">Once it's working, try this</div>
+  <ul><li>Text adventure idea: each room is a function, and an inventory list stores what you carry.</li></ul>
+</div>
+
+</main>
+<footer>Debug it. Extend it. Make it yours, then run it in Thonny.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="../copy.js"></script>
+</body>
+</html>

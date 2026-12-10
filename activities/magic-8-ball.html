@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lists: Magic 8-ball or rock, paper, scissors · Computing Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;500&family=Chakra+Petch:wght@600;700&family=Oxanium:wght@600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="t-debug">
+<div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="../index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb"><a href="../python-programs.html">Year 9 › Fun Python programs</a></span></div>
+<main class="shell">
+<a class="backlink" href="../python-programs.html">&larr; Back to Fun Python programs</a>
+<div class="tags" style="margin-bottom:10px;">
+  <span class="tag extend">extend</span>
+  <span class="tag level">intermediate</span>
+</div>
+<h1>Lists: Magic 8-ball or rock, paper, scissors</h1>
+<p style="max-width:60ch;">Lesson 8: Lists and random.choice().</p>
+
+<div class="instructions"><div class="eyebrow">Instructions</div>Fill the blank to pick a random answer from the list. Run it and ask a question. Then add 5 more answers to the list.</div>
+
+
+
+
+
+<div class="codepanel">
+  <div class="codebar">
+    <span>magic-8-ball.py</span>
+    <div class="actions">
+      <button onclick="copyCode('src-magic-8-ball', this)">Copy code</button>
+      <button onclick="downloadCode('src-magic-8-ball', 'magic-8-ball.py')">Download .py</button>
+    </div>
+  </div>
+  <pre><code class="language-python"># ------------------------------------------------
+# Program: Magic 8-Ball
+# Author:  (your name)
+# Date:    (today&#x27;s date)
+# Purpose: Answer a question with a random answer from a list
+# ------------------------------------------------
+
+# ----- Imports -----
+import random
+
+# ----- Variables -----
+answers = [&quot;Yes!&quot;, &quot;No.&quot;, &quot;Maybe.&quot;, &quot;Ask again later.&quot;, &quot;Definitely!&quot;, &quot;I don&#x27;t think so.&quot;]
+
+# ----- Main program -----
+print(&quot;Ask the Magic 8-Ball a yes/no question.&quot;)
+question = input(&quot;Your question: &quot;)
+print(&quot;The Magic 8-Ball says:&quot;, random.___(answers))
+</code></pre>
+</div>
+<textarea id="src-magic-8-ball" style="position:absolute; left:-9999px; top:-9999px;" readonly># ------------------------------------------------
+# Program: Magic 8-Ball
+# Author:  (your name)
+# Date:    (today&#x27;s date)
+# Purpose: Answer a question with a random answer from a list
+# ------------------------------------------------
+
+# ----- Imports -----
+import random
+
+# ----- Variables -----
+answers = [&quot;Yes!&quot;, &quot;No.&quot;, &quot;Maybe.&quot;, &quot;Ask again later.&quot;, &quot;Definitely!&quot;, &quot;I don&#x27;t think so.&quot;]
+
+# ----- Main program -----
+print(&quot;Ask the Magic 8-Ball a yes/no question.&quot;)
+question = input(&quot;Your question: &quot;)
+print(&quot;The Magic 8-Ball says:&quot;, random.___(answers))
+</textarea>
+
+<div class="extendblock">
+  <div class="eyebrow">Once it's working, try this</div>
+  <ul><li>Try the Rock, Paper, Scissors activity: best of 5 against the computer.</li></ul>
+</div>
+
+</main>
+<footer>Debug it. Extend it. Make it yours, then run it in Thonny.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="../copy.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maths quiz game · Computing Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;500&family=Chakra+Petch:wght@600;700&family=Oxanium:wght@600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="t-debug">
+<div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="../index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb"><a href="../python-programs.html">Year 9 › Fun Python programs</a></span></div>
+<main class="shell">
+<a class="backlink" href="../python-programs.html">&larr; Back to Fun Python programs</a>
+<div class="tags" style="margin-bottom:10px;">
+  <span class="tag extend">extend</span>
+  <span class="tag level">intermediate</span>
+</div>
+<h1>Maths quiz game</h1>
+<p style="max-width:60ch;">Lesson 6: For loops and a score.</p>
+
+<div class="instructions"><div class="eyebrow">Instructions</div>Fill the two ___ blanks to finish the for loop and the score. Test it with right and wrong answers. Then change NUM_QUESTIONS to 10: does the whole quiz change?</div>
+
+
+
+
+
+<div class="codepanel">
+  <div class="codebar">
+    <span>maths-quiz.py</span>
+    <div class="actions">
+      <button onclick="copyCode('src-maths-quiz', this)">Copy code</button>
+      <button onclick="downloadCode('src-maths-quiz', 'maths-quiz.py')">Download .py</button>
+    </div>
+  </div>
+  <pre><code class="language-python"># ------------------------------------------------
+# Program: Maths Quiz
+# Author:  (your name)
+# Date:    (today&#x27;s date)
+# Purpose: Ask random times-table questions and keep a score
+# ------------------------------------------------
+
+# ----- Imports -----
+import random
+
+# ----- Constants (values that do not change) -----
+NUM_QUESTIONS = 5
+
+# ----- Variables -----
+score = 0
+
+# ----- Main program -----
+print(&quot;Times-tables quiz:&quot;, NUM_QUESTIONS, &quot;questions&quot;)
+
+for question in ___(NUM_QUESTIONS):
+    a = random.randint(2, 12)
+    b = random.randint(2, 12)
+    answer = int(input(str(a) + &quot; x &quot; + str(b) + &quot; = &quot;))
+
+    if answer == a * b:
+        print(&quot;Correct!&quot;)
+        score = ___
+    else:
+        print(&quot;Not quite. The answer is&quot;, a * b)
+
+print(&quot;You scored&quot;, score, &quot;out of&quot;, NUM_QUESTIONS)
+</code></pre>
+</div>
+<textarea id="src-maths-quiz" style="position:absolute; left:-9999px; top:-9999px;" readonly># ------------------------------------------------
+# Program: Maths Quiz
+# Author:  (your name)
+# Date:    (today&#x27;s date)
+# Purpose: Ask random times-table questions and keep a score
+# ------------------------------------------------
+
+# ----- Imports -----
+import random
+
+# ----- Constants (values that do not change) -----
+NUM_QUESTIONS = 5
+
+# ----- Variables -----
+score = 0
+
+# ----- Main program -----
+print(&quot;Times-tables quiz:&quot;, NUM_QUESTIONS, &quot;questions&quot;)
+
+for question in ___(NUM_QUESTIONS):
+    a = random.randint(2, 12)
+    b = random.randint(2, 12)
+    answer = int(input(str(a) + &quot; x &quot; + str(b) + &quot; = &quot;))
+
+    if answer == a * b:
+        print(&quot;Correct!&quot;)
+        score = ___
+    else:
+        print(&quot;Not quite. The answer is&quot;, a * b)
+
+print(&quot;You scored&quot;, score, &quot;out of&quot;, NUM_QUESTIONS)
+</textarea>
+
+<div class="extendblock">
+  <div class="eyebrow">Once it's working, try this</div>
+  <ul><li>Let the player choose the times table.</li>
+<li>Give a percentage score.</li></ul>
+</div>
+
+</main>
+<footer>Debug it. Extend it. Make it yours, then run it in Thonny.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="../copy.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Random Night Sky · Computing Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;500&family=Chakra+Petch:wght@600;700&family=Oxanium:wght@600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="t-turtle">
+<div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="../index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb"><a href="../turtle-intro.html">Year 8 › Python Turtle</a></span></div>
+<main class="shell">
+<a class="backlink" href="../turtle-intro.html">&larr; Back to Python Turtle</a>
+<div class="tags" style="margin-bottom:10px;">
+  <span class="tag extend">extend</span>
+  <span class="tag level">beginner</span>
+</div>
+<h1>Random Night Sky</h1>
+<p style="max-width:60ch;">80 stars in random places, sizes and colours. Every sky is different!</p>
+
+<div class="instructions"><div class="eyebrow">Instructions</div>Run the program twice. Is the sky the same? random.randint() picks a random whole number, and random.choice() picks a random colour from the list. Change the number of stars and the colours, then add a moon with goto() and a big circle.</div>
+
+
+
+
+
+<div class="codepanel">
+  <div class="codebar">
+    <span>night-sky.py</span>
+    <div class="actions">
+      <button onclick="copyCode('src-night-sky', this)">Copy code</button>
+      <button onclick="downloadCode('src-night-sky', 'night-sky.py')">Download .py</button>
+    </div>
+  </div>
+  <pre><code class="language-python"># Random night sky: stars in random places, sizes and colours
+import turtle
+import random
+
+screen = turtle.Screen()
+screen.bgcolor(&quot;midnightblue&quot;)
+
+t = turtle.Turtle()
+t.speed(0)
+t.penup()
+
+colours = [&quot;white&quot;, &quot;yellow&quot;, &quot;lightblue&quot;, &quot;pink&quot;]
+
+for i in range(80):
+    x = random.randint(-300, 300)
+    y = random.randint(-220, 220)
+    size = random.randint(2, 8)
+    t.goto(x, y)
+    t.dot(size, random.choice(colours))
+
+t.hideturtle()
+turtle.done()
+</code></pre>
+</div>
+<textarea id="src-night-sky" style="position:absolute; left:-9999px; top:-9999px;" readonly># Random night sky: stars in random places, sizes and colours
+import turtle
+import random
+
+screen = turtle.Screen()
+screen.bgcolor(&quot;midnightblue&quot;)
+
+t = turtle.Turtle()
+t.speed(0)
+t.penup()
+
+colours = [&quot;white&quot;, &quot;yellow&quot;, &quot;lightblue&quot;, &quot;pink&quot;]
+
+for i in range(80):
+    x = random.randint(-300, 300)
+    y = random.randint(-220, 220)
+    size = random.randint(2, 8)
+    t.goto(x, y)
+    t.dot(size, random.choice(colours))
+
+t.hideturtle()
+turtle.done()
+</textarea>
+
+<div class="extendblock">
+  <div class="eyebrow">Once it's debugged &mdash; extension tasks</div>
+  <p class="extend-lead">Work through these in order &mdash; each tier builds on the last.</p>
+  <div class="tiers"><div class="tier tier-bronze">
+  <div class="tier-badge">Bronze</div>
+  <ul><li>Change the number of stars and the colours.</li></ul>
+</div><div class="tier tier-silver">
+  <div class="tier-badge">Silver</div>
+  <ul><li>Add a moon.</li></ul>
+</div><div class="tier tier-gold">
+  <div class="tier-badge">Gold</div>
+  <ul><li>Make confetti on a white background, or add a shooting star.</li></ul>
+</div></div>
+</div>
+
+</main>
+<footer>Debug it. Extend it. Make it yours, then run it in Thonny.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="../copy.js"></script>
+</body>
+</html>

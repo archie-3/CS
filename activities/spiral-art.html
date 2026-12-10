@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spiral Art · Computing Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;500&family=Chakra+Petch:wght@600;700&family=Oxanium:wght@600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="t-turtle">
+<div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="../index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb"><a href="../turtle-intro.html">Year 8 › Python Turtle</a></span></div>
+<main class="shell">
+<a class="backlink" href="../turtle-intro.html">&larr; Back to Python Turtle</a>
+<div class="tags" style="margin-bottom:10px;">
+  <span class="tag extend">extend</span>
+  <span class="tag level">beginner</span>
+</div>
+<h1>Spiral Art</h1>
+<p style="max-width:60ch;">Change one number inside a loop to make amazing spirals.</p>
+
+<div class="instructions"><div class="eyebrow">Instructions</div>Predict first: each line is 5 longer than the last and the turtle turns 91 degrees. Run it. Then change the angle in t.right(91) to 90, 120, 144 and 160. Change only one number at a time. Screenshot your 3 favourite spirals.</div>
+
+
+
+
+
+<div class="codepanel">
+  <div class="codebar">
+    <span>spiral-art.py</span>
+    <div class="actions">
+      <button onclick="copyCode('src-spiral-art', this)">Copy code</button>
+      <button onclick="downloadCode('src-spiral-art', 'spiral-art.py')">Download .py</button>
+    </div>
+  </div>
+  <pre><code class="language-python"># Spiral art: change one number each time round the loop
+import turtle
+
+t = turtle.Turtle()
+t.speed(0)
+t.color(&quot;blue&quot;)
+
+length = 5                    # start short
+
+for i in range(60):
+    t.forward(length)
+    t.right(91)               # try 90, 91, 120, 144...
+    length = length + 5       # each line is 5 longer than the last
+
+t.hideturtle()
+turtle.done()
+</code></pre>
+</div>
+<textarea id="src-spiral-art" style="position:absolute; left:-9999px; top:-9999px;" readonly># Spiral art: change one number each time round the loop
+import turtle
+
+t = turtle.Turtle()
+t.speed(0)
+t.color(&quot;blue&quot;)
+
+length = 5                    # start short
+
+for i in range(60):
+    t.forward(length)
+    t.right(91)               # try 90, 91, 120, 144...
+    length = length + 5       # each line is 5 longer than the last
+
+t.hideturtle()
+turtle.done()
+</textarea>
+
+<div class="extendblock">
+  <div class="eyebrow">Once it's debugged &mdash; extension tasks</div>
+  <p class="extend-lead">Work through these in order &mdash; each tier builds on the last.</p>
+  <div class="tiers"><div class="tier tier-bronze">
+  <div class="tier-badge">Bronze</div>
+  <ul><li>Try 5 different angles.</li></ul>
+</div><div class="tier tier-silver">
+  <div class="tier-badge">Silver</div>
+  <ul><li>Change the colour inside the loop using a list of colours.</li></ul>
+</div><div class="tier tier-gold">
+  <div class="tier-badge">Gold</div>
+  <ul><li>Make a flower: draw a circle, turn 10 degrees, repeat 36 times.</li></ul>
+</div></div>
+</div>
+
+</main>
+<footer>Debug it. Extend it. Make it yours, then run it in Thonny.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="../copy.js"></script>
+</body>
+</html>

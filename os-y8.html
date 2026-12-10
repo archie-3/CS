@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Year 8 Online safety: Cyber Detectives</title>
+<meta name="description" content="Year 8 online safety: Investigate malware, protect your devices, and use detective skills to spot fake news.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@600;700&display=swap">
+<style>:root{--c:#1d3f8f;--lt:#e8eefb;--acc:#ffcf33;--c2:color-mix(in srgb,#1d3f8f 70%,#fff)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;font-family:"Atkinson Hyperlegible",system-ui,sans-serif;color:#17202a;background:#fff;font-size:17px;line-height:1.55}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+h1,h2,h3{font-family:Lexend,sans-serif;line-height:1.15}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.hero{background:var(--c);color:#fff}
+.hin{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:24px;align-items:center;padding:34px 20px}
+.kick{font-weight:700;color:var(--acc);letter-spacing:.06em;text-transform:uppercase;font-size:14px;margin:0 0 6px}
+.hero h1{font-size:clamp(32px,5vw,50px);margin:0 0 8px}
+.hero p.sub{margin:0;opacity:.92;max-width:62ch}
+.badge{width:140px;height:140px}
+@media(max-width:620px){.hin{grid-template-columns:1fr}.badge{display:none}}
+.yrs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.yrs a{font-weight:700;text-decoration:none;padding:7px 14px;border-radius:999px;font-size:15px;background:var(--lt);color:var(--c)}
+.yrs a[aria-current]{background:var(--c);color:#fff}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.jump a{color:var(--c);font-weight:700;font-size:15px}
+section.blk{margin-top:30px}
+h2{font-size:28px;color:var(--c);margin:0 0 6px}
+.lead{margin:0 0 14px;color:#4a5560}
+.ladder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rung{border-radius:14px;padding:14px 16px;background:var(--lt);border-top:6px solid var(--c)}
+.rung b{display:block;font-family:Lexend,sans-serif;color:var(--c)}
+.rung:nth-child(1){border-top-color:#9aa6b2}.rung:nth-child(3){border-top-color:var(--acc)}
+.cur{font-size:14px;color:#4a5560;margin:10px 0 0}
+@media(max-width:760px){.ladder{grid-template-columns:1fr}}
+.threats{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.th{border:2px solid var(--lt);border-radius:16px;padding:16px 18px;background:#fff}
+.spec{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--c);color:#fff;margin-bottom:6px}
+.spec.beyond{background:#fff;color:#6b7680;border:1px dashed #9aa6b2}
+.th p.why{font-size:15px;background:var(--lt);border-radius:10px;padding:8px 10px;margin:0}
+.def{margin-top:12px;background:var(--lt);border-left:6px solid var(--c);border-radius:10px;padding:12px 14px}
+.def b{color:var(--c);font-family:Lexend,sans-serif}
+.th h3{margin:0 0 4px;color:var(--c);font-size:21px}
+.th p{margin:0 0 10px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.spot,.fix{border-radius:12px;padding:10px 12px;font-size:15px}
+.spot{background:#fff1ef}.fix{background:#e9f7ef}
+.spot b,.fix b{display:block;font-size:13px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:4px}
+.spot b{color:#a3261a}.fix b{color:#17673b}
+.spot ul,.fix ul{margin:0;padding-left:18px}
+.spot li,.fix li{margin:2px 0}
+@media(max-width:420px){.cols{grid-template-columns:1fr}}
+.act{border:2px solid var(--lt);border-radius:18px;padding:20px 22px;margin-top:18px}
+.act h3{font-size:23px;margin:0 0 4px;color:var(--c)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--lt);color:var(--c);margin-bottom:8px}
+.q{background:var(--lt);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.q p{margin:0 0 10px;font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--c);background:#fff;color:var(--c);cursor:pointer;text-align:left}
+.btn:hover{background:var(--c);color:#fff}
+.btn[disabled]{cursor:default;opacity:.5}
+.btn.picked{background:var(--c);color:#fff;opacity:1}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.fb.ok{display:block;background:#e3f4ea;color:#14532d}
+.fb.no{display:block;background:#fbe5e3;color:#7f1d1d}
+.score{font-weight:700;color:var(--c);margin:6px 0 0}
+.reset{background:transparent;border:0;color:var(--c);text-decoration:underline;font:inherit;cursor:pointer;min-height:44px;padding:0}
+.mail{background:#fff;border:2px solid #d6dde4;border-radius:12px;padding:14px 16px;line-height:2}
+.mail .hd{display:block;font-size:14px;color:#4a5560;border-bottom:1px solid #e3e8ed;margin-bottom:6px;padding-bottom:4px;line-height:1.5}
+.seg{font:inherit;background:transparent;border:0;border-bottom:2px dashed #b8c2cc;padding:2px 2px;margin:0 1px;cursor:pointer;color:inherit;text-align:left;line-height:1.6}
+.seg:hover{background:#fff6d6}
+.seg[aria-pressed="true"]{background:#ffe08a;border-bottom-color:#b07d00}
+.seg.hit{background:#c9efd6;border-bottom-color:#17673b}
+.seg.miss{background:#ffd9d4;border-bottom-color:#a3261a}
+.seg.wrong{background:#eceff2;text-decoration:line-through}
+.seg[disabled]{cursor:default}
+.check{margin-top:12px;font:inherit;font-weight:700;min-height:44px;padding:8px 20px;border-radius:12px;border:0;background:var(--c);color:#fff;cursor:pointer}
+.reasons{margin:12px 0 0;padding-left:20px}
+.reasons li{margin:4px 0}
+.reasons li.missed::marker{color:#a3261a}
+.rv{background:var(--lt);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.rv p{margin:0 0 8px;font-weight:700}
+.rv textarea{width:100%;min-height:70px;font:inherit;font-size:16px;padding:10px;border:2px solid #d6dde4;border-radius:10px;resize:vertical}
+.rv .ans{display:none;background:#fff;border-left:5px solid var(--c);border-radius:8px;padding:10px 12px;margin-top:10px}
+.rv .ans.show{display:block}
+.fq{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.fqt{font-weight:700;font-size:19px;margin:0 0 10px}
+.bank{background:#fff8dc;border-radius:12px;padding:10px 12px;margin-bottom:12px;line-height:2}
+.bank span{display:inline-block;background:#fff;border:1px solid #e6d27a;border-radius:999px;padding:0 10px;margin:0 4px;font-size:15px;line-height:1.7}
+.fl{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;align-items:start;background:var(--lt);border-radius:12px;padding:10px 12px;margin-bottom:8px;line-height:2.2}
+.fn{width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;display:grid;place-items:center;line-height:1;margin-top:4px}
+.fl input{font:inherit;font-size:16px;border:0;border-bottom:2px solid var(--c);background:#fff;border-radius:6px 6px 0 0;padding:2px 8px;width:min(260px,100%);margin:0 4px}
+.copied{font-weight:700;color:var(--c)}
+.tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.task{border:3px solid var(--c);border-radius:18px;padding:18px 20px;background:#fff}
+.tnum{display:inline-block;background:var(--acc);color:#17202a;font-weight:700;font-size:13px;padding:2px 10px;border-radius:999px}
+.task h3{margin:6px 0 4px;color:var(--c);font-size:22px}
+.tmeta{font-size:15px;color:#4a5560;margin:0 0 8px}
+.task ol{margin:0 0 12px;padding-left:22px}
+.task ol li{margin:4px 0}
+.tcheck{background:var(--lt);border-radius:12px;padding:10px 12px}
+.tcheck b{color:var(--c)}
+.tcheck ul{margin:4px 0 0;padding-left:0;list-style:none}
+.tcheck li::before{content:"☐ ";color:var(--c);font-weight:700}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.wc{font:inherit;text-align:left;min-height:96px;border-radius:14px;border:2px solid var(--c);background:#fff;color:#17202a;padding:12px 14px;cursor:pointer}
+.wc b{font-family:Lexend,sans-serif;color:var(--c);font-size:18px}
+.wc span{display:none;font-size:15px}
+.wc small{display:block;color:#6b7680;font-size:13px;margin-top:6px}
+.wc[aria-pressed="true"]{background:var(--lt)}
+.wc[aria-pressed="true"] span{display:block}
+.wc[aria-pressed="true"] small{display:none}
+.help{margin:34px 0 40px;background:var(--c);color:#fff;border-radius:18px;padding:20px 22px}
+.help h2{margin:0 0 6px;font-size:22px;color:#fff}
+.help p{margin:0 0 6px;opacity:.94}
+.lines{margin:6px 0 0;padding-left:20px}
+.lines li{margin:4px 0}
+.lines b{color:var(--acc);font-size:19px;margin-right:6px}
+</style>
+<!--cl-frame--><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap"><link rel="stylesheet" href="site.css"><!--/cl-frame--></head>
+<body>
+<!--cl-frame--><div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb"><a href="online-safety.html">Online safety</a></span></div><!--/cl-frame--><header class="hero"><div class="wrap hin">
+  <div><p class="kick">Year 8 · Online safety</p><h1>Cyber Detectives</h1><p class="sub">Investigate malware, protect your devices, and use detective skills to spot fake news.</p></div>
+  <svg class="badge" viewBox="0 0 120 120" aria-hidden="true"><circle cx="50" cy="50" r="30" fill="var(--c2)" stroke="var(--acc)" stroke-width="8"/><path d="M72 72l30 30" stroke="var(--acc)" stroke-width="12" stroke-linecap="round"/><path d="M38 50h24M50 38v24" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".9"/></svg>
+</div></header>
+<main class="wrap">
+<nav class="yrs" aria-label="Year groups"><a href="os-y7.html">Year 7</a><a href="os-y8.html" aria-current="page">Year 8</a><a href="os-y9.html">Year 9</a><a href="os-y10.html">Year 10</a><a href="online-safety.html">All ages</a></nav>
+<nav class="jump" aria-label="On this page"><a href="#learn">What you will learn</a><a href="#threats">Threats and solutions</a><a href="#activities">Activities</a><a href="#words">Key words</a><a href="#next">Next task</a></nav>
+
+<section class="blk" id="learn">
+  <h2>What you will learn</h2>
+  <p class="lead">Digital literacy, AI and security (C4). Where are you now? Where can you get to?</p>
+  <div class="ladder"><div class="rung"><b>Working towards</b>I can name two types of malware and one way to check if news is real.</div><div class="rung"><b>Secure</b>I can explain how malware spreads and how to stop it, and use checks to decide if a story is reliable.</div><div class="rung"><b>Extending</b>I can compare ways to protect a computer, and explain how algorithms help false stories spread.</div></div>
+</section>
+
+<section class="blk" id="threats">
+  <h2>Threats and solutions</h2>
+  <p class="lead">For each threat: what it is, how to spot it, and what to do.</p>
+  <div class="threats"><article class="th"><h3>Malware</h3><p>Malicious software: programs made to damage your device or steal information. Viruses, worms, Trojans, ransomware and spyware are all malware.</p><div class="cols"><div class="spot"><b>How to spot it</b><ul><li>Your device suddenly becomes very slow</li><li>Lots of pop-ups or a new toolbar you didn&#x27;t install</li><li>Files go missing or are locked</li><li>Friends get messages from you that you didn&#x27;t send</li></ul></div><div class="fix"><b>What to do</b><ul><li>Install antivirus software and keep it on</li><li>Update your software and apps</li><li>Only download from official app stores</li><li>Back up important files</li></ul></div></div></article><article class="th"><h3>Ransomware</h3><p>Malware that locks your files and demands money to unlock them.</p><div class="cols"><div class="spot"><b>How to spot it</b><ul><li>Files renamed and won&#x27;t open</li><li>A message demanding payment, often in cryptocurrency</li></ul></div><div class="fix"><b>What to do</b><ul><li>Keep backups somewhere separate</li><li>Don&#x27;t pay: there is no guarantee you get the files back</li><li>Tell an adult or IT support straight away</li></ul></div></div></article><article class="th"><h3>Scareware pop-ups</h3><p>Fake warnings that say your computer is infected, so you download &#x27;fixes&#x27; that are really malware.</p><div class="cols"><div class="spot"><b>How to spot it</b><ul><li>&#x27;WARNING! 5 viruses found!&#x27; on a website</li><li>Flashing alerts and countdown timers</li><li>A phone number to call for &#x27;support&#x27;</li></ul></div><div class="fix"><b>What to do</b><ul><li>Close the browser tab</li><li>Never download the &#x27;fix&#x27; or call the number</li><li>Run your real antivirus if you are worried</li></ul></div></div></article><article class="th"><h3>Fake news</h3><p>Misinformation is false information shared by mistake. Disinformation is false information shared on purpose to trick people.</p><div class="cols"><div class="spot"><b>How to spot it</b><ul><li>A shocking headline in CAPITAL LETTERS</li><li>No author, or an old date</li><li>Only one strange website is reporting it</li><li>Edited or old photos</li><li>It begs you to share it now</li></ul></div><div class="fix"><b>What to do</b><ul><li>Check who made it and when</li><li>Look for the story on trusted news websites</li><li>Do a reverse image search on photos</li><li>Think before you share</li></ul></div></div></article><article class="th"><h3>Algorithms and feeds</h3><p>Apps use algorithms to choose what you see. They show more of what gets clicks, so shocking false stories can spread quickly.</p><div class="cols"><div class="spot"><b>How to spot it</b><ul><li>Your feed shows lots of the same kind of post</li><li>Posts that make you angry or shocked get pushed to the top</li></ul></div><div class="fix"><b>What to do</b><ul><li>Follow a range of trusted sources</li><li>Search for information yourself</li><li>Remember: popular doesn&#x27;t mean true</li></ul></div></div></article></div>
+</section>
+
+
+<section class="blk" id="activities">
+  <h2>Activities</h2>
+  <p class="lead">Nothing you type or click here is saved or sent anywhere.</p>
+  <div class="act" id="malware"><h3>Name that malware</h3><span class="tag">Choose an answer</span><p class="lead">Read each description. Which type of malware is it?</p><div id="box-malware"></div><button class="reset" data-reset="malware">Start again</button></div><div class="act" id="infected"><h3>Infected or normal?</h3><span class="tag">Choose an answer</span><p class="lead">Is each one a possible sign of malware, or probably normal?</p><div id="box-infected"></div><button class="reset" data-reset="infected">Start again</button></div><div class="act" id="fakenews"><h3>Fake news detective</h3><span class="tag">Click the red flags</span><p class="lead">This post is going viral. Find the clues that it could be fake news, then press Check.</p><div id="box-fakenews"></div><button class="reset" data-reset="fakenews">Start again</button></div><div class="act" id="protect"><h3>Choose the best protection</h3><span class="tag">Choose an answer</span><p class="lead">Pick the best way to protect against each problem.</p><div id="box-protect"></div><button class="reset" data-reset="protect">Start again</button></div>
+</section>
+
+<section class="blk" id="words">
+  <h2>Key words</h2>
+  <p class="lead">Say the word, guess the meaning, then tap to check.</p>
+  <div class="words"><button class="wc" aria-pressed="false"><b>Malware</b><span>Software made to damage a device or steal information.</span><small>Tap to see the meaning</small></button><button class="wc" aria-pressed="false"><b>Virus</b><span>Malware that attaches to files and spreads when they are shared.</span><small>Tap to see the meaning</small></button><button class="wc" aria-pressed="false"><b>Worm</b><span>Malware that copies itself across networks by itself.</span><small>Tap to see the meaning</small></button><button class="wc" aria-pressed="false"><b>Trojan</b><span>Malware that pretends to be a useful program.</span><small>Tap to see the meaning</small></button><button class="wc" aria-pressed="false"><b>Ransomware</b><span>Malware that locks files and demands money.</span><small>Tap to see the meaning</small></button><button class="wc" aria-pressed="false"><b>Spyware</b><span>Malware that secretly watches or records what you do.</span><small>Tap to see the meaning</small></button><button class="wc" aria-pressed="false"><b>Antivirus</b><span>Software that finds and removes malware.</span><small>Tap to see the meaning</small></button><button class="wc" aria-pressed="false"><b>Firewall</b><span>Software or hardware that blocks unwanted network traffic.</span><small>Tap to see the meaning</small></button><button class="wc" aria-pressed="false"><b>Backup</b><span>A spare copy of your files, kept somewhere safe.</span><small>Tap to see the meaning</small></button><button class="wc" aria-pressed="false"><b>Misinformation</b><span>False information shared by mistake.</span><small>Tap to see the meaning</small></button><button class="wc" aria-pressed="false"><b>Disinformation</b><span>False information shared on purpose to trick people.</span><small>Tap to see the meaning</small></button><button class="wc" aria-pressed="false"><b>Algorithm</b><span>Steps a computer follows. Apps use them to choose what you see.</span><small>Tap to see the meaning</small></button></div>
+</section>
+
+<section class="blk" id="next">
+  <h2>Next task to share with your teacher</h2>
+  <p class="lead">Finished the activities? Choose a task. You can make it in Google Slides, Canva or on paper, then share it with your teacher.</p>
+  <div class="tasks"><article class="task"><span class="tnum">Task 1</span><h3>Malware &#x27;Wanted&#x27; poster</h3><p class="tmeta"><b>Time:</b> 20–25 minutes · <b>Make:</b> A Wanted poster for one type of malware, made in Google Slides, Canva or on paper.</p><ol><li>Choose one: virus, worm, Trojan, ransomware or spyware.</li><li>WANTED FOR: what does it do?</li><li>HOW IT ATTACKS: how does it spread?</li><li>SIGNS IT&#x27;S NEAR: how can you spot it?</li><li>HOW TO STOP IT: give 3 protections.</li></ol><div class="tcheck"><b>Success checklist</b><ul><li>All 4 sections complete</li><li>Correct key words used</li><li>3 protection methods</li></ul></div></article><article class="task"><span class="tnum">Task 2</span><h3>Fake news investigation</h3><p class="tmeta"><b>Time:</b> 25–30 minutes · <b>Make:</b> A verdict slide: True, False or Misleading?</p><ol><li>With a partner, choose one claim: &#x27;We only use 10% of our brains&#x27;, &#x27;You can see the Great Wall of China from space&#x27;, &#x27;Octopuses have three hearts&#x27;, &#x27;Lightning never strikes the same place twice&#x27; or &#x27;Sharks are older than trees&#x27;.</li><li>Search for the claim. Who says it? Are they experts?</li><li>Check at least 2 trusted websites, such as a science museum, a university or BBC Bitesize.</li><li>Decide: True, False or Misleading?</li><li>Make your verdict slide with your evidence and the websites you used.</li></ol><div class="tcheck"><b>Success checklist</b><ul><li>Who says it, and are they experts?</li><li>2 trusted sources named</li><li>A clear verdict with evidence</li></ul></div></article></div>
+</section>
+
+<section class="help">
+  <h2>Worried about something online?</h2>
+  <p>Tell a trusted adult: a parent or carer, your form tutor, or any teacher at school. You will not be in trouble.</p>
+  <p>Free helplines in Thailand:</p>
+  <ul class="lines">
+    <li><b>1387</b> Childline Thailand (สายเด็ก): for anyone under 18, free, 24 hours</li>
+    <li><b>1300</b> Social Assistance Centre (ศูนย์ช่วยเหลือสังคม): help if a child is being hurt or is not safe, 24 hours</li>
+    <li><b>1441</b> Online scam hotline (AOC): if you or your family have been tricked online, 24 hours</li>
+    <li><b>1323</b> Mental health hotline: if you feel very sad or worried</li>
+  </ul>
+</section>
+</main>
+<script type="application/json" id="acts">[{"type": "choice", "id": "malware", "title": "Name that malware", "intro": "Read each description. Which type of malware is it?", "labels": ["Virus", "Worm", "Trojan", "Ransomware", "Spyware"], "items": [["It looks like a free game, but when you install it, it lets hackers into your computer.", 2, "Trojan. Like the Trojan horse story, it hides inside something you want."], ["It locks all your photos and shows a message: 'Pay $300 to get your files back.'", 3, "Ransomware. It holds your files to ransom."], ["It copies itself across a school network to other computers, without anyone opening anything.", 1, "Worm. Worms spread by themselves across networks."], ["It secretly records every key you press, including your passwords.", 4, "Spyware (a keylogger). It spies on what you do."], ["It attaches itself to a file. When someone opens and shares the file, it spreads.", 0, "Virus. A virus needs a file and a person to spread it."], ["A hidden program watches which websites you visit and sends the list to a stranger.", 4, "Spyware. It collects your information without you knowing."]]}, {"type": "choice", "id": "infected", "title": "Infected or normal?", "intro": "Is each one a possible sign of malware, or probably normal?", "labels": ["Possible malware", "Probably normal"], "items": [["Your laptop suddenly becomes very slow and lots of adverts pop up.", 0, "Possible malware. Sudden slowness plus pop-ups is a warning sign."], ["Your screen gets darker when the battery is low.", 1, "Normal. That's battery saving mode."], ["A new toolbar appears in your browser that you didn't install.", 0, "Possible malware. Unknown programs can be adware or spyware."], ["The official app store asks you to update an app.", 1, "Normal, and a good idea. Updates fix security holes."], ["Friends say you sent them a strange link, but you didn't.", 0, "Possible malware, or your account was hacked. Change your password."], ["Your files have strange new names and won't open.", 0, "Possible ransomware. Tell an adult or IT support straight away."]]}, {"type": "flags", "id": "fakenews", "title": "Fake news detective", "intro": "This post is going viral. Find the clues that it could be fake news, then press Check.", "head": "realtruthnews.xyz · shared 12,000 times", "parts": [["SHOCKING!!! SCIENTISTS SAY PHONES WILL STOP WORKING NEXT WEEK!", "A shocking headline in capitals is designed to make you click."], ["Posted: 3 March 2019", "It's an old date. Old stories are often reshared as if they are new."], ["by Admin", "No real author name, so you can't check who wrote it."], ["Phones are used by billions of people every day.", null], ["Experts at a top university have found that all phones will switch off for ever on Monday.", "Which experts? Which university? No names means no way to check."], ["The photo shows the moment the first phone stopped working.", "The photo could be edited or from somewhere else. Try a reverse image search."], ["Here is everything we know so far.", null], ["Mainstream news won't tell you this!", "A big story would be on trusted news websites. This says they're hiding it."], ["SHARE NOW before they delete it!", "Fake stories often beg you to share quickly, before you check."]]}, {"type": "choice", "id": "protect", "title": "Choose the best protection", "intro": "Pick the best way to protect against each problem.", "items": [["Ransomware locks all your files.", [["Keep backups of your files somewhere separate", true, "Yes. With a backup, you can get your files back without paying."], ["Turn the screen brightness down", false, "That won't help. Backups are the best protection."], ["Use a longer username", false, "Usernames don't protect files."]]], ["Hackers use a known security hole in an old version of your browser.", [["Install updates", true, "Yes. Updates patch security holes."], ["Clear your history", false, "That doesn't fix the security hole."], ["Use dark mode", false, "Dark mode doesn't change security."]]], ["A worm tries to get into your computer from the internet.", [["A firewall", true, "Yes. A firewall blocks unwanted connections."], ["A screensaver", false, "Screensavers don't block network traffic."], ["A bigger hard drive", false, "Storage space doesn't stop worms."]]], ["You find a 'free' copy of an expensive game on a strange website.", [["Download it, because it's free", false, "Free copies of paid games often hide Trojans."], ["Only download from official stores", true, "Yes. Official stores check apps for malware."], ["Download it, but don't tell anyone", false, "Malware doesn't care whether you tell anyone!"]]], ["A friend shares a shocking story that you're not sure is true.", [["Share it quickly before it's deleted", false, "Sharing first spreads fake news."], ["Check it on two trusted news websites first", true, "Yes. If trusted sources don't report it, don't share it."], ["Believe it because it has lots of likes", false, "Likes are not proof. Algorithms push shocking posts."]]]]}]</script>
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ACTS = JSON.parse(document.getElementById("acts").textContent);
+
+function choice(a, box) {
+  const items = a.items.map(it => a.labels ? {q: it[0], opts: a.labels.map((l, i) => [l, i === it[1], it[2]])} : {q: it[0], opts: it[1]});
+  let right = 0, done = 0;
+  box.innerHTML = items.map((it, i) => `<div class="q"><p>${esc(it.q)}</p><div class="btns">${it.opts.map(o => `<button class="btn" data-good="${o[1] ? 1 : 0}" data-why="${esc(o[2])}">${esc(o[0])}</button>`).join("")}</div><div class="fb" role="status"></div></div>`).join("") + `<p class="score" aria-live="polite"></p>`;
+  const sc = box.querySelector(".score");
+  box.onclick = e => {
+    const b = e.target.closest(".btn"); if (!b) return;
+    const q = b.closest(".q"); if (q.dataset.done) return;
+    q.dataset.done = 1; done++;
+    q.querySelectorAll(".btn").forEach(x => x.disabled = true); b.classList.add("picked");
+    const good = b.dataset.good === "1"; if (good) right++;
+    const fb = q.querySelector(".fb"); fb.textContent = (good ? "✓ " : "✗ ") + b.dataset.why; fb.className = "fb " + (good ? "ok" : "no");
+    if (done === items.length) sc.textContent = `You got ${right} out of ${items.length}.` + (right === items.length ? " Brilliant!" : " Try again to beat your score.");
+  };
+}
+
+function flags(a, box) {
+  box.innerHTML = `<div class="mail"><span class="hd">${esc(a.head)}</span>${a.parts.map((p, i) => `<button class="seg" aria-pressed="false" data-i="${i}">${esc(p[0])}</button>`).join(" ")}</div><button class="check">Check</button><ol class="reasons" hidden></ol><p class="score" aria-live="polite"></p>`;
+  const segs = [...box.querySelectorAll(".seg")];
+  segs.forEach(s => s.onclick = () => s.setAttribute("aria-pressed", s.getAttribute("aria-pressed") === "true" ? "false" : "true"));
+  box.querySelector(".check").onclick = e => {
+    e.target.disabled = true;
+    let found = 0, wrong = 0; const total = a.parts.filter(p => p[1]).length, ol = box.querySelector(".reasons");
+    ol.innerHTML = "";
+    segs.forEach((s, i) => {
+      const on = s.getAttribute("aria-pressed") === "true", flag = a.parts[i][1];
+      s.disabled = true;
+      if (flag) { s.classList.add(on ? "hit" : "miss"); if (on) found++; ol.insertAdjacentHTML("beforeend", `<li class="${on ? "" : "missed"}"><b>${on ? "✓ Found" : "✗ Missed"}:</b> “${esc(a.parts[i][0])}” – ${esc(flag)}</li>`); }
+      else if (on) { s.classList.add("wrong"); wrong++; }
+    });
+    ol.hidden = false;
+    box.querySelector(".score").textContent = `You found ${found} of ${total} red flags.` + (wrong ? ` ${wrong} of your choices ${wrong === 1 ? "was" : "were"} not suspicious.` : "") + (found === total && !wrong ? " Brilliant detective work!" : "");
+  };
+}
+
+function reveal(a, box) {
+  box.innerHTML = a.items.map((it, i) => `<div class="rv"><p>${esc(it[0])}</p><textarea aria-label="Your answer" placeholder="Type your answer here (it is not saved)"></textarea><button class="btn" aria-expanded="false">Show model answer</button><div class="ans">${it[1]}</div></div>`).join("");
+  box.onclick = e => {
+    const b = e.target.closest(".btn"); if (!b) return;
+    const ans = b.nextElementSibling, open = !ans.classList.contains("show");
+    ans.classList.toggle("show", open); b.setAttribute("aria-expanded", open); b.textContent = open ? "Hide model answer" : "Show model answer";
+  };
+}
+
+function frame(a, box) {
+  box.innerHTML = `<div class="fq">${a.items.map((it, i) => `<button class="btn${i ? "" : " picked"}" data-f="${i}">Question ${i + 1}</button>`).join("")}</div><div class="fbody"></div>`;
+  const body = box.querySelector(".fbody");
+  const show = i => {
+    const it = a.items[i];
+    box.querySelectorAll("[data-f]").forEach(b => b.classList.toggle("picked", +b.dataset.f === i));
+    body.innerHTML = `<p class="fqt">${esc(it[0])}</p><div class="bank"><b>Word bank:</b> ${it[2].map(w => `<span>${esc(w)}</span>`).join("")}</div>` +
+      it[1].map((line, n) => `<div class="fl"><span class="fn">${n + 1}</span><div>${esc(line).split("___").map((t, k, arr) => t + (k < arr.length - 1 ? `<input type="text" aria-label="Sentence ${n + 1}, gap ${k + 1}" autocomplete="off">` : "")).join("")}</div></div>`).join("") +
+      `<button class="check copy">Copy my paragraph</button> <span class="copied" aria-live="polite"></span>`;
+    body.querySelector(".copy").onclick = () => {
+      const text = [...body.querySelectorAll(".fl > div")].map(d => [...d.childNodes].map(n => n.nodeType === 3 ? n.textContent : (n.value || "___")).join("")).join(" ");
+      const done = ok => body.querySelector(".copied").textContent = ok ? "Copied! Paste it into your portfolio." : "Select your sentences and copy them yourself.";
+      try { navigator.clipboard.writeText(text).then(() => done(true), () => done(false)); } catch (e) { done(false); }
+    };
+  };
+  box.querySelector(".fq").onclick = e => { const b = e.target.closest("[data-f]"); if (b) show(+b.dataset.f); };
+  show(0);
+}
+
+const RUN = {choice, flags, reveal, frame};
+function start(id) { const a = ACTS.find(x => x.id === id); RUN[a.type](a, document.getElementById("box-" + id)); }
+ACTS.forEach(a => start(a.id));
+document.querySelectorAll("[data-reset]").forEach(b => b.addEventListener("click", () => start(b.dataset.reset)));
+document.querySelectorAll(".wc").forEach(c => c.addEventListener("click", () => c.setAttribute("aria-pressed", c.getAttribute("aria-pressed") === "true" ? "false" : "true")));
+}
+</script>
+</body>
+</html>

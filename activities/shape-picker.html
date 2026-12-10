@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shape Picker · Computing Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;500&family=Chakra+Petch:wght@600;700&family=Oxanium:wght@600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="t-turtle">
+<div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="../index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb"><a href="../turtle-intro.html">Year 8 › Python Turtle</a></span></div>
+<main class="shell">
+<a class="backlink" href="../turtle-intro.html">&larr; Back to Python Turtle</a>
+<div class="tags" style="margin-bottom:10px;">
+  <span class="tag extend">extend</span>
+  <span class="tag level">beginner</span>
+</div>
+<h1>Shape Picker</h1>
+<p style="max-width:60ch;">The user types a shape and the turtle draws it, using if, elif and else.</p>
+
+<div class="instructions"><div class="eyebrow">Instructions</div>Run the program and type a shape in the shell. Test it with: square, TRIANGLE, circle and banana. .lower() turns capital letters into small letters. if, elif and else choose which shape to draw. Then add a 4th shape.</div>
+
+
+
+
+
+<div class="codepanel">
+  <div class="codebar">
+    <span>shape-picker.py</span>
+    <div class="actions">
+      <button onclick="copyCode('src-shape-picker', this)">Copy code</button>
+      <button onclick="downloadCode('src-shape-picker', 'shape-picker.py')">Download .py</button>
+    </div>
+  </div>
+  <pre><code class="language-python"># Shape picker: the user chooses, the turtle draws
+import turtle
+
+t = turtle.Turtle()
+t.pensize(3)
+
+shape = input(&quot;Which shape? square, triangle or circle: &quot;)
+shape = shape.lower()
+
+if shape == &quot;square&quot;:
+    for i in range(4):
+        t.forward(100)
+        t.left(90)
+elif shape == &quot;triangle&quot;:
+    for i in range(3):
+        t.forward(100)
+        t.left(120)
+elif shape == &quot;circle&quot;:
+    t.circle(60)
+else:
+    print(&quot;Sorry, I can&#x27;t draw that shape.&quot;)
+
+turtle.done()
+</code></pre>
+</div>
+<textarea id="src-shape-picker" style="position:absolute; left:-9999px; top:-9999px;" readonly># Shape picker: the user chooses, the turtle draws
+import turtle
+
+t = turtle.Turtle()
+t.pensize(3)
+
+shape = input(&quot;Which shape? square, triangle or circle: &quot;)
+shape = shape.lower()
+
+if shape == &quot;square&quot;:
+    for i in range(4):
+        t.forward(100)
+        t.left(90)
+elif shape == &quot;triangle&quot;:
+    for i in range(3):
+        t.forward(100)
+        t.left(120)
+elif shape == &quot;circle&quot;:
+    t.circle(60)
+else:
+    print(&quot;Sorry, I can&#x27;t draw that shape.&quot;)
+
+turtle.done()
+</textarea>
+
+<div class="extendblock">
+  <div class="eyebrow">Once it's debugged &mdash; extension tasks</div>
+  <p class="extend-lead">Work through these in order &mdash; each tier builds on the last.</p>
+  <div class="tiers"><div class="tier tier-bronze">
+  <div class="tier-badge">Bronze</div>
+  <ul><li>Add a pentagon or a hexagon.</li></ul>
+</div><div class="tier tier-silver">
+  <div class="tier-badge">Silver</div>
+  <ul><li>Ask for the colour too.</li></ul>
+</div><div class="tier tier-gold">
+  <div class="tier-badge">Gold</div>
+  <ul><li>Ask for the size and use it, or add a star.</li></ul>
+</div></div>
+</div>
+
+</main>
+<footer>Debug it. Extend it. Make it yours, then run it in Thonny.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="../copy.js"></script>
+</body>
+</html>

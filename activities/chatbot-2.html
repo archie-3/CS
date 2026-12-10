@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chatbot 2 · Computing Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;500&family=Chakra+Petch:wght@600;700&family=Oxanium:wght@600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="t-debug">
+<div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="../index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb"><a href="../python-programs.html">Year 9 › Fun Python programs</a></span></div>
+<main class="shell">
+<a class="backlink" href="../python-programs.html">&larr; Back to Fun Python programs</a>
+<div class="tags" style="margin-bottom:10px;">
+  <span class="tag extend">extend</span>
+  <span class="tag level">beginner</span>
+</div>
+<h1>Chatbot 2</h1>
+<p style="max-width:60ch;">Lesson 4: While loops and keywords.</p>
+
+<div class="instructions"><div class="eyebrow">Instructions</div>Fill the blanks: one keyword starts the loop, the other checks if a word is inside the message. Then add two more keywords. Ask a partner to try to break your chatbot.</div>
+
+
+
+
+
+<div class="codepanel">
+  <div class="codebar">
+    <span>chatbot-2.py</span>
+    <div class="actions">
+      <button onclick="copyCode('src-chatbot-2', this)">Copy code</button>
+      <button onclick="downloadCode('src-chatbot-2', 'chatbot-2.py')">Download .py</button>
+    </div>
+  </div>
+  <pre><code class="language-python"># ------------------------------------------------
+# Program: Chatbot 2
+# Author:  (your name)
+# Date:    (today&#x27;s date)
+# Purpose: A chatbot that keeps talking until the user types &#x27;bye&#x27;
+# ------------------------------------------------
+
+# ----- Variables -----
+bot_name = &quot;Robo&quot;
+message = &quot;&quot;            # start with an empty message
+count = 0               # how many messages the user sent
+
+# ----- Main program -----
+print(&quot;Hi, I am&quot;, bot_name + &quot;. Type &#x27;bye&#x27; to stop.&quot;)
+
+___ message != &quot;bye&quot;:
+    message = input(&quot;You: &quot;).lower()
+    count = count + 1
+
+    if &quot;football&quot; ___ message:
+        print(bot_name + &quot;: I love football! Who is your favourite team?&quot;)
+    elif &quot;music&quot; in message:
+        print(bot_name + &quot;: Music is great. What song are you listening to?&quot;)
+    elif &quot;hello&quot; in message or &quot;hi&quot; in message:
+        print(bot_name + &quot;: Hello again!&quot;)
+    elif message == &quot;bye&quot;:
+        print(bot_name + &quot;: Goodbye! You sent&quot;, count, &quot;messages.&quot;)
+    else:
+        print(bot_name + &quot;: Tell me more!&quot;)
+</code></pre>
+</div>
+<textarea id="src-chatbot-2" style="position:absolute; left:-9999px; top:-9999px;" readonly># ------------------------------------------------
+# Program: Chatbot 2
+# Author:  (your name)
+# Date:    (today&#x27;s date)
+# Purpose: A chatbot that keeps talking until the user types &#x27;bye&#x27;
+# ------------------------------------------------
+
+# ----- Variables -----
+bot_name = &quot;Robo&quot;
+message = &quot;&quot;            # start with an empty message
+count = 0               # how many messages the user sent
+
+# ----- Main program -----
+print(&quot;Hi, I am&quot;, bot_name + &quot;. Type &#x27;bye&#x27; to stop.&quot;)
+
+___ message != &quot;bye&quot;:
+    message = input(&quot;You: &quot;).lower()
+    count = count + 1
+
+    if &quot;football&quot; ___ message:
+        print(bot_name + &quot;: I love football! Who is your favourite team?&quot;)
+    elif &quot;music&quot; in message:
+        print(bot_name + &quot;: Music is great. What song are you listening to?&quot;)
+    elif &quot;hello&quot; in message or &quot;hi&quot; in message:
+        print(bot_name + &quot;: Hello again!&quot;)
+    elif message == &quot;bye&quot;:
+        print(bot_name + &quot;: Goodbye! You sent&quot;, count, &quot;messages.&quot;)
+    else:
+        print(bot_name + &quot;: Tell me more!&quot;)
+</textarea>
+
+<div class="extendblock">
+  <div class="eyebrow">Once it's working, try this</div>
+  <ul><li>Pick a random reply from a list.</li>
+<li>Remember the user&#x27;s name.</li>
+<li>Discuss: how is this different from an AI chatbot?</li></ul>
+</div>
+
+</main>
+<footer>Debug it. Extend it. Make it yours, then run it in Thonny.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="../copy.js"></script>
+</body>
+</html>

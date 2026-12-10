@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chatbot 1 · Computing Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;500&family=Chakra+Petch:wght@600;700&family=Oxanium:wght@600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="t-debug">
+<div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="../index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb"><a href="../python-programs.html">Year 9 › Fun Python programs</a></span></div>
+<main class="shell">
+<a class="backlink" href="../python-programs.html">&larr; Back to Fun Python programs</a>
+<div class="tags" style="margin-bottom:10px;">
+  <span class="tag extend">extend</span>
+  <span class="tag level">beginner</span>
+</div>
+<h1>Chatbot 1</h1>
+<p style="max-width:60ch;">Lesson 3: Selection: if, elif, else.</p>
+
+<div class="instructions"><div class="eyebrow">Instructions</div>Fill the two ___ blanks with the right selection keywords. Then add two more replies with elif. Test your chatbot with GOOD, good and banana, and write the results in a table.</div>
+
+
+
+
+
+<div class="codepanel">
+  <div class="codebar">
+    <span>chatbot-1.py</span>
+    <div class="actions">
+      <button onclick="copyCode('src-chatbot-1', this)">Copy code</button>
+      <button onclick="downloadCode('src-chatbot-1', 'chatbot-1.py')">Download .py</button>
+    </div>
+  </div>
+  <pre><code class="language-python"># ------------------------------------------------
+# Program: Chatbot 1
+# Author:  (your name)
+# Date:    (today&#x27;s date)
+# Purpose: A chatbot that replies to the user using if, elif and else
+# ------------------------------------------------
+
+# ----- Variables -----
+bot_name = &quot;Robo&quot;
+
+# ----- Main program -----
+print(&quot;Hello! I am&quot;, bot_name + &quot;.&quot;)
+user_name = input(&quot;What is your name? &quot;)
+print(&quot;Nice to meet you,&quot;, user_name + &quot;!&quot;)
+
+feeling = input(&quot;How are you today? &quot;)
+feeling = feeling.lower()          # &#x27;GOOD&#x27; and &#x27;Good&#x27; both become &#x27;good&#x27;
+
+if feeling == &quot;good&quot;:
+    print(&quot;Great! I am happy for you.&quot;)
+___ feeling == &quot;bad&quot;:
+    print(&quot;Oh no. I hope your day gets better.&quot;)
+elif feeling == &quot;tired&quot;:
+    print(&quot;Remember to get some sleep tonight!&quot;)
+___
+    print(&quot;I don&#x27;t understand, but thank you for telling me.&quot;)
+</code></pre>
+</div>
+<textarea id="src-chatbot-1" style="position:absolute; left:-9999px; top:-9999px;" readonly># ------------------------------------------------
+# Program: Chatbot 1
+# Author:  (your name)
+# Date:    (today&#x27;s date)
+# Purpose: A chatbot that replies to the user using if, elif and else
+# ------------------------------------------------
+
+# ----- Variables -----
+bot_name = &quot;Robo&quot;
+
+# ----- Main program -----
+print(&quot;Hello! I am&quot;, bot_name + &quot;.&quot;)
+user_name = input(&quot;What is your name? &quot;)
+print(&quot;Nice to meet you,&quot;, user_name + &quot;!&quot;)
+
+feeling = input(&quot;How are you today? &quot;)
+feeling = feeling.lower()          # &#x27;GOOD&#x27; and &#x27;Good&#x27; both become &#x27;good&#x27;
+
+if feeling == &quot;good&quot;:
+    print(&quot;Great! I am happy for you.&quot;)
+___ feeling == &quot;bad&quot;:
+    print(&quot;Oh no. I hope your day gets better.&quot;)
+elif feeling == &quot;tired&quot;:
+    print(&quot;Remember to get some sleep tonight!&quot;)
+___
+    print(&quot;I don&#x27;t understand, but thank you for telling me.&quot;)
+</textarea>
+
+<div class="extendblock">
+  <div class="eyebrow">Once it's working, try this</div>
+  <ul><li>Give your chatbot a personality.</li>
+<li>Use the user&#x27;s name in every reply.</li></ul>
+</div>
+
+</main>
+<footer>Debug it. Extend it. Make it yours, then run it in Thonny.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="../copy.js"></script>
+</body>
+</html>

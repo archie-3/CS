@@ -38,6 +38,19 @@ CATEGORIES = {
     "debug": {"label": "Python debug activities", "theme": "t-debug", "year": "Year 10",
               "tagline": "Short programs with a bug hiding in them. Find it, fix it, then extend it.",
               "extra": []},
+    "christmas-turtle": {"label": "Python Turtle", "theme": "t-xmas", "year": "Christmas",
+                         "tagline": "Festive Turtle drawings for every year group. Copy the code into Thonny, then debug it or extend it.",
+                         "extra": []},
+    "christmas-debug": {"label": "Python debugging", "theme": "t-xmas", "year": "Christmas",
+                        "tagline": "Festive programs with a bug hiding in them. Find it, fix it, then extend it.",
+                        "extra": []},
+    "turtle-intro": {"label": "Python Turtle", "theme": "t-turtle", "year": "Year 8",
+                     "tagline": "Your first Python programs. Copy the code into Thonny, run it, fix it, then make it yours.",
+                     "extra": [("James Abela's Python manual: turtle ideas", "More ideas", "https://jamesabela.github.io/jsfun/pythonmanual.html#turtle-intro"),
+                               ("Python Turtle quiz and flashcards", "Revision", "y8-turtle-intro-revision.html")]},
+    "python-programs": {"label": "Fun Python programs", "theme": "t-debug", "year": "Year 9",
+                        "tagline": "Build a game character, chatbots, games and a password checker. Fill the blanks, run it in Thonny, then extend it.",
+                        "extra": [("Python programs quiz and flashcards", "Revision", "y9-python-revision.html")]},
 }
 
 # ---------- Topic pages ----------
@@ -47,12 +60,22 @@ TOPICS = {
               "lead": "Follow the packets, crack the codes, stop the hackers.",
               "rows": [("Cyber Lab", "Lab", "cyber-lab.html", [("1 Packet Journey", "packets"), ("2 Network Builder", "builder"), ("3 Binary Lab", "binary"), ("4 Hacker Hats", "hats"), ("5 Phish Spotter", "phish"), ("6 Cipher Lab", "cipher"), ("7 Password Lab", "password")]),
                        ("Cyber Agent Mission", "Lesson 7", "cyber-agent.html", []),
-                       ("Who Hacked Christmas?", "Christmas mystery", "who-hacked-christmas.html", []),
                        ("Cyber Revision", "Revision", "cyber-revision.html", [])]},
     "hardware": {"title": "What's inside a computer?", "year": "Year 9", "theme": "t-hw",
                  "lead": "CPU, memory, storage, the cloud and data centres.",
                  "rows": [("Hardware Lab", "Lab", "hardware-lab.html", [("1 Inside the Box", "box"), ("2 Wolf CPU", "cpu"), ("3 Memory Lab", "memory"), ("4 Storage Lab", "storage"), ("5 Cloud Lab", "cloud"), ("6 Data Centre Lab", "dc"), ("7 PC Builder", "builder")]),
                           ("Hardware Revision", "Revision", "hardware-revision.html", [])]},
+    "arcade": {"title": "Making Arcade Games", "year": "Year 7", "theme": "t-arcade",
+               "lead": "Design, code and test your own retro arcade game in MakeCode Arcade.",
+               "rows": [("Arcade Lab", "Lessons", "arcade-lab.html", [(f"{n} {t}", f"l{n}") for n, t in [(1, "First sprite"), (2, "Collect"), (3, "Enemies"), (4, "Shooter"), (5, "Tilemaps"), (6, "Platformer"), (7, "Debug"), (8, "Design"), (9, "Build"), (10, "Test"), (12, "Showcase")]]),
+                        ("Arcade games revision", "Revision", "y7-arcade-revision.html", []),
+                        ("MakeCode Arcade", "Open the editor", "https://arcade.makecode.com/", [])]},
+    "christmas": {"title": "Christmas", "year": None, "theme": "t-xmas",
+                  "lead": "Festive coding challenges for every year group.",
+                  "rows": [("Python Turtle", "Christmas drawings", "christmas-turtle.html", []),
+                           ("Python debugging", "Christmas bugs", "christmas-debug.html", []),
+                           ("Who Hacked Christmas?", "Codes and ciphers mystery", "who-hacked-christmas.html", []),
+                           ("micro:bit: The Elves' Present Workshop", "Gift ideas to code", "elves-workshop.html", [])]},
     "bebras": {"title": "Bebras", "year": None, "theme": "t-bebras",
                "lead": "Puzzles for computational thinkers, for every year group.",
                "rows": [("The Wolf Vault", "Escape room", "wolf-vault.html", []),
@@ -62,12 +85,12 @@ TOPICS = {
 # ---------- Home page: year groups and their topics ----------
 # (label, href, swatch colour)
 YEARS = [
-    ("Year 7", [("Scratch", "y7-scratch-revision.html", "#f59e0b"), ("micro:bit & sensors", "y7-microbit-revision.html", "#0ea5e9")]),
-    ("Year 8", [("micro:bit", "y8-microbit-revision.html", "#e5484d"), ("Networks & Cyber Security", "cyber.html", "#0b6f9a")]),
-    ("Year 9", [("Python Turtle", "turtle.html", "linear-gradient(135deg,#d62828 50%,#1d4e9e 50%)"), ("What's inside a computer?", "hardware.html", "#1b7a52")]),
+    ("Year 7", [("Scratch", "y7-scratch-revision.html", "#f59e0b"), ("micro:bit & sensors", "y7-microbit-revision.html", "#0ea5e9"), ("Arcade games", "arcade.html", "#4b2ba0")]),
+    ("Year 8", [("micro:bit", "y8-microbit-revision.html", "#e5484d"), ("Networks & Cyber Security", "cyber.html", "#0b6f9a"), ("Python Turtle", "turtle-intro.html", "#2d6a4f")]),
+    ("Year 9", [("Python Turtle", "turtle.html", "linear-gradient(135deg,#d62828 50%,#1d4e9e 50%)"), ("What's inside a computer?", "hardware.html", "#1b7a52"), ("Fun Python programs", "python-programs.html", "#1f4e79")]),
     ("Year 10", [("Key terms", "y10-key-terms-revision.html", "#7c4dcc"), ("Python debug activities", "debug.html", "#0e8f8a")]),
 ]
-BEBRAS_ROW = [("Bebras puzzles", "bebras.html", "#2f5d46")]
+THEMED = [("Bebras", "bebras.html", "#2f5d46"), ("Christmas", "christmas.html", "#b3122e"), ("Hour of Code", "hour-of-code.html", "#2b2d6e"), ("Online safety", "online-safety.html", "#0f5f63")]
 
 LABFIX = '<style>nav a[aria-current="page"],.tab[aria-selected="true"]{background:var(--fibre)!important;border-color:var(--fibre)!important;color:var(--paper)!important}</style>'
 OXANIUM = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@600;700&display=swap"><style>:root{--display:"Oxanium","Segoe UI",Arial,sans-serif}</style>'
@@ -76,7 +99,14 @@ STANDALONE = {
     "cyber-lab.html": ("Year 8 › Networks & Cyber Security", "cyber.html", LABFIX),
     "cyber-agent.html": ("Year 8 › Networks & Cyber Security", "cyber.html", LABFIX),
     "cyber-revision.html": ("Year 8 › Networks & Cyber Security", "cyber.html", LABFIX),
-    "who-hacked-christmas.html": ("Year 8 › Networks & Cyber Security", "cyber.html", ""),
+    "who-hacked-christmas.html": ("Christmas", "christmas.html", ""),
+    "elves-workshop.html": ("Christmas", "christmas.html", ""),
+    "hour-of-code.html": ("Hour of Code", None, ""),
+    "online-safety.html": ("Online safety", None, ""),
+    "os-y7.html": ("Online safety", "online-safety.html", ""),
+    "os-y8.html": ("Online safety", "online-safety.html", ""),
+    "os-y9.html": ("Online safety", "online-safety.html", ""),
+    "os-y10.html": ("Online safety", "online-safety.html", ""),
     "hardware-lab.html": ("Year 9 › What's inside a computer?", "hardware.html", OXANIUM + LABFIX),
     "hardware-revision.html": ("Year 9 › What's inside a computer?", "hardware.html", OXANIUM + LABFIX),
     "wolf-vault.html": ("Bebras", "bebras.html", ""),
@@ -84,6 +114,10 @@ STANDALONE = {
     "y8-microbit-revision.html": ("Year 8 › micro:bit", None, ""),
     "y9-turtle-revision.html": ("Year 9 › Python Turtle", "turtle.html", ""),
     "y10-key-terms-revision.html": ("Year 10 › Key terms", None, ""),
+    "arcade-lab.html": ("Year 7 › Making Arcade Games", "arcade.html", ""),
+    "y7-arcade-revision.html": ("Year 7 › Making Arcade Games", "arcade.html", ""),
+    "y8-turtle-intro-revision.html": ("Year 8 › Python Turtle", "turtle-intro.html", ""),
+    "y9-python-revision.html": ("Year 9 › Fun Python programs", "python-programs.html", ""),
 }
 
 e = html.escape
@@ -143,6 +177,8 @@ def topic_band(t):
     deco = ""
     if t["theme"] == "t-turtle":
         deco = '<div class="t-blocks" aria-hidden="true"><i style="background:#d62828"></i><i style="background:#f2c230"></i><i style="background:#fff"></i><i style="background:#1d4e9e"></i></div>'
+    if t["theme"] == "t-xmas":
+        deco = '<div class="t-snow" aria-hidden="true"></div>'
     if t["theme"] == "t-bebras":
         deco = '<div class="t-trees" aria-hidden="true"></div>'
     stamp = f'<span class="t-stamp">{e(t["stamp"])}</span>' if t.get("stamp") else ""
@@ -170,13 +206,16 @@ def build_home():
     def row(label, topics, cls=""):
         btns = "".join(f'<a class="cl-topic" href="{h}"><span class="cl-sw" style="background:{c}"></span>{e(n)}</a>' for n, h, c in topics)
         return f'<div class="cl-yr{cls}"><b>{e(label)}</b><div class="cl-topics">{btns}</div></div>'
-    years = "\n".join(row(y, t) for y, t in YEARS) + "\n" + row("Bebras", BEBRAS_ROW, " cl-bebras")
+    years = "\n".join(row(y, t) for y, t in YEARS)
+    themed_btns = "".join(f'<a class="cl-topic" href="{h}"><span class="cl-sw" style="background:{c}"></span>{e(n)}</a>' for n, h, c in THEMED)
+    themed = f'<section class="cl-themed" aria-labelledby="themed-h"><h2 id="themed-h">Themed activities for all year groups</h2><div class="cl-topics">{themed_btns}</div></section>'
     body = f"""{bar('', 'Home')}
 <main class="cl-wrap">
   <div style="display:grid;gap:6px"><h1>{SITE}</h1><p class="cl-lead">Find your year, then choose your topic.</p></div>
   <div class="cl-years">
 {years}
   </div>
+  {themed}
 </main>"""
     return shell(SITE, "", body, "cl")
 

@@ -93,3 +93,22 @@ body.topic{background:var(--t-bg);color:var(--t-ink)}
 .t-bebras h1{font-family:"Bricolage Grotesque","Segoe UI",sans-serif}
 .t-bebras .t-trees{position:absolute;left:0;right:0;bottom:0;height:26px;background:linear-gradient(135deg,transparent 50%,#24493a 50%) 0 0/26px 26px,linear-gradient(225deg,transparent 50%,#24493a 50%) 0 0/26px 26px}
 
+
+/* Year 7 Making Arcade Games */
+.t-arcade{--t-bg:#f6f3fd;--t-ink:#1f1440;--t-muted:#5a4f78;--t-panel:#ffffff;--t-line:#dcd3f3;--t-accent:#4b2ba0;--t-on:#fff;--t-soft:#fff0c7;--t-chip-ink:#2e1a63}
+.t-arcade .t-band{background:#2e1a63;color:#fff;background-image:linear-gradient(rgba(255,176,0,.18) 2px,transparent 2px),linear-gradient(90deg,rgba(255,176,0,.18) 2px,transparent 2px);background-size:24px 24px}
+.t-arcade .t-band p{color:#e8e1fb}
+.t-arcade h1{font-family:"Bricolage Grotesque","Segoe UI",sans-serif}
+
+/* Home: themed activities for all year groups */
+.cl-themed{display:grid;gap:12px;margin-top:4px;padding:16px;border-radius:14px;background:var(--cl-panel);border:1px dashed var(--cl-line)}
+.cl-themed h2{font-size:20px}
+
+/* Christmas: pine green, berry red, snow */
+.t-xmas{--t-bg:#f4f8f5;--t-ink:#14261c;--t-muted:#4d6155;--t-panel:#ffffff;--t-line:#d3e2d8;--t-accent:#b3122e;--t-on:#fff;--t-soft:#fbe3e7;--t-chip-ink:#7d0c20}
+.t-xmas .t-band{background:#1f4d36;color:#fff;padding-bottom:40px}
+.t-xmas .t-band p{color:#dcebe1}
+.t-xmas h1{font-family:"Bricolage Grotesque","Segoe UI",sans-serif}
+.t-xmas .t-snow{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.9) 0 2px,transparent 3px),radial-gradient(circle,rgba(255,255,255,.55) 0 1.5px,transparent 2.5px);background-size:46px 46px,29px 29px;background-position:0 0,13px 17px;-webkit-mask-image:linear-gradient(90deg,transparent 35%,#000);mask-image:linear-gradient(90deg,transparent 35%,#000)}
+.t-xmas .card:hover{box-shadow:0 10px 24px -14px rgba(179,18,46,.45)}
+.t-xmas .t-band h1{color:#fff}

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rock, Paper, Scissors · Computing Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;500&family=Chakra+Petch:wght@600;700&family=Oxanium:wght@600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="t-debug">
+<div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="../index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb"><a href="../python-programs.html">Year 9 › Fun Python programs</a></span></div>
+<main class="shell">
+<a class="backlink" href="../python-programs.html">&larr; Back to Fun Python programs</a>
+<div class="tags" style="margin-bottom:10px;">
+  <span class="tag extend">extend</span>
+  <span class="tag level">intermediate</span>
+</div>
+<h1>Rock, Paper, Scissors</h1>
+<p style="max-width:60ch;">Lesson 8 Gold: best of 5 against the computer, using a list, a function and a loop.</p>
+
+<div class="instructions"><div class="eyebrow">Instructions</div>This program works. Run it and play. Read the winner() function: it takes two parameters and returns &#x27;player&#x27;, &#x27;computer&#x27; or &#x27;draw&#x27;. Then extend it.</div>
+
+
+
+
+
+<div class="codepanel">
+  <div class="codebar">
+    <span>rock-paper-scissors.py</span>
+    <div class="actions">
+      <button onclick="copyCode('src-rock-paper-scissors', this)">Copy code</button>
+      <button onclick="downloadCode('src-rock-paper-scissors', 'rock-paper-scissors.py')">Download .py</button>
+    </div>
+  </div>
+  <pre><code class="language-python"># ------------------------------------------------
+# Program: Rock, Paper, Scissors
+# Author:  (your name)
+# Date:    (today&#x27;s date)
+# Purpose: Play best of 5 against the computer
+# ------------------------------------------------
+
+# ----- Imports -----
+import random
+
+# ----- Constants -----
+CHOICES = [&quot;rock&quot;, &quot;paper&quot;, &quot;scissors&quot;]
+ROUNDS = 5
+
+# ----- Functions -----
+def winner(player, computer):
+    &quot;&quot;&quot;Return &#x27;player&#x27;, &#x27;computer&#x27; or &#x27;draw&#x27;.&quot;&quot;&quot;
+    if player == computer:
+        return &quot;draw&quot;
+    if (player == &quot;rock&quot; and computer == &quot;scissors&quot;) or \
+       (player == &quot;paper&quot; and computer == &quot;rock&quot;) or \
+       (player == &quot;scissors&quot; and computer == &quot;paper&quot;):
+        return &quot;player&quot;
+    return &quot;computer&quot;
+
+
+# ----- Main program -----
+player_score = 0
+computer_score = 0
+
+for round_number in range(ROUNDS):
+    player = input(&quot;rock, paper or scissors? &quot;).lower()
+    while player not in CHOICES:
+        player = input(&quot;Please type rock, paper or scissors: &quot;).lower()
+    computer = random.choice(CHOICES)
+    print(&quot;The computer chose&quot;, computer)
+
+    result = winner(player, computer)
+    if result == &quot;player&quot;:
+        player_score = player_score + 1
+        print(&quot;You win this round!&quot;)
+    elif result == &quot;computer&quot;:
+        computer_score = computer_score + 1
+        print(&quot;The computer wins this round.&quot;)
+    else:
+        print(&quot;It&#x27;s a draw.&quot;)
+
+print(&quot;Final score: you&quot;, player_score, &quot;- computer&quot;, computer_score)
+</code></pre>
+</div>
+<textarea id="src-rock-paper-scissors" style="position:absolute; left:-9999px; top:-9999px;" readonly># ------------------------------------------------
+# Program: Rock, Paper, Scissors
+# Author:  (your name)
+# Date:    (today&#x27;s date)
+# Purpose: Play best of 5 against the computer
+# ------------------------------------------------
+
+# ----- Imports -----
+import random
+
+# ----- Constants -----
+CHOICES = [&quot;rock&quot;, &quot;paper&quot;, &quot;scissors&quot;]
+ROUNDS = 5
+
+# ----- Functions -----
+def winner(player, computer):
+    &quot;&quot;&quot;Return &#x27;player&#x27;, &#x27;computer&#x27; or &#x27;draw&#x27;.&quot;&quot;&quot;
+    if player == computer:
+        return &quot;draw&quot;
+    if (player == &quot;rock&quot; and computer == &quot;scissors&quot;) or \
+       (player == &quot;paper&quot; and computer == &quot;rock&quot;) or \
+       (player == &quot;scissors&quot; and computer == &quot;paper&quot;):
+        return &quot;player&quot;
+    return &quot;computer&quot;
+
+
+# ----- Main program -----
+player_score = 0
+computer_score = 0
+
+for round_number in range(ROUNDS):
+    player = input(&quot;rock, paper or scissors? &quot;).lower()
+    while player not in CHOICES:
+        player = input(&quot;Please type rock, paper or scissors: &quot;).lower()
+    computer = random.choice(CHOICES)
+    print(&quot;The computer chose&quot;, computer)
+
+    result = winner(player, computer)
+    if result == &quot;player&quot;:
+        player_score = player_score + 1
+        print(&quot;You win this round!&quot;)
+    elif result == &quot;computer&quot;:
+        computer_score = computer_score + 1
+        print(&quot;The computer wins this round.&quot;)
+    else:
+        print(&quot;It&#x27;s a draw.&quot;)
+
+print(&quot;Final score: you&quot;, player_score, &quot;- computer&quot;, computer_score)
+</textarea>
+
+<div class="extendblock">
+  <div class="eyebrow">Once it's working, try this</div>
+  <ul><li>Add &#x27;lizard&#x27; and &#x27;Spock&#x27; to the game.</li>
+<li>Print a picture (ASCII art) for each choice.</li>
+<li>Ask the player how many rounds to play.</li></ul>
+</div>
+
+</main>
+<footer>Debug it. Extend it. Make it yours, then run it in Thonny.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="../copy.js"></script>
+</body>
+</html>

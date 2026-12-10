@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Create your game character · Computing Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;500&family=Chakra+Petch:wght@600;700&family=Oxanium:wght@600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="t-debug">
+<div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="../index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb"><a href="../python-programs.html">Year 9 › Fun Python programs</a></span></div>
+<main class="shell">
+<a class="backlink" href="../python-programs.html">&larr; Back to Fun Python programs</a>
+<div class="tags" style="margin-bottom:10px;">
+  <span class="tag extend">extend</span>
+  <span class="tag level">beginner</span>
+</div>
+<h1>Create your game character</h1>
+<p style="max-width:60ch;">Lesson 1: Variables and data types.</p>
+
+<div class="instructions"><div class="eyebrow">Instructions</div>Copy the code into Thonny. Some values are missing: replace each ___ with a value of the right data type (look at the comment on each line). Run it and read the character card. Then change the name and stats to your own character.</div>
+
+
+
+
+
+<div class="codepanel">
+  <div class="codebar">
+    <span>character-card.py</span>
+    <div class="actions">
+      <button onclick="copyCode('src-character-card', this)">Copy code</button>
+      <button onclick="downloadCode('src-character-card', 'character-card.py')">Download .py</button>
+    </div>
+  </div>
+  <pre><code class="language-python"># ------------------------------------------------
+# Program: Character Card
+# Author:  (your name)
+# Date:    (today&#x27;s date)
+# Purpose: Store facts about a game character and print a character card
+# ------------------------------------------------
+
+# ----- Variables (data about the character) -----
+name = &quot;Shadow&quot;        # string  (text)
+level = ___            # integer (whole number)
+health = ___           # float   (decimal number)
+has_sword = ___        # Boolean (True or False)
+
+# ----- Main program -----
+print(&quot;===== CHARACTER CARD =====&quot;)
+print(&quot;Name:&quot;, name)
+print(&quot;Level:&quot;, level)
+print(&quot;Health:&quot;, health)
+print(&quot;Has a sword:&quot;, has_sword)
+
+# The character takes damage
+health = health - 12.5
+print()
+print(&quot;Ouch!&quot;, name, &quot;was hit. Health is now&quot;, health)
+
+# The character levels up
+level = ___
+print(name, &quot;levelled up! Level is now&quot;, level)
+</code></pre>
+</div>
+<textarea id="src-character-card" style="position:absolute; left:-9999px; top:-9999px;" readonly># ------------------------------------------------
+# Program: Character Card
+# Author:  (your name)
+# Date:    (today&#x27;s date)
+# Purpose: Store facts about a game character and print a character card
+# ------------------------------------------------
+
+# ----- Variables (data about the character) -----
+name = &quot;Shadow&quot;        # string  (text)
+level = ___            # integer (whole number)
+health = ___           # float   (decimal number)
+has_sword = ___        # Boolean (True or False)
+
+# ----- Main program -----
+print(&quot;===== CHARACTER CARD =====&quot;)
+print(&quot;Name:&quot;, name)
+print(&quot;Level:&quot;, level)
+print(&quot;Health:&quot;, health)
+print(&quot;Has a sword:&quot;, has_sword)
+
+# The character takes damage
+health = health - 12.5
+print()
+print(&quot;Ouch!&quot;, name, &quot;was hit. Health is now&quot;, health)
+
+# The character levels up
+level = ___
+print(name, &quot;levelled up! Level is now&quot;, level)
+</textarea>
+
+<div class="extendblock">
+  <div class="eyebrow">Once it's working, try this</div>
+  <ul><li>Use type() to print the data type of each variable.</li>
+<li>Add a second character and compare their stats.</li>
+<li>Add a coins variable (integer) and spend some.</li></ul>
+</div>
+
+</main>
+<footer>Debug it. Extend it. Make it yours, then run it in Thonny.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="../copy.js"></script>
+</body>
+</html>
