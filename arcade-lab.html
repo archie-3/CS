@@ -54,8 +54,9 @@ summary{cursor:pointer;color:var(--accent);font-weight:700;font-size:.9rem}
   <h2>Intro to MakeCode Arcade</h2>
   <p class="focus">Sprites and moving with the controller</p>
   <div class="grid">
-    <div class="box"><h3>Today you will…</h3><ul><li>Know the parts of the MakeCode Arcade editor</li><li>Create a player sprite</li><li>Move the sprite with the controller (input)</li></ul>
-      <p class="secure"><b>Secure:</b> I made my own sprite that moves with the controller and stays on the screen.</p></div>
+    <div class="box"><h3>Learning objective</h3><p>To explore how a sprite is an object with properties (x, y, image) that input can change.</p>
+      <p class="secure"><b>Success criteria:</b> I can use an input event to change a sprite&#x27;s x and y position.</p>
+      <h3>Today's task</h3><ul><li>Know the parts of the MakeCode Arcade editor</li><li>Create a player sprite</li><li>Move the sprite with the controller (input)</li></ul></div>
     <div class="box"><h3>You do: make your player</h3><ol><li>Draw your own player sprite (person, animal, robot…).</li><li>Make it move with the controller.</li><li>Make it stay in the screen.</li><li>Add a background colour or image.</li><li>Test it on the game screen. Share the link.</li></ol></div>
   </div>
   <div class="box"><h3>I do, we do: your first sprite</h3><ul><li>Go to arcade.makecode.com → New Project.</li><li>Drag <code>set mySprite to sprite of kind Player</code> into <code>on start</code>.</li><li>Click the grey box to draw your sprite.</li><li>Add <code>move mySprite with buttons</code>.</li><li>Add <code>mySprite stay in screen</code>.</li></ul><pre class="blocks" aria-label="Example blocks">on start
@@ -73,8 +74,9 @@ summary{cursor:pointer;color:var(--accent);font-weight:700;font-size:.9rem}
   <h2>Collecting game</h2>
   <p class="focus">Events, overlaps and a score variable</p>
   <div class="grid">
-    <div class="box"><h3>Today you will…</h3><ul><li>Use an &#x27;on overlap&#x27; event</li><li>Use a score that changes</li><li>Use a countdown to end the game</li></ul>
-      <p class="secure"><b>Secure:</b> The score goes up when my player touches the food, and the game ends after the countdown.</p></div>
+    <div class="box"><h3>Learning objective</h3><p>To explore how variables store data that changes, and how events run code when something happens.</p>
+      <p class="secure"><b>Success criteria:</b> I can use an event to change a variable, and use a timer to end the program.</p>
+      <h3>Today's task</h3><ul><li>Use an &#x27;on overlap&#x27; event</li><li>Use a score that changes</li><li>Use a countdown to end the game</li></ul></div>
     <div class="box"><h3>You do: build the collecting game</h3><ol><li>Start with your player from Lesson 1.</li><li>Add a food sprite.</li><li>Add the overlap event: score + 1, move the food.</li><li>Add a 30-second countdown.</li><li>Partner test: find one bug and fix it.</li></ol></div>
   </div>
   <div class="box"><h3>I do, we do: on overlap</h3><ul><li>Add a Food sprite.</li><li>Use <code>on sprite of kind Player overlaps otherSprite of kind Food</code>.</li><li>Inside: <code>change score by 1</code>.</li><li>Move the food to a random place.</li><li>Add <code>start countdown 30 (s)</code> to <code>on start</code>.</li></ul><pre class="blocks" aria-label="Example blocks">on sprite of kind Player overlaps otherSprite of kind Food
@@ -92,8 +94,9 @@ summary{cursor:pointer;color:var(--accent);font-weight:700;font-size:.9rem}
   <h2>Enemies and lives</h2>
   <p class="focus">Enemy sprites, lives, win and lose</p>
   <div class="grid">
-    <div class="box"><h3>Today you will…</h3><ul><li>Add an enemy that follows the player</li><li>Lose a life when the player is hit</li><li>Explain the win and lose conditions</li></ul>
-      <p class="secure"><b>Secure:</b> My player loses a life when the enemy hits it, and the game ends at 0 lives. I can say how to win and lose.</p></div>
+    <div class="box"><h3>Learning objective</h3><p>To find out how a program checks conditions to decide what happens.</p>
+      <p class="secure"><b>Success criteria:</b> I can program a condition that changes a variable and ends the game.</p>
+      <h3>Today's task</h3><ul><li>Add an enemy that follows the player</li><li>Lose a life when the player is hit</li><li>Explain the win and lose conditions</li></ul></div>
     <div class="box"><h3>You do: make it a challenge</h3><ol><li>Add an enemy that follows your player.</li><li>Lose a life when the enemy hits you.</li><li>Set your lives to 3 in <code>on start</code>.</li><li>Add a win condition: score 10 = win.</li><li>Write your win and lose conditions in your portfolio.</li></ol></div>
   </div>
   <div class="box"><h3>I do, we do: add an enemy</h3><ul><li>Add an Enemy sprite.</li><li>Use <code>set myEnemy follow mySprite speed 30</code>.</li><li>Use <code>on sprite of kind Player overlaps otherSprite of kind Enemy</code>.</li><li>Inside: <code>change life by -1</code> and move the enemy away.</li><li>Add <code>if score = 10 then game over WIN</code>.</li></ul><pre class="blocks" aria-label="Example blocks">on sprite of kind Player overlaps otherSprite of kind Enemy
@@ -111,8 +114,9 @@ summary{cursor:pointer;color:var(--accent);font-weight:700;font-size:.9rem}
   <h2>Projectiles: a simple shooter</h2>
   <p class="focus">Projectiles and random positions</p>
   <div class="grid">
-    <div class="box"><h3>Today you will…</h3><ul><li>Fire projectiles with a button</li><li>Make enemies appear in random places</li><li>Destroy enemies and add to the score</li></ul>
-      <p class="secure"><b>Secure:</b> My ship fires when I press A, enemies appear in random places, and the score goes up when I hit them.</p></div>
+    <div class="box"><h3>Learning objective</h3><p>To explore how random numbers make a program less predictable.</p>
+      <p class="secure"><b>Success criteria:</b> I can use random numbers to place sprites, and events to create and destroy them.</p>
+      <h3>Today's task</h3><ul><li>Fire projectiles with a button</li><li>Make enemies appear in random places</li><li>Destroy enemies and add to the score</li></ul></div>
     <div class="box"><h3>You do: build the shooter</h3><ol><li>Make a ship that moves up and down.</li><li>Press A to fire a projectile.</li><li>Make an enemy every second at a random height.</li><li>Destroy the enemy and add 1 to the score when you hit it.</li><li>Test with a partner.</li></ol></div>
   </div>
   <div class="box"><h3>I do, we do: fire!</h3><ul><li>Use <code>on A button pressed</code>.</li><li>Inside: <code>set projectile to projectile from mySprite with vx 100</code>.</li><li>Use <code>on game update every 1000 ms</code> to make enemies.</li><li>Set the enemy&#x27;s y to <code>pick random 10 to 110</code>.</li><li>On overlap (Projectile, Enemy): destroy both, score + 1.</li></ul><pre class="blocks" aria-label="Example blocks">on A button pressed
@@ -133,8 +137,9 @@ on game update every 1000 ms
   <h2>Tilemaps: build a level</h2>
   <p class="focus">Tilemaps and walls</p>
   <div class="grid">
-    <div class="box"><h3>Today you will…</h3><ul><li>Plan a level on paper</li><li>Build a level with the tilemap editor</li><li>Win by reaching the goal tile</li></ul>
-      <p class="secure"><b>Secure:</b> I planned my level on paper, built it with walls, and my player wins at the goal tile.</p></div>
+    <div class="box"><h3>Learning objective</h3><p>To find out how a tilemap works as a 2D grid where each position stores a value.</p>
+      <p class="secure"><b>Success criteria:</b> I can design a level as a grid and use a tile event as a win condition.</p>
+      <h3>Today's task</h3><ul><li>Plan a level on paper</li><li>Build a level with the tilemap editor</li><li>Win by reaching the goal tile</li></ul></div>
     <div class="box"><h3>You do: build your level</h3><ol><li>Build the maze from your paper plan.</li><li>Add walls.</li><li>Put the player on the start tile.</li><li>Make the camera follow the player.</li><li>Win when you reach the goal tile.</li></ol></div>
   </div>
   <div class="box"><h3>I do, we do: the tilemap editor</h3><ul><li>Add <code>set tilemap to [ ]</code> in <code>on start</code>.</li><li>Draw walls and floor tiles; use the wall tool.</li><li>Place the player on the start tile.</li><li>Add <code>camera follow sprite mySprite</code>.</li><li>Use <code>on sprite of kind Player overlaps [goal tile] at location</code> → <code>game over WIN</code>.</li></ul><pre class="blocks" aria-label="Example blocks">on start
@@ -155,8 +160,9 @@ on sprite of kind Player overlaps [goal tile] at location
   <h2>Platformer</h2>
   <p class="focus">Gravity, jumping and hazards</p>
   <div class="grid">
-    <div class="box"><h3>Today you will…</h3><ul><li>Add gravity to the player</li><li>Jump only when on the ground (selection)</li><li>Add hazards that cost a life</li></ul>
-      <p class="secure"><b>Secure:</b> My player has gravity, can only jump from the ground, and loses a life on a hazard.</p></div>
+    <div class="box"><h3>Learning objective</h3><p>To explore how selection (if…) lets a program make decisions.</p>
+      <p class="secure"><b>Success criteria:</b> I can use selection so an action only happens when a condition is true.</p>
+      <h3>Today's task</h3><ul><li>Add gravity to the player</li><li>Jump only when on the ground (selection)</li><li>Add hazards that cost a life</li></ul></div>
     <div class="box"><h3>You do: make a platformer</h3><ol><li>Make a level with platforms.</li><li>Add gravity.</li><li>Jump with A, only from the ground.</li><li>Add lava (hazard) tiles that cost a life.</li><li>Add coins to collect.</li></ol></div>
   </div>
   <div class="box"><h3>I do, we do: gravity and jumping</h3><ul><li>Set <code>mySprite ay (acceleration y) to 300</code> for gravity.</li><li>Move only left and right: <code>move mySprite with buttons vx 100 vy 0</code>.</li><li>Use <code>on A button pressed</code> + <code>if mySprite is hitting wall bottom</code>.</li><li>Then: <code>set mySprite vy to -150</code> to jump.</li><li>Add hazard tiles: overlap → change life by -1.</li></ul><pre class="blocks" aria-label="Example blocks">on A button pressed
@@ -173,8 +179,9 @@ on sprite of kind Player overlaps [goal tile] at location
   <h2>Debug and extend</h2>
   <p class="focus">Finding and fixing bugs</p>
   <div class="grid">
-    <div class="box"><h3>Today you will…</h3><ul><li>Predict what code will do</li><li>Find and fix bugs in a game</li><li>Improve a game with a new feature</li></ul>
-      <p class="secure"><b>Secure:</b> I fixed all 3 bugs and explained one fix.</p></div>
+    <div class="box"><h3>Learning objective</h3><p>To find out the difference between syntax errors and logic errors.</p>
+      <p class="secure"><b>Success criteria:</b> I can predict what code will do, then find and fix bugs.</p>
+      <h3>Today's task</h3><ul><li>Predict what code will do</li><li>Find and fix bugs in a game</li><li>Improve a game with a new feature</li></ul></div>
     <div class="box"><h3>You do: fix the broken game</h3><ol><li>Open the broken starter game (link on Google Classroom).</li><li>Bug 1: the score never changes.</li><li>Bug 2: the player can leave the screen.</li><li>Bug 3: the game never ends.</li><li>Fix all 3, then add one new feature.</li></ol></div>
   </div>
   <div class="box"><h3>I do: how to debug</h3><ul><li>1. Play the game. What is wrong?</li><li>2. Find the code for that part.</li><li>3. Predict: what will this block do?</li><li>4. Change one thing, then test again.</li><li>5. Write: &#x27;The bug was ___. I fixed it by ___.&#x27;</li></ul></div>
@@ -189,8 +196,9 @@ on sprite of kind Player overlaps [goal tile] at location
   <h2>Design your own game</h2>
   <p class="focus">Planning: decomposition and algorithms</p>
   <div class="grid">
-    <div class="box"><h3>Today you will…</h3><ul><li>Choose a game type</li><li>Break the game into parts (decomposition)</li><li>Write the win and lose conditions and an algorithm</li></ul>
-      <p class="secure"><b>Secure:</b> My design brief lists my sprites, variables, controls, win/lose conditions and numbered steps.</p></div>
+    <div class="box"><h3>Learning objective</h3><p>To explore how decomposition and algorithms help us plan a program.</p>
+      <p class="secure"><b>Success criteria:</b> I can break a problem into parts and write an algorithm for it.</p>
+      <h3>Today's task</h3><ul><li>Choose a game type</li><li>Break the game into parts (decomposition)</li><li>Write the win and lose conditions and an algorithm</li></ul></div>
     <div class="box"><h3>You do: your design brief</h3><ol><li>Choose your game type.</li><li>Draw the screen.</li><li>List sprites and variables.</li><li>Write the win and lose conditions.</li><li>Write your algorithm in 5–8 steps.</li><li>Show your teacher before you build.</li></ol></div>
   </div>
   <div class="box"><h3>I do: fill in a design brief</h3><ul><li>Game name and type.</li><li>Sprites: player, enemies, food…</li><li>Variables: score, lives, timer.</li><li>Controls: arrows, A, B.</li><li>Win: ___. Lose: ___.</li><li>Algorithm: numbered steps.</li></ul></div>
@@ -205,8 +213,9 @@ on sprite of kind Player overlaps [goal tile] at location
   <h2>Build your own game</h2>
   <p class="focus">Building from the plan</p>
   <div class="grid">
-    <div class="box"><h3>Today you will…</h3><ul><li>Build a game from your design brief</li><li>Test after each new feature</li></ul>
-      <p class="secure"><b>Secure:</b> I built the main parts of my game from my plan and tested each part.</p></div>
+    <div class="box"><h3>Learning objective</h3><p>To explore how iterative development (build, test, repeat) helps us make programs.</p>
+      <p class="secure"><b>Success criteria:</b> I can build a program in small steps, testing after each one.</p>
+      <h3>Today's task</h3><ul><li>Build a game from your design brief</li><li>Test after each new feature</li></ul></div>
     <div class="box"><h3>You do: build your game</h3><ol><li>Build step 1 and test.</li><li>Build step 2 and test.</li><li>Keep going down your checklist.</li><li>Screenshot your progress for your portfolio.</li></ol></div>
   </div>
   <div class="box"><h3>I do: build in small steps</h3><ul><li>1. Player and background.</li><li>2. Main mechanic (collect / shoot / jump).</li><li>3. Score and lives.</li><li>4. Win and lose.</li><li>Test after every step!</li></ul></div>
@@ -221,8 +230,9 @@ on sprite of kind Player overlaps [goal tile] at location
   <h2>Build, test and improve</h2>
   <p class="focus">Testing and improving</p>
   <div class="grid">
-    <div class="box"><h3>Today you will…</h3><ul><li>Test a game with a partner</li><li>Use feedback to improve the game</li><li>Fix at least one bug</li></ul>
-      <p class="secure"><b>Secure:</b> I tested my game with a partner, fixed a bug and made one improvement from feedback.</p></div>
+    <div class="box"><h3>Learning objective</h3><p>To find out how a test plan (input, expected result, actual result) helps find errors.</p>
+      <p class="secure"><b>Success criteria:</b> I can test a program systematically and improve it from feedback.</p>
+      <h3>Today's task</h3><ul><li>Test a game with a partner</li><li>Use feedback to improve the game</li><li>Fix at least one bug</li></ul></div>
     <div class="box"><h3>You do: playtest and improve</h3><ol><li>Finish your main features.</li><li>Playtest with a partner.</li><li>Fix one bug.</li><li>Make one improvement from the feedback.</li><li>Screenshot before and after for your portfolio.</li></ol></div>
   </div>
   <div class="box"><h3>How to playtest</h3><ul><li>Play your partner&#x27;s game for 3 minutes.</li><li>Do not tell them how to play — watch!</li><li>Write one star and one wish.</li><li>Swap.</li></ul></div>
@@ -237,8 +247,9 @@ on sprite of kind Player overlaps [goal tile] at location
   <h2>Safer Internet Day</h2>
   <p class="focus">Reflect on tech: digital well-being</p>
   <div class="grid">
-    <div class="box"><h3>Today you will…</h3><ul><li>Talk about how technology makes us feel</li><li>Spot tricks that keep us playing</li><li>Make a plan for healthy tech habits</li></ul>
-      <p class="secure"><b>Secure:</b> I can spot a trick that keeps us playing and say how to take control.</p></div>
+    <div class="box"><h3>Learning objective</h3><p>To explore how persuasive design keeps people using technology.</p>
+      <p class="secure"><b>Success criteria:</b> I can spot persuasive design features and plan healthy tech habits.</p>
+      <h3>Today's task</h3><ul><li>Talk about how technology makes us feel</li><li>Spot tricks that keep us playing</li><li>Make a plan for healthy tech habits</li></ul></div>
     <div class="box"><h3>You do: healthy gamer pledge</h3><ol><li>Make a &#x27;healthy gamer&#x27; pledge or poster.</li><li>Include 3 habits (e.g. take breaks, no screens at bedtime).</li><li>Include 1 trick to watch out for (e.g. streaks).</li></ol></div>
   </div>
   <div class="box"><h3>Safer Internet Day 2027: &#x27;Reflect on tech&#x27;</h3><ul><li>Use the UK Safer Internet Centre 11–14 pack (assembly slides, film, quiz).</li><li>Discuss: why do games use rewards, streaks and &#x27;one more go&#x27;?</li><li>Our games this term: what makes people keep playing?</li></ul></div>
@@ -253,8 +264,9 @@ on sprite of kind Player overlaps [goal tile] at location
   <h2>Arcade showcase</h2>
   <p class="focus">Showcase, evaluation and assessment</p>
   <div class="grid">
-    <div class="box"><h3>Today you will…</h3><ul><li>Present your finished game</li><li>Explain how it works</li><li>Evaluate it against your design brief</li></ul>
-      <p class="secure"><b>Secure:</b> I explained how my game works and evaluated it against my design brief.</p></div>
+    <div class="box"><h3>Learning objective</h3><p>To find out how to evaluate a product against its success criteria.</p>
+      <p class="secure"><b>Success criteria:</b> I can explain how my code works using key vocabulary, and evaluate it against my brief.</p>
+      <h3>Today's task</h3><ul><li>Present your finished game</li><li>Explain how it works</li><li>Evaluate it against your design brief</li></ul></div>
     <div class="box"><h3>You do: evaluate</h3><ol><li>What works well?</li><li>What was difficult? How did you fix it?</li><li>What would you add next?</li><li>Check your game against the success criteria.</li></ol></div>
   </div>
   <div class="box"><h3>Gallery walk</h3><ul><li>Leave your game open.</li><li>Walk round and play 3 games.</li><li>Leave a sticky note: one star, one wish.</li></ul></div>
