@@ -46,8 +46,7 @@ CATEGORIES = {
                         "extra": []},
     "turtle-intro": {"label": "Python Turtle", "theme": "t-turtle", "year": "Year 8",
                      "tagline": "Your first Python programs. Copy the code into Thonny, run it, fix it, then make it yours.",
-                     "extra": [("James Abela's Python manual: turtle ideas", "More ideas", "https://jamesabela.github.io/jsfun/pythonmanual.html#turtle-intro"),
-                               ("Python Turtle quiz and flashcards", "Revision", "y8-turtle-intro-revision.html")]},
+                     "extra": [("Python Turtle quiz and flashcards", "Revision", "y8-turtle-intro-revision.html")]},
     "python-programs": {"label": "Fun Python programs", "theme": "t-debug", "year": "Year 9",
                         "tagline": "Build a game character, chatbots, games and a password checker. Fill the blanks, run it in Thonny, then extend it.",
                         "extra": [("Python programs quiz and flashcards", "Revision", "y9-python-revision.html")]},
@@ -88,7 +87,7 @@ YEARS = [
     ("Year 7", [("Scratch", "y7-scratch-revision.html", "#f59e0b"), ("micro:bit & sensors", "y7-microbit-revision.html", "#0ea5e9"), ("Arcade games", "arcade.html", "#4b2ba0")]),
     ("Year 8", [("micro:bit", "y8-microbit-revision.html", "#e5484d"), ("Networks & Cyber Security", "cyber.html", "#0b6f9a"), ("Python Turtle", "turtle-intro.html", "#2d6a4f")]),
     ("Year 9", [("Python Turtle", "turtle.html", "linear-gradient(135deg,#d62828 50%,#1d4e9e 50%)"), ("What's inside a computer?", "hardware.html", "#1b7a52"), ("Fun Python programs", "python-programs.html", "#1f4e79")]),
-    ("Year 10", [("Key terms", "y10-key-terms-revision.html", "#7c4dcc"), ("Python debug activities", "debug.html", "#0e8f8a")]),
+    ("Year 10", [("Revision", "y10-key-terms-revision.html", "#7c4dcc"), ("Python debug activities", "debug.html", "#0e8f8a")]),
 ]
 THEMED = [("Bebras", "bebras.html", "#2f5d46"), ("Christmas", "christmas.html", "#b3122e"), ("Hour of Code", "hour-of-code.html", "#2b2d6e"), ("Online safety", "online-safety.html", "#0f5f63")]
 
@@ -113,7 +112,7 @@ STANDALONE = {
     "y7-scratch-revision.html": ("Year 7 › Scratch", None, ""),
     "y8-microbit-revision.html": ("Year 8 › micro:bit", None, ""),
     "y9-turtle-revision.html": ("Year 9 › Python Turtle", "turtle.html", ""),
-    "y10-key-terms-revision.html": ("Year 10 › Key terms", None, ""),
+    "y10-key-terms-revision.html": ("Year 10 › Revision", None, ""),
     "arcade-lab.html": ("Year 7 › Making Arcade Games", "arcade.html", ""),
     "y7-arcade-revision.html": ("Year 7 › Making Arcade Games", "arcade.html", ""),
     "y8-turtle-intro-revision.html": ("Year 8 › Python Turtle", "turtle-intro.html", ""),
