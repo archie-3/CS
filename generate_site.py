@@ -84,8 +84,8 @@ TOPICS = {
 # ---------- Home page: year groups and their topics ----------
 # (label, href, swatch colour)
 YEARS = [
-    ("Year 7", [("Scratch", "y7-scratch-revision.html", "#f59e0b"), ("micro:bit & sensors", "y7-microbit-revision.html", "#0ea5e9"), ("Arcade games", "arcade.html", "#4b2ba0")]),
-    ("Year 8", [("micro:bit", "y8-microbit-revision.html", "#e5484d"), ("Networks & Cyber Security", "cyber.html", "#0b6f9a"), ("Python Turtle", "turtle-intro.html", "#2d6a4f")]),
+    ("Year 7", [("Scratch", "y7-scratch-revision.html", "#f59e0b"), ("microbit & sensors", "y7-microbit-revision.html", "#0ea5e9"), ("Arcade games", "arcade.html", "#4b2ba0")]),
+    ("Year 8", [("microbit inputs & outputs", "y8-microbit-revision.html", "#e5484d"), ("Networks & Cyber Security", "cyber.html", "#0b6f9a"), ("Python Turtle", "turtle-intro.html", "#2d6a4f")]),
     ("Year 9", [("Python Turtle", "turtle.html", "linear-gradient(135deg,#d62828 50%,#1d4e9e 50%)"), ("What's inside a computer?", "hardware.html", "#1b7a52"), ("Fun Python programs", "python-programs.html", "#1f4e79")]),
     ("Year 10", [("Revision", "y10-key-terms-revision.html", "#7c4dcc"), ("Python debug activities", "debug.html", "#0e8f8a")]),
 ]
@@ -110,7 +110,7 @@ STANDALONE = {
     "hardware-revision.html": ("Year 9 › What's inside a computer?", "hardware.html", OXANIUM + LABFIX),
     "wolf-vault.html": ("Bebras", "bebras.html", ""),
     "y7-scratch-revision.html": ("Year 7 › Scratch", None, ""),
-    "y8-microbit-revision.html": ("Year 8 › micro:bit", None, ""),
+    "y8-microbit-revision.html": ("Year 8 › microbit inputs & outputs", None, ""),
     "y9-turtle-revision.html": ("Year 9 › Python Turtle", "turtle.html", ""),
     "y10-key-terms-revision.html": ("Year 10 › Revision", None, ""),
     "arcade-lab.html": ("Year 7 › Making Arcade Games", "arcade.html", ""),
