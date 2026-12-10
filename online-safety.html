@@ -53,7 +53,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 <a class="yb" href="os-y10.html" style="background:#22303f"><small>Year 10</small><b>Cyber Security</b><span>OxfordAQA iGCSE 3.6: threats, prevention and exam practice</span></a>
 </div></section>
 <h2 style="font-size:24px;color:var(--teal);margin:26px 0 0">Activities for all ages</h2>
-<nav class="jump" aria-label="Sections"><a href="#share">Share or keep private?</a><a href="#phish">Phish or real?</a><a href="#password">Password power-up</a><a href="#whatif">What would you do?</a><a href="#ai">AI: smart or risky?</a><a href="#games">Games and lessons</a></nav>
+<nav class="jump" aria-label="Sections"><a href="#share">Share or keep private?</a><a href="#phish">Phish or real?</a><a href="#password">Password power-up</a><a href="#whatif">What would you do?</a><a href="#ai">AI: smart or risky?</a><a href="#games">Games</a></nav>
 
 <style>
 .act{border:2px solid var(--line);border-radius:18px;padding:22px;margin-top:22px}
@@ -178,8 +178,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .help a{color:#fff;font-weight:700}
 </style>
 <section class="games" id="games">
-  <h2>Games and lessons</h2>
-  <p class="lead">Free UK resources. Games for pupils, and lessons for teachers to use in class.</p>
+  <h2>Games</h2>
+  <p class="lead">Free online safety games and websites from the UK.</p>
   <div class="cards" id="gameCards"></div>
 </section>
 
@@ -238,18 +238,13 @@ const AIQ = [
   ["You feel lonely and talk to an AI chatbot for hours every night.", [["Keep it secret from everyone", false, "You don't have to keep it secret. Talking to people helps."], ["Stop talking to real friends, because the AI is better", false, "AI is not a real friend. It cannot care about you like people do."], ["AI can be fun, but talk to real people you trust too", true, "Yes. If you feel lonely or sad, talk to a trusted adult or friend."]]]
 ];
 const AICARDS = [
-  ["Experience AI", "Teachers · KS3 · ages 11–14", "Free lessons from the Raspberry Pi Foundation and Google DeepMind: what AI is, how it learns and bias.", "https://experience-ai.org/"],
   ["Generative AI: advice for young people", "KS3 · ages 11+", "How generative AI works, the risks and how to use it safely (Hwb, Welsh Government).", "https://hwb.gov.wales/keeping-safe-online/generative-ai"],
-  ["Childnet: Generative AI cheat sheet", "Parents and carers", "A 2-page leaflet with young people's tips on using AI. Good to share with families.", "https://www.childnet.com/?p=12042"]
 ];
 const GAMES = [
   ["CyberSprinters", "KS2 · ages 7–11", "NCSC game: race against the clock and make smart choices to beat the cyber criminals.", "https://www.ncsc.gov.uk/collection/cybersprinters/the-game"],
   ["Interland: Be Internet Legends", "KS2 · ages 7–11", "Google game with four lands: be Sharp, Alert, Secure and Kind online.", "https://beinternetawesome.withgoogle.com/en_uk/"],
   ["CEOP Education (Thinkuknow)", "KS2 and KS3", "Choose your age: 8–10 for the Band Runner game, 11–18 for advice on friends, games and apps.", "https://www.thinkuknow.co.uk/"],
   ["NCSC Key Stage 3 resources", "KS3 · ages 11–14", "Cyber security activities and games for secondary pupils.", "https://www.ncsc.gov.uk/cyber-skills/key-stage-3-resources"],
-  ["Childnet resources", "Teachers · KS2 and KS3", "Free online safety lessons, films and activities from the UK charity Childnet.", "https://www.childnet.com/resources/"],
-  ["UK Safer Internet Centre", "Teachers · all ages", "Safer Internet Day education packs and year-round resources.", "https://saferinternet.org.uk/education"],
-  ["ProjectEVOLVE", "Teachers · all ages", "Free toolkit mapped to the UK 'Education for a Connected World' framework (free sign-up).", "https://swgfl.org.uk/products/project-evolve/"]
 ];
 
 function quiz(id, items, render, scoreId) {
