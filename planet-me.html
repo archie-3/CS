@@ -1,203 +1,82 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en-GB" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Year 7 Planet Me: Documentary Makers</title>
-<meta name="description" content="Year 7 documentary project: Movie Magic help cards with tutorials, writing frames, research help, AI rules and success criteria.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
-:root{--c:#14213d;--g:#1f7a5a;--a:#ffb703;--lt:#eef5f1;--sec:#d7ebe1;--exc:#fff1c9}
+:root{--c:#14213d;--g:#1f7a5a;--a:#ffb703;--lt:#eef5f1;--sec:#d7ebe1;--exc:#fff1c9;--muted:#4a5560}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{margin:0;font-family:"Atkinson Hyperlegible",system-ui,sans-serif;color:#17202a;background:#fff;font-size:17px;line-height:1.55}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+body{margin:0;font-family:"Atkinson Hyperlegible",system-ui,sans-serif;color:#17202a;background:#fff;font-size:18px;line-height:1.55}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 h1,h2,h3{font-family:Lexend,sans-serif;line-height:1.15}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--a);outline-offset:2px}
-.wrap{max-width:1150px;margin:0 auto;padding:0 20px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
 .hero{background:var(--c);color:#fff}
-.hin{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:24px;align-items:center;padding:34px 20px}
+.hin{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:24px;align-items:center;padding:30px 20px 26px}
 .kick{color:var(--a);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px;margin:0 0 6px}
-.hero h1{font-size:clamp(34px,5.5vw,54px);margin:0 0 8px}
+.hero h1{font-size:clamp(32px,5vw,48px);margin:0 0 8px}
 .hero p.sub{margin:0;opacity:.92;max-width:62ch}
-.badge{width:150px;height:150px}
+.badge{width:120px;height:120px}
 @media(max-width:620px){.hin{grid-template-columns:1fr}.badge{display:none}}
-.jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
-.jump a{background:var(--lt);color:var(--g);font-weight:700;text-decoration:none;padding:7px 14px;border-radius:999px;font-size:15px}
-section.blk{margin-top:34px}
-h2{font-size:28px;color:var(--c);margin:0 0 6px}
-.lead{margin:0 0 14px;color:#4a5560}
-.journey{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
-.journey li{background:var(--lt);border-radius:14px;padding:12px 14px;display:grid;gap:2px}
-.journey b{font-family:Lexend,sans-serif;font-size:24px;color:var(--g)}
-.journey small{color:#7a5600;font-weight:700;font-size:13px}
-.journey li:last-child{background:var(--exc)}
-.final{margin-top:12px;background:var(--c);color:#fff;border-radius:14px;padding:14px 18px}
-.mmgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
-.mm{border:2px solid var(--sec);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column}
-.mmh{display:flex;justify-content:space-between;align-items:center}
-.les{background:var(--c);color:#fff;font-weight:700;font-size:13px;padding:2px 10px;border-radius:999px}
-.stars{color:#b07d00;font-size:18px;letter-spacing:2px}
-.mm h3{margin:8px 0 0;font-size:24px;color:var(--c)}
-.nick{margin:0 0 6px;color:#b07d00;font-style:italic;font-weight:700}
-.mm p{margin:0 0 8px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 10px}
-.two>div{background:var(--lt);border-radius:12px;padding:10px 12px;font-size:15px}
-.two b{color:var(--g);display:block;margin-bottom:4px}
-.two ol{margin:0;padding-left:20px}
-.two li{margin:3px 0}
-@media(max-width:420px){.two{grid-template-columns:1fr}}
-.gold{background:var(--a);border-radius:10px;padding:8px 12px;font-weight:700;font-size:15px;color:var(--c)}
-.tut{margin-top:auto;display:inline-block;background:var(--g);color:#fff;font-weight:700;text-decoration:none;padding:10px 14px;border-radius:12px;font-size:15px}
-.tut:hover{background:var(--c)}
-.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.tip{background:var(--lt);border-radius:14px;padding:14px 16px}
-.tip h3{margin:0 0 6px;font-size:19px;color:var(--g)}
-.tip ul{margin:0;padding-left:20px}
-.tip a{color:var(--g);font-weight:700}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.tabs button{font:inherit;font-weight:700;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--g);background:#fff;color:var(--g);cursor:pointer}
-.tabs button[aria-selected="true"]{background:var(--g);color:#fff}
-.frame{border:2px solid var(--sec);border-radius:18px;padding:18px 20px}
-.bank{background:#fff8dc;border-radius:12px;padding:8px 12px;margin-bottom:12px;line-height:2}
-.bank span{display:inline-block;background:#fff;border:1px solid #e6d27a;border-radius:999px;padding:0 10px;margin:0 4px;font-size:15px;line-height:1.7}
-.fl{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;align-items:start;background:var(--lt);border-radius:12px;padding:10px 12px;margin-bottom:8px;line-height:2.2}
-.fn{width:28px;height:28px;border-radius:50%;background:var(--g);color:#fff;font-weight:700;display:grid;place-items:center;line-height:1;margin-top:4px}
-.fl select{font:inherit;font-size:16px;border:2px solid var(--g);border-radius:8px;padding:2px 6px;background:#fff;margin:0 4px 0 0}
-.fl input{font:inherit;font-size:16px;border:0;border-bottom:2px solid var(--g);background:#fff;border-radius:6px 6px 0 0;padding:2px 8px;width:min(240px,100%);margin:0 4px}
-.copy{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:12px;border:0;background:var(--c);color:#fff;cursor:pointer;margin-top:6px}
-.eg{margin:2px 0 6px;font-size:15px;color:#4a5560}
-.copied{font-weight:700;color:var(--g);margin-left:8px}
-.wagoll{background:var(--exc);border-radius:14px;padding:14px 16px;margin-top:14px}
-.wagoll h3{margin:0 0 6px;font-size:18px;color:#7a5600}
-.wagoll p{margin:0 0 6px}
-.traffic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.traffic div{border-radius:14px;padding:14px 16px}
-.traffic h3{margin:0 0 6px;font-size:18px}
-.traffic ul{margin:0;padding-left:20px}
-.tg{background:#cdefd9}.ta{background:var(--exc)}.tr{background:#f8d3cf}
-@media(max-width:700px){.traffic{grid-template-columns:1fr}}
-.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}
-.case{border:2px solid var(--sec);border-radius:14px;padding:14px 16px}
-.case b{color:var(--c);font-family:Lexend,sans-serif}
-.case span{display:block;color:#7a5600;font-weight:700;font-size:14px}
-table.sc{width:100%;border-collapse:separate;border-spacing:4px;font-size:15px}
-table.sc th,table.sc td{padding:10px 12px;border-radius:8px;vertical-align:top;text-align:left}
-table.sc thead th{background:var(--c);color:#fff}
-table.sc tbody th{background:var(--lt);color:var(--c)}
-table.sc td{background:#f4f4f4}table.sc td.sec{background:var(--sec)}table.sc td.exc{background:var(--exc)}
-.scwrap{overflow-x:auto}
-.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
-.wc{font:inherit;text-align:left;min-height:90px;border-radius:14px;border:2px solid var(--g);background:#fff;color:#17202a;padding:12px 14px;cursor:pointer}
-.wc b{font-family:Lexend,sans-serif;color:var(--g);font-size:17px}
-.wc span{display:none;font-size:15px}
-.wc small{display:block;color:#6b7680;font-size:13px;margin-top:6px}
-.wc[aria-pressed="true"]{background:var(--lt)}
-.wc[aria-pressed="true"] span{display:block}
-.wc[aria-pressed="true"] small{display:none}
-.ask{margin:34px 0 40px;background:var(--c);color:#fff;border-radius:18px;padding:18px 22px}
-.ask h2{color:#fff;font-size:22px;margin:0 0 6px}
+h2{font-size:26px;color:var(--c);margin:30px 0 10px}
+h3{margin:0 0 8px;font-size:19px;color:var(--g)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+.box{background:#fff;border:2px solid var(--sec);border-radius:16px;padding:16px 18px;margin-bottom:16px}
+.box ul,.box ol{margin:0;padding-left:24px}
+.box li{margin:4px 0}
+.lo{background:var(--lt);border:0}
+.ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+@media (max-width:760px){.ladder{grid-template-columns:1fr}}
+.ladder div{background:#fff;border-radius:12px;padding:10px 12px}
+.ladder b{display:block;font-size:15px;color:var(--c)}
+.ladder .s{outline:3px solid var(--g)}
+.ladder .x{background:var(--exc)}
+.magic{background:var(--c);color:#fff;border:0}
+.magic h3{color:var(--a)}
+.magic .nick{color:var(--a);font-style:italic;font-weight:700;margin:0 0 6px}
+.magic p{margin:0 0 8px}
+.magic a{color:#ffd36b}
+.words ul{list-style:none;padding:0;columns:2;column-gap:28px}
+.words li{break-inside:avoid;margin:0 0 8px}
+.words b{color:var(--g)}
+@media (max-width:760px){.words ul{columns:1}}
+.help{background:#e9f2ff;border:0}
+.help p{margin:0}
+.challenge{background:var(--exc);border:0}
+.btn{display:inline-block;margin:10px 10px 0 0;background:var(--g);color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:10px}
+.magic .btn{background:var(--a);color:var(--c)}
+.port{background:#fff;border:2px dashed var(--sec);border-radius:14px;padding:12px 16px;color:var(--muted)}
+.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:24px 0 40px}
+.pn a{background:#fff;border:2px solid var(--sec);border-radius:12px;padding:10px 16px;color:var(--g);font-weight:700;text-decoration:none}
+.pn a:hover{border-color:var(--g)}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:0 0 10px}
+.card{display:block;background:var(--lt);border:2px solid transparent;border-radius:16px;padding:14px 16px;text-decoration:none;color:#17202a;transition:transform .15s,border-color .15s}
+.card:hover,.card:focus-visible{border-color:var(--g);transform:translateY(-2px)}
+.card .n{font-family:Lexend,sans-serif;font-size:26px;font-weight:700;color:var(--g);line-height:1}
+.card b{display:block;font-family:Lexend,sans-serif;font-size:18px;margin:6px 0 4px}
+.card small{color:#7a5600;font-weight:700;font-size:14px}
+.card.last{background:var(--exc)}
+.tools .card{background:#fff;border-color:var(--sec)}
+.tools .card span{font-size:16px;color:var(--muted)}
+.final{margin:12px 0 0;background:var(--c);color:#fff;border-radius:14px;padding:14px 18px}
+.ask{margin:26px 0 40px;background:var(--lt);border-radius:14px;padding:14px 18px}
+.ask h2{margin:0 0 4px;font-size:22px}
 .ask p{margin:0}
 </style>
 <!--cl-frame--><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap"><link rel="stylesheet" href="site.css"><!--/cl-frame--></head>
 <body>
-<!--cl-frame--><div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb">Year 7 › Planet Me</span></div><!--/cl-frame--><header class="hero"><div class="wrap hin">
-  <div><p class="kick">Year 7 · Digital literacy</p><h1>Planet Me: Documentary Makers</h1><p class="sub">Make a 2–3 minute documentary about YOUR world, narrated in your own voice, with a little movie magic.</p></div>
-  <svg class="badge" viewBox="0 0 120 120" aria-hidden="true"><rect x="14" y="34" width="70" height="52" rx="10" fill="#1f7a5a" stroke="#ffb703" stroke-width="5"/><path d="M84 52l24-14v44L84 68z" fill="#ffb703"/><circle cx="36" cy="26" r="12" fill="none" stroke="#fff" stroke-width="5"/><circle cx="64" cy="26" r="12" fill="none" stroke="#fff" stroke-width="5"/><path d="M40 60l10 8-10 8z" fill="#fff"/></svg>
-</div></header>
+<!--cl-frame--><div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb">Year 7 › Planet Me</span></div><!--/cl-frame--><header class="hero"><div class="wrap hin"><div><p class="kick">Year 7 · Digital literacy</p><h1>Planet Me: Documentary Makers</h1><p class="sub">Make a 2–3 minute documentary about YOUR world, narrated in your own voice, with a little movie magic.</p></div><svg class="badge" viewBox="0 0 120 120" aria-hidden="true"><rect x="14" y="34" width="70" height="52" rx="10" fill="#1f7a5a" stroke="#ffb703" stroke-width="5"/><path d="M84 52l24-14v44L84 68z" fill="#ffb703"/><circle cx="36" cy="26" r="12" fill="none" stroke="#fff" stroke-width="5"/><circle cx="64" cy="26" r="12" fill="none" stroke="#fff" stroke-width="5"/><path d="M40 60l10 8-10 8z" fill="#fff"/></svg></div></header>
 <main class="wrap">
-<nav class="jump" aria-label="On this page"><a href="#mission">My mission</a><a href="#magic">Movie Magic help cards</a><a href="#help">Research and filming help</a><a href="#frames">Writing frames</a><a href="#ai">AI rules</a><a href="#criteria">Success criteria</a><a href="#words">Key words</a></nav>
-
-<section class="blk" id="mission">
-  <h2>My mission</h2>
-  <p class="lead">12 lessons. Every lesson starts with a Movie Magic Minute: try a trick, then decide if you want it in your film.</p>
-  <ol class="journey"><li><b>1</b><span>Lights, camera, Planet Me!</span><small>Slow motion</small></li><li><b>2</b><span>Human, AI or both?</span><small>Time-lapse</small></li><li><b>3</b><span>Research like a filmmaker</span><small>Jump cut</small></li><li><b>4</b><span>Every story has a shape</span><small>Cover transition</small></li><li><b>5</b><span>Write like a narrator</span><small>Picture-in-picture</small></li><li><b>6</b><span>Copyright, credit and free media</span><small>Green screen</small></li><li><b>7</b><span>Shoot it!</span><small>Whip pan</small></li><li><b>8</b><span>Edit 1: Build the story</span><small>Clone</small></li><li><b>9</b><span>Edit 2: Find your voice</span><small>Narrator voice</small></li><li><b>10</b><span>Edit 3: Polish</span><small>Animated title</small></li><li><b>11</b><span>Feedback and fix</span><small>Effect check</small></li><li><b>12</b><span>Premiere!</span><small>Best Movie Magic</small></li></ol>
-  <p class="final"><b>The final film:</b> 2–3 minutes · your own voice · at least one movie magic effect · checked facts · credits for everything you did not make.</p>
-</section>
-
-<section class="blk" id="magic">
-  <h2>Movie Magic help cards</h2>
-  <p class="lead">Each card shows how to film the trick on the iPad and edit it in Clipchamp. Stuck? Use 3 before me: this card → the tutorial → today's Expert → then your teacher.</p>
-  <div class="mmgrid"><article class="mm" id="trick-slowmo"><div class="mmh"><span class="les">Lesson 1</span><span class="stars" aria-label="Difficulty 1 of 3">★☆☆</span></div><h3>Slow motion</h3><p class="nick">“Make it epic”</p><p>Action plays slowly and looks dramatic, like a nature documentary.</p><div class="two"><div><b>Shoot it (iPad)</b><ol><li>Open Camera and swipe to SLO-MO.</li><li>Hold the iPad still.</li><li>Film something that moves fast.</li></ol></div><div><b>Edit it (Clipchamp)</b><ol><li>Or use normal video in Clipchamp.</li><li>Click the clip, then Speed.</li><li>Drag the slider left (try 0.5).</li></ol></div></div><p class="gold">Golden rule: use 1–2 effects that help your story.</p><a class="tut" href="https://support.apple.com/en-ke/guide/ipad/ipad527d65e6/ipados" target="_blank" rel="noopener">▶ Tutorial: Apple: record slo-mo and time-lapse on iPad</a></article><article class="mm" id="trick-timelapse"><div class="mmh"><span class="les">Lesson 2</span><span class="stars" aria-label="Difficulty 1 of 3">★☆☆</span></div><h3>Time-lapse</h3><p class="nick">“Speed up time”</p><p>Minutes pass in seconds: clouds race, people rush.</p><div class="two"><div><b>Shoot it (iPad)</b><ol><li>Swipe to TIME-LAPSE.</li><li>Put the iPad on a stand.</li><li>Record for 5–10 minutes, then stop.</li></ol></div><div><b>Edit it (Clipchamp)</b><ol><li>Drag the clip onto the timeline.</li><li>Trim the start and end.</li><li>It already looks amazing!</li></ol></div></div><p class="gold">Golden rule: use a stand. The iPad must NOT move.</p><a class="tut" href="https://support.apple.com/en-ke/guide/ipad/ipad527d65e6/ipados" target="_blank" rel="noopener">▶ Tutorial: Apple: record slo-mo and time-lapse on iPad</a></article><article class="mm" id="trick-jumpcut"><div class="mmh"><span class="les">Lesson 3</span><span class="stars" aria-label="Difficulty 1 of 3">★☆☆</span></div><h3>Jump cut</h3><p class="nick">“Magic disappear”</p><p>A person or object vanishes or appears in a flash.</p><div class="two"><div><b>Shoot it (iPad)</b><ol><li>iPad on a stand. Do NOT move it.</li><li>Film the person sitting still.</li><li>They walk away. Keep filming the empty chair.</li></ol></div><div><b>Edit it (Clipchamp)</b><ol><li>Click the clip. Move the seeker.</li><li>Split (scissors or press S).</li><li>Delete the middle part. Play it!</li></ol></div></div><p class="gold">Golden rule: use a stand. The iPad must NOT move.</p><a class="tut" href="https://support.microsoft.com/en-us/clipchamp/how-to-split-or-cut-videos-and-audio-assets" target="_blank" rel="noopener">▶ Tutorial: Clipchamp: split or cut a clip</a></article><article class="mm" id="trick-cover"><div class="mmh"><span class="les">Lesson 4</span><span class="stars" aria-label="Difficulty 1 of 3">★☆☆</span></div><h3>Cover transition</h3><p class="nick">“Into another world”</p><p>The camera zooms into something dark and comes out in a new place.</p><div class="two"><div><b>Shoot it (iPad)</b><ol><li>Clip 1: move the iPad slowly into a dark bag or blazer until the screen is black.</li><li>Clip 2: in a new place, start against something dark and pull away.</li></ol></div><div><b>Edit it (Clipchamp)</b><ol><li>Put clip 1 then clip 2 on the timeline.</li><li>Trim so the black parts meet.</li><li>The black hides the join.</li></ol></div></div><p class="gold">Golden rule: use 1–2 effects that help your story.</p><a class="tut" href="https://support.microsoft.com/en-us/clipchamp/how-to-trim-videos-images-or-audio-assets" target="_blank" rel="noopener">▶ Tutorial: Clipchamp: trim a clip</a></article><article class="mm" id="trick-pip"><div class="mmh"><span class="les">Lesson 5</span><span class="stars" aria-label="Difficulty 1 of 3">★☆☆</span></div><h3>Picture-in-picture</h3><p class="nick">“Expert cam”</p><p>A small video box in the corner, like a TV presenter.</p><div class="two"><div><b>Shoot it (iPad)</b><ol><li>Film yourself talking in front of a plain wall.</li><li>Keep it short: 5–10 seconds.</li></ol></div><div><b>Edit it (Clipchamp)</b><ol><li>Put your talking clip ABOVE the main clip.</li><li>Click it, then the picture-in-picture button.</li><li>Choose a corner.</li></ol></div></div><p class="gold">Golden rule: use 1–2 effects that help your story.</p><a class="tut" href="https://support.microsoft.com/en-us/clipchamp/how-to-use-picture-in-picture" target="_blank" rel="noopener">▶ Tutorial: Clipchamp: picture-in-picture</a></article><article class="mm" id="trick-green"><div class="mmh"><span class="les">Lesson 6</span><span class="stars" aria-label="Difficulty 2 of 3">★★☆</span></div><h3>Green screen</h3><p class="nick">“Go anywhere”</p><p>You appear in a jungle, under the sea or in space.</p><div class="two"><div><b>Shoot it (iPad)</b><ol><li>Stand in front of a green cloth or wall.</li><li>Use even light, no shadows.</li><li>Do NOT wear green!</li></ol></div><div><b>Edit it (Clipchamp)</b><ol><li>Background video at the bottom.</li><li>Green-screen clip on the TOP layer.</li><li>Effects → Green screen. Move the slider.</li></ol></div></div><p class="gold">Golden rule: even light and NO green clothes.</p><a class="tut" href="https://support.microsoft.com/en-US/Clipchamp/how-to-use-the-green-screen-effect-in-clipchamp" target="_blank" rel="noopener">▶ Tutorial: Clipchamp: green screen</a></article><article class="mm" id="trick-whip"><div class="mmh"><span class="les">Lesson 7</span><span class="stars" aria-label="Difficulty 2 of 3">★★☆</span></div><h3>Whip pan</h3><p class="nick">“Teleport”</p><p>A super-fast blurry swish takes you to a new place.</p><div class="two"><div><b>Shoot it (iPad)</b><ol><li>End clip 1 with a very fast swing of the iPad to the right.</li><li>Start clip 2 in a new place with the same fast swing.</li></ol></div><div><b>Edit it (Clipchamp)</b><ol><li>Put the clips next to each other.</li><li>Trim so they join in the middle of the blur.</li></ol></div></div><p class="gold">Golden rule: use 1–2 effects that help your story.</p><a class="tut" href="https://support.microsoft.com/en-us/clipchamp/how-to-split-or-cut-videos-and-audio-assets" target="_blank" rel="noopener">▶ Tutorial: Clipchamp: split or cut a clip</a></article><article class="mm" id="trick-clone"><div class="mmh"><span class="les">Lesson 8</span><span class="stars" aria-label="Difficulty 3 of 3">★★★</span></div><h3>Clone</h3><p class="nick">“Meet your twin”</p><p>Two copies of you talk to each other.</p><div class="two"><div><b>Shoot it (iPad)</b><ol><li>iPad on a stand. Do NOT move it.</li><li>Film yourself on the LEFT side.</li><li>Then film yourself on the RIGHT side.</li></ol></div><div><b>Edit it (Clipchamp)</b><ol><li>Put one clip on top of the other.</li><li>Crop each clip to half the screen.</li><li>Line up the timing.</li></ol></div></div><p class="gold">Golden rule: use a stand. The iPad must NOT move.</p><a class="tut" href="https://clipchamp.com/en/blog/how-to-make-split-screen-videos/" target="_blank" rel="noopener">▶ Tutorial: Clipchamp: split screen (clone)</a></article><article class="mm" id="trick-voice"><div class="mmh"><span class="les">Lesson 9</span><span class="stars" aria-label="Difficulty 1 of 3">★☆☆</span></div><h3>Voiceover</h3><p class="nick">“Your voice, your film”</p><p>Your own voice tells the story over your film.</p><div class="two"><div><b>Get ready</b><ol><li>Practise reading your script aloud.</li><li>Find a quiet corner.</li><li>Hold the device close, but not too close.</li></ol></div><div><b>Record it (Clipchamp)</b><ol><li>Record &amp; create → Webcam → audio only (school accounts).</li><li>Record ONE sentence. Retake if needed.</li><li>Drag it under the right clip.</li></ol></div></div><p class="gold">Use YOUR voice. Never use ‘Text to speech’ (our AI rules).</p><a class="tut" href="https://support.microsoft.com/en-us/Clipchamp/how-to-use-the-voice-recorder" target="_blank" rel="noopener">▶ Tutorial: Clipchamp: voice recorder</a></article></div>
-</section>
-
-<section class="blk" id="help">
-  <h2>Research and filming help</h2>
-  <div class="tips">
-    <div class="tip"><h3>Subject ideas</h3><ul><li>An animal</li><li>A sport</li><li>Thai street food</li><li>A hobby or game</li><li>Your family's culture</li><li>A place in Bangkok</li><li>School life: a funny ‘nature’ film!</li></ul></div>
-    <div class="tip"><h3>Research websites</h3><ul><li><a href="https://simple.wikipedia.org/" target="_blank" rel="noopener">Simple English Wikipedia</a>: easy English</li><li><a href="https://www.bbc.co.uk/bitesize" target="_blank" rel="noopener">BBC Bitesize</a></li><li>Use a translator to understand, but write facts in your own English words.</li><li>Write down the website for every fact.</li></ul></div>
-    <div class="tip"><h3>Shot types</h3><ul><li><b>Wide shot:</b> shows the whole place.</li><li><b>Close-up:</b> very near, so it looks big.</li><li><b>Low angle:</b> camera low, looking up. It looks powerful!</li></ul></div>
-    <div class="tip"><h3>Filming checklist</h3><ul><li>iPad sideways (landscape)</li><li>Grid on: rule of thirds</li><li>Use a stand: keep it steady</li><li>Each shot 5–10 seconds</li><li>Tap the screen to focus</li><li>Film an extra shot, just in case</li></ul></div>
-    <div class="tip"><h3>Copyright and credits</h3><ul><li>✓ Your own photos and videos</li><li>✓ Clipchamp stock media (credit it)</li><li>✗ Songs from the radio or Spotify</li><li>✗ Clips from films or YouTube</li><li>Credit: what it is, who made it, where it is from.</li></ul></div>
-    <div class="tip"><h3>Clipchamp basics</h3><ul><li><a href="https://support.microsoft.com/en-US/Clipchamp/how-to-edit-a-video-in-clipchamp" target="_blank" rel="noopener">How to edit a video</a></li><li><a href="https://support.microsoft.com/en-us/clipchamp/how-to-split-or-cut-videos-and-audio-assets" target="_blank" rel="noopener">Split or cut a clip</a></li><li><a href="https://support.microsoft.com/en-us/clipchamp/how-to-trim-videos-images-or-audio-assets" target="_blank" rel="noopener">Trim a clip</a></li><li><a href="https://clipchamp.com/en/training-center/" target="_blank" rel="noopener">Clipchamp training centre</a></li></ul></div>
-  </div>
-</section>
-
-<section class="blk" id="frames">
-  <h2>Writing frames</h2>
-  <p class="lead">Choose words from the drop-downs (or pick ‘My own words…’), fill the gaps, then copy your sentences into your portfolio. Nothing is saved here, so copy before you leave the page.</p>
-  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-f="0">Narration writing frame (Lesson 5)</button><button role="tab" aria-selected="false" data-f="1">Fact Finder frames (Lesson 3)</button><button role="tab" aria-selected="false" data-f="2">Feedback frame (Lesson 11)</button><button role="tab" aria-selected="false" data-f="3">Premiere introduction (Lesson 12)</button></div><div class="frame" id="frameBox" role="tabpanel"></div>
-</section>
-
-<section class="blk" id="ai">
-  <h2>Our AI rules</h2>
-  <p class="lead">AI can help, but this is YOUR film. Your class will agree its own rules in Lesson 2. These are a starting point.</p>
-  <div class="traffic">
-    <div class="tg"><h3>🟢 Green: OK</h3><ul><li>Ideas for a title</li><li>Checking spelling</li><li>Asking how to use a Clipchamp tool</li></ul></div>
-    <div class="ta"><h3>🟠 Amber: check or label it</h3><ul><li>Auto-captions (check every word)</li><li>AI music (label it in the credits)</li></ul></div>
-    <div class="tr"><h3>🔴 Red: not allowed</h3><ul><li>An AI-written script</li><li>An AI voice instead of yours</li><li>AI video pretending to be real</li></ul></div>
-  </div>
-  <div class="cases">
-    <div class="case"><span>2023</span><b>AI wins a photo award</b><p>An AI image won a prize at the Sony World Photography Awards. The artist refused the prize: he said AI is not photography.</p></div>
-    <div class="case"><span>2024</span><b>A real photo wins an AI contest</b><p>A real flamingo photo won a prize in an AI category. When the photographer said it was real, it was disqualified.</p></div>
-    <div class="case"><span>2017</span><b>A stuffed anteater</b><p>A wildlife photo award was taken away because the anteater in the photo was stuffed. Faking photos is not new!</p></div>
-  </div>
-</section>
-
-<section class="blk" id="criteria">
-  <h2>Success criteria</h2>
-  <p class="lead">What a great Planet Me film looks like. Where are you now? Where can you get to?</p>
-  <div class="scwrap"><table class="sc"><thead><tr><th scope="col"></th><th scope="col">Developing</th><th scope="col">Secure</th><th scope="col">Exceeding</th></tr></thead><tbody><tr><th scope="row">Planning</th><td>I followed a storyboard template with help.</td><td class="sec">I planned my storyboard and script with a beginning, middle and end.</td><td class="exc">My story has a strong hook and builds suspense.</td></tr><tr><th scope="row">Research and truth</th><td>I included some facts.</td><td class="sec">I included checked facts from reliable sources.</td><td class="exc">I explained how I checked my facts.</td></tr><tr><th scope="row">Editing</th><td>I put my clips in order and trimmed them.</td><td class="sec">I edited clips, music and titles so the film flows.</td><td class="exc">I used pace, shots and music to create a mood.</td></tr><tr><th scope="row">Movie magic</th><td>I tried an effect.</td><td class="sec">I used at least one effect that helps my story.</td><td class="exc">I used effects well and explained why they help.</td></tr><tr><th scope="row">Voice</th><td>I recorded some narration.</td><td class="sec">I narrated my whole film clearly in my own voice.</td><td class="exc">My narration uses pauses, describing words and drama.</td></tr><tr><th scope="row">Copyright and AI</th><td>I used free media.</td><td class="sec">I credited all media I did not make.</td><td class="exc">I followed our AI rules and declared every tool I used.</td></tr></tbody></table></div>
-</section>
-
-<section class="blk" id="words">
-  <h2>Key words</h2>
-  <p class="lead">Say the word, guess the meaning, then tap to check. You can use your own translator too.</p>
-  <div class="words"><button class="wc" aria-pressed="false"><b>documentary</b><span>A film about real life and real facts.</span><small>Tap to see the meaning</small></button><button class="wc" aria-pressed="false"><b>narrator</b><span>The voice that tells the story.</span><small>Tap to see the meaning</small></button><button class="wc" aria-pressed="false"><b>audience</b><span>The people who watch your film.</span><small>Tap to see the meaning</small></button><button class="wc" aria-pressed="false"><b>close-up</b><span>A shot that shows something very near and big.</span><small>Tap to see the meaning</small></button><button class="wc" aria-pressed="false"><b>technique</b><span>A way of doing something to get an effect.</span><small>Tap to see the meaning</small></button><button class="wc" aria-pressed="false"><b>AI (artificial intelligence)</b><span>Computers doing tasks that usually need human thinking.</span><small>Tap to see the meaning</small></button><button class="wc" aria-pressed="false"><b>generative AI</b><span>AI that makes new pictures, text or sounds.</span><small>Tap to see the meaning</small></button><button class="wc" aria-pressed="false"><b>deepfake</b><span>A fake video or photo made by AI.</span><small>Tap to see the meaning</small></button><button class="wc" aria-pressed="false"><b>authentic</b><span>Real and true, not fake.</span><small>Tap to see the meaning</small></button><button class="wc" aria-pressed="false"><b>disqualified</b><span>Removed from a competition for breaking the rules.</span><small>Tap to see the meaning</small></button><button class="wc" aria-pressed="false"><b>source</b><span>Where information comes from.</span><small>Tap to see the meaning</small></button><button class="wc" aria-pressed="false"><b>reliable</b><span>You can trust it.</span><small>Tap to see the meaning</small></button><button class="wc" aria-pressed="false"><b>fact</b><span>Something that is true and can be checked.</span><small>Tap to see the meaning</small></button><button class="wc" aria-pressed="false"><b>opinion</b><span>What someone thinks or feels.</span><small>Tap to see the meaning</small></button><button class="wc" aria-pressed="false"><b>research</b><span>Finding information to learn about something.</span><small>Tap to see the meaning</small></button><button class="wc" aria-pressed="false"><b>storyboard</b><span>Drawings that plan each shot of a film.</span><small>Tap to see the meaning</small></button><button class="wc" aria-pressed="false"><b>shot</b><span>One piece of filming without stopping.</span><small>Tap to see the meaning</small></button><button class="wc" aria-pressed="false"><b>hook</b><span>The start that grabs the audience.</span><small>Tap to see the meaning</small></button><button class="wc" aria-pressed="false"><b>sequence</b><span>Things in order.</span><small>Tap to see the meaning</small></button><button class="wc" aria-pressed="false"><b>wide shot</b><span>A shot that shows the whole place.</span><small>Tap to see the meaning</small></button><button class="wc" aria-pressed="false"><b>script</b><span>The words the narrator will say.</span><small>Tap to see the meaning</small></button><button class="wc" aria-pressed="false"><b>present tense</b><span>Writing as if it is happening now.</span><small>Tap to see the meaning</small></button><button class="wc" aria-pressed="false"><b>suspense</b><span>Making the audience want to know what happens next.</span><small>Tap to see the meaning</small></button><button class="wc" aria-pressed="false"><b>adjective</b><span>A describing word.</span><small>Tap to see the meaning</small></button></div>
-</section>
-
+<h2>My lessons</h2>
+<p style="margin:0 0 12px;color:var(--muted)">Every lesson starts with a Movie Magic Minute: try a trick, then decide if you want it in your film.</p>
+<div class="menu"><a class="card" href="planet-me-lesson-01.html"><span class="n">1</span><b>Lights, camera, Planet Me!</b><small>Slow motion</small></a><a class="card" href="planet-me-lesson-02.html"><span class="n">2</span><b>Human, AI or both?</b><small>Time-lapse</small></a><a class="card" href="planet-me-lesson-03.html"><span class="n">3</span><b>Research like a filmmaker</b><small>Jump cut</small></a><a class="card" href="planet-me-lesson-04.html"><span class="n">4</span><b>Every story has a shape</b><small>Cover transition</small></a><a class="card" href="planet-me-lesson-05.html"><span class="n">5</span><b>Write like a narrator</b><small>Picture-in-picture</small></a><a class="card" href="planet-me-lesson-06.html"><span class="n">6</span><b>Copyright, credit and free media</b><small>Green screen</small></a><a class="card" href="planet-me-lesson-07.html"><span class="n">7</span><b>Shoot it!</b><small>Whip pan</small></a><a class="card" href="planet-me-lesson-08.html"><span class="n">8</span><b>Edit 1: Build the story</b><small>Clone</small></a><a class="card" href="planet-me-lesson-09.html"><span class="n">9</span><b>Edit 2: Find your voice</b><small>Narrator voice</small></a><a class="card" href="planet-me-lesson-10.html"><span class="n">10</span><b>Edit 3: Polish</b><small>Animated title</small></a><a class="card" href="planet-me-lesson-11.html"><span class="n">11</span><b>Feedback and fix</b><small>Effect check</small></a><a class="card last" href="planet-me-lesson-12.html"><span class="n">12</span><b>Premiere!</b><small>Best Movie Magic</small></a></div>
+<p class="final"><b>The final film:</b> 2–3 minutes · your own voice · at least one movie magic effect · checked facts · credits for everything you did not make.</p>
+<h2>Toolkit</h2>
+<div class="menu tools"><a class="card" href="planet-me-toolkit.html#magic"><b>Movie Magic help cards</b><span>Shoot and edit steps for every trick.</span></a><a class="card" href="planet-me-toolkit.html#help"><b>Research and filming help</b><span>Subject ideas, websites, shot types, copyright.</span></a><a class="card" href="planet-me-toolkit.html#frames"><b>Writing frames</b><span>Fill the gaps, then copy into your portfolio.</span></a><a class="card" href="planet-me-toolkit.html#ai"><b>Our AI rules</b><span>Green, amber and red. Real cases.</span></a><a class="card" href="planet-me-toolkit.html#criteria"><b>Success criteria</b><span>What a great Planet Me film looks like.</span></a><a class="card" href="planet-me-toolkit.html#words"><b>Key words</b><span>Tap to flip.</span></a></div>
 <section class="ask"><h2>Need help?</h2><p>Use 3 before me: help card → tutorial → today's Expert → then your teacher.</p></section>
 </main>
-<template id="wagoll"><div class="wagoll"><h3>Example script: The Classroom Gecko</h3><p>High on the classroom wall, a tiny hunter waits. // It is the house gecko. Its skin is pale and spotted, perfect for hiding on the paint.</p><p>Geckos have special toes covered in tiny hairs. These hairs help them walk up walls and even across the ceiling!</p><p>A moth flutters near the light. The gecko freezes… // Then, in a flash, dinner is caught.</p><p>As the lesson ends, the hunter disappears into a crack in the wall. Tomorrow, it will hunt again.</p></div></template>
-<script type="application/json" id="choiceData">{"OPEN": ["Deep in the", "High above the", "Every morning in the", "In the busy streets of", "Hidden inside the", "Far away in the", "As the sun rises over the"], "INTRO": ["This is the", "Meet the", "Here we see the", "Say hello to the"], "FACT": ["Amazingly,", "Incredibly,", "Scientists say that", "Few people know that"], "SUSP": ["But danger is near…", "But something is watching…", "But wait…", "But not everything is safe…"], "ACT": ["Suddenly,", "In a flash,", "Without warning,", "All at once,"], "END": ["As the day ends,", "When night falls,", "At last,", "Finally,"], "NEXT": ["Tomorrow,", "Soon,", "One day,", "Until next time,"], "LIVE": ["lives in", "is found in", "comes from", "can be seen in"], "EAT": ["eats", "needs", "uses", "loves"], "AMAZE": ["An amazing fact is that", "One cool fact is that", "Surprisingly,", "Most people do not know that"], "SOURCE": ["I found this on", "This fact comes from", "I checked this on"], "LIKE": ["I liked", "I enjoyed", "I was impressed by"], "BEST": ["The best part was", "My favourite moment was", "The most exciting part was"], "TIP": ["Next time, you could", "To improve, try", "It would be even better if"], "EFF": ["really helps", "helps", "does not help"], "FAV": ["My favourite part is", "I am most proud of", "Look out for"], "MAGIC": ["slow motion", "time-lapse", "a jump cut", "a cover transition", "picture-in-picture", "green screen", "a whip pan", "a clone"]}</script>
-<script type="application/json" id="frameData">[["narration", "Narration writing frame (Lesson 5)", ["{OPEN} ___, ___.", "{INTRO} ___. It is ___ and ___.", "{FACT} ___.", "{SUSP} ___. //", "{ACT} ___.", "{END} ___. {NEXT} ___."], ["forest", "ocean", "city", "classroom", "tiny", "huge", "silent", "fast", "colourful", "clever"]], ["facts", "Fact Finder frames (Lesson 3)", ["The ___ {LIVE} ___.", "The ___ {EAT} ___.", "{AMAZE} ___.", "{SOURCE} ___."], ["because", "amazing", "website", "reliable", "Simple English Wikipedia", "BBC Bitesize"]], ["feedback", "Feedback frame (Lesson 11)", ["{LIKE} ___ because ___.", "{BEST} ___ because ___.", "{TIP} ___.", "Your movie magic effect {EFF} the story."], ["clear", "exciting", "funny", "too fast", "too slow", "music", "narration"]], ["premiere", "Premiere introduction (Lesson 12)", ["My film is called ___.", "It is about ___.", "{FAV} ___ because ___.", "Watch out for my movie magic: {MAGIC}!"], ["documentary", "narration", "research", "editing"]]]</script>
-<script>
-{
-const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const FR = JSON.parse(document.getElementById("frameData").textContent);
-const box = document.getElementById("frameBox");
-const CH = JSON.parse(document.getElementById("choiceData").textContent);
-const sel = k => `<select aria-label="Choose words">${CH[k].map(o => `<option>${esc(o)}</option>`).join("")}<option value="">My own words…</option></select>`;
-function show(i) {
-  document.querySelectorAll("[data-f]").forEach(b => b.setAttribute("aria-selected", +b.dataset.f === i ? "true" : "false"));
-  const f = FR[i];
-  box.innerHTML = `<div class="bank"><b>Word bank:</b> ${f[3].map(w => `<span>${esc(w)}</span>`).join("")}</div>` +
-    f[2].map((line, n) => `<div class="fl"><span class="fn">${n + 1}</span><div>${esc(line).split("___").map((t, k, arr) => t + (k < arr.length - 1 ? `<input type="text" aria-label="Sentence ${n + 1}, gap ${k + 1}" autocomplete="off">` : "")).join("").replace(/\{([A-Z]+)\}/g, (m, k) => sel(k))}</div></div>`).join("") +
-    (f[0] === "narration" ? `<p class="eg"><b>Example sentence 1:</b> High above the <u>city</u>, <u>a pigeon watches the busy people below</u>.</p>` : "") + `<button class="copy">Copy my sentences</button><span class="copied" aria-live="polite"></span>` +
-    (f[0] === "narration" ? document.getElementById("wagoll").innerHTML : "");
-  box.querySelectorAll("select").forEach(sel => sel.onchange = () => {
-    if (sel.value === "") { const inp = document.createElement("input"); inp.type = "text"; inp.placeholder = "My own words"; inp.setAttribute("aria-label", "My own words"); sel.replaceWith(inp); inp.focus(); }
-  });
-  box.querySelector(".copy").onclick = () => {
-    const text = [...box.querySelectorAll(".fl > div")].map(d => [...d.childNodes].map(n => n.nodeType === 3 ? n.textContent : (n.value || "___")).join("").replace(/\s+/g, " ").trim()).join(" ");
-    const done = ok => box.querySelector(".copied").textContent = ok ? "Copied! Paste it into your portfolio." : "Select your sentences and copy them yourself.";
-    try { navigator.clipboard.writeText(text).then(() => done(true), () => done(false)); } catch (e) { done(false); }
-  };
-}
-document.querySelector(".tabs").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (b) show(+b.dataset.f); });
-show(0);
-document.querySelectorAll(".wc").forEach(c => c.addEventListener("click", () => c.setAttribute("aria-pressed", c.getAttribute("aria-pressed") === "true" ? "false" : "true")));
-}
-</script>
 </body>
 </html>

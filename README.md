@@ -11,6 +11,9 @@ My teaching website, hosted free on GitHub Pages: https://archie-3.github.io/CS/
 | `turtle.html`, `debug.html` | Python activity topic pages |
 | `activities/*.html` | One page per Python activity (copy the code into Thonny) |
 | `cyber-lab.html`, `hardware-lab.html`, `wolf-vault.html`, … | Lesson labs and revision sites |
+| `planet-me.html`, `planet-me-lesson-01…12.html`, `planet-me-toolkit.html` | Year 7 Planet Me: lesson menu, one page per lesson, and the toolkit (help cards, writing frames, AI rules…) |
+| `os-y7.html` … `os-y10.html` | Online safety for each year group |
+| `sections.js` | Shows one section at a time on the Planet Me toolkit and Online safety pages |
 
 Only lesson tasks, copyable code and revision go here. No slides, plans, feedback or tests.
 

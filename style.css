@@ -4,11 +4,11 @@
   --ink: var(--t-ink, #1f2a37);
   --ink-soft: var(--t-muted, #5a6676);
   --navy: var(--t-ink, #1f2a37);
-  --bug: #C4402B;
+  --bug: #A3321F;
   --bug-soft: #F8E1DC;
   --fix: #1d6f5f;
   --fix-soft: #DCEFE9;
-  --amber: #9a6514;
+  --amber: #7a4f0c;
   --amber-soft: #F7EBD3;
   --line: var(--t-line, #d9dee6);
   --line-soft: #E3E7EC;
@@ -127,11 +127,11 @@ footer{ border-top:1px solid var(--line); padding:24px 0; text-align:center; col
   text-transform:uppercase; padding: 3px 10px; border-radius: 999px; font-weight:600;
 }
 .tier-bronze{ border-left-color: #A9744F; }
-.tier-bronze .tier-badge{ background: #F0E0D3; color: #8A5A38; }
+.tier-bronze .tier-badge{ background: #F0E0D3; color: #7A4C2E; }
 .tier-silver{ border-left-color: #8A97A0; }
 .tier-silver .tier-badge{ background: #E7ECEE; color: #5B6B74; }
 .tier-gold{ border-left-color: #C99A2E; }
-.tier-gold .tier-badge{ background: var(--amber-soft); color: #8A6A1E; }
+.tier-gold .tier-badge{ background: var(--amber-soft); color: #6B5214; }
 
 @media (prefers-reduced-motion: reduce){ *{ transition:none !important; scroll-behavior:auto !important; } }
 
