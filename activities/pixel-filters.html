@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pixel filters · Computing Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;500&family=Chakra+Petch:wght@600;700&family=Oxanium:wght@600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="t-turtle">
+<div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="../index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb"><a href="../pixels.html">Year 9 › Pixel art in Python</a></span></div>
+<main class="shell">
+<a class="backlink" href="../pixels.html">&larr; Back to Pixel art in Python</a>
+<div class="tags" style="margin-bottom:10px;">
+  <span class="tag extend">extend</span>
+  <span class="tag level">intermediate</span>
+</div>
+<h1>Pixel filters</h1>
+<p style="max-width:60ch;">A filter changes the colour numbers. Make a picture brighter or grey.</p>
+
+<div class="instructions"><div class="eyebrow">Instructions</div>A filter is a function that changes the colour numbers of every pixel. The program draws the original on the left and the filtered copy on the right.
+
+Gap 1: brighter adds 60 to each number.
+Gap 2: how many numbers are we averaging?
+Gap 3: which function makes it grey?
+
+Run it with FILTER = &quot;brighter&quot;, then FILTER = &quot;greyscale&quot;.
+Question: in greyscale, why does the red mouth almost disappear? (Hint: work out the average of the green and of the red.)
+
+Then copy YOUR pixel art list and colours into this program and try the filters on it.</div>
+
+
+
+<figure class="targetimg">
+  <div class="eyebrow">Your target picture</div>
+  <img src="../assets/pixel-filter-brighter.png" alt="Target picture for Pixel filters">
+</figure>
+
+<div class="codepanel">
+  <div class="codebar">
+    <span>pixel-filters.py</span>
+    <div class="actions">
+      <button onclick="copyCode('src-pixel-filters', this)">Copy code</button>
+      <button onclick="downloadCode('src-pixel-filters', 'pixel-filters.py')">Download .py</button>
+    </div>
+  </div>
+  <pre><code class="language-python"># Pixel filters: change the numbers, change the picture
+# Name:          Date:
+# A filter is a function that changes the colour numbers of every pixel.
+# Fill each ___ , run it, then try each filter on YOUR pixel art.
+
+import turtle
+
+PIXEL = 25
+FILTER = &quot;brighter&quot;     # try: &quot;none&quot;, &quot;brighter&quot;, &quot;greyscale&quot;
+
+picture = [
+    &quot;..GGGG..&quot;,
+    &quot;.GGGGGG.&quot;,
+    &quot;GGWGGWGG&quot;,
+    &quot;GGBGGBGG&quot;,
+    &quot;GGGGGGGG&quot;,
+    &quot;GGRRRRGG&quot;,
+    &quot;.GGGGGG.&quot;,
+    &quot;..G..G..&quot;,
+]
+
+colours = {
+    &quot;.&quot;: (255, 255, 255),   # white
+    &quot;G&quot;: (40, 160, 70),     # green
+    &quot;W&quot;: (250, 250, 250),   # white (eyes)
+    &quot;B&quot;: (20, 40, 120),     # dark blue
+    &quot;R&quot;: (200, 40, 40),     # red
+}
+
+
+def brighter(colour):
+    &quot;&quot;&quot;Make a colour lighter: add 60 to each number, but never go over 255.&quot;&quot;&quot;
+    r, g, b = colour
+    return (min(r + 60, 255), min(g + 60, 255), min(b + ___, 255))   # GAP 1
+
+
+def greyscale(colour):
+    &quot;&quot;&quot;Turn a colour grey: every number becomes the average of red, green and blue.&quot;&quot;&quot;
+    r, g, b = colour
+    grey = (r + g + b) // ___          # GAP 2: how many numbers are we averaging?
+    return (grey, grey, grey)
+
+
+def apply_filter(colour):
+    &quot;&quot;&quot;Choose which filter to use.&quot;&quot;&quot;
+    if FILTER == &quot;brighter&quot;:
+        return brighter(colour)
+    elif FILTER == &quot;greyscale&quot;:
+        return ___(colour)              # GAP 3: which function makes it grey?
+    else:
+        return colour
+
+
+def draw_pixel(x, y, colour):
+    &quot;&quot;&quot;Draw one square pixel. (x, y) is its top-left corner.&quot;&quot;&quot;
+    turtle.penup()
+    turtle.goto(x, y)
+    turtle.setheading(0)
+    turtle.pendown()
+    turtle.fillcolor(colour)
+    turtle.begin_fill()
+    for side in range(4):
+        turtle.forward(PIXEL)
+        turtle.right(90)
+    turtle.end_fill()
+
+
+def draw_picture(start_x, start_y, use_filter):
+    &quot;&quot;&quot;Draw the whole picture, with or without the filter.&quot;&quot;&quot;
+    for row in range(len(picture)):
+        for col in range(len(picture[row])):
+            colour = colours[picture[row][col]]
+            if use_filter:
+                colour = apply_filter(colour)
+            draw_pixel(start_x + col * PIXEL, start_y - row * PIXEL, colour)
+
+
+# ----- Main program: the original on the left, the filtered copy on the right -----
+turtle.colormode(255)
+turtle.speed(0)
+turtle.hideturtle()
+turtle.tracer(0)
+turtle.pencolor(&quot;grey&quot;)
+
+draw_picture(-230, 100, False)
+draw_picture(30, 100, True)
+
+turtle.update()
+turtle.done()
+</code></pre>
+</div>
+<textarea id="src-pixel-filters" style="position:absolute; left:-9999px; top:-9999px;" readonly># Pixel filters: change the numbers, change the picture
+# Name:          Date:
+# A filter is a function that changes the colour numbers of every pixel.
+# Fill each ___ , run it, then try each filter on YOUR pixel art.
+
+import turtle
+
+PIXEL = 25
+FILTER = &quot;brighter&quot;     # try: &quot;none&quot;, &quot;brighter&quot;, &quot;greyscale&quot;
+
+picture = [
+    &quot;..GGGG..&quot;,
+    &quot;.GGGGGG.&quot;,
+    &quot;GGWGGWGG&quot;,
+    &quot;GGBGGBGG&quot;,
+    &quot;GGGGGGGG&quot;,
+    &quot;GGRRRRGG&quot;,
+    &quot;.GGGGGG.&quot;,
+    &quot;..G..G..&quot;,
+]
+
+colours = {
+    &quot;.&quot;: (255, 255, 255),   # white
+    &quot;G&quot;: (40, 160, 70),     # green
+    &quot;W&quot;: (250, 250, 250),   # white (eyes)
+    &quot;B&quot;: (20, 40, 120),     # dark blue
+    &quot;R&quot;: (200, 40, 40),     # red
+}
+
+
+def brighter(colour):
+    &quot;&quot;&quot;Make a colour lighter: add 60 to each number, but never go over 255.&quot;&quot;&quot;
+    r, g, b = colour
+    return (min(r + 60, 255), min(g + 60, 255), min(b + ___, 255))   # GAP 1
+
+
+def greyscale(colour):
+    &quot;&quot;&quot;Turn a colour grey: every number becomes the average of red, green and blue.&quot;&quot;&quot;
+    r, g, b = colour
+    grey = (r + g + b) // ___          # GAP 2: how many numbers are we averaging?
+    return (grey, grey, grey)
+
+
+def apply_filter(colour):
+    &quot;&quot;&quot;Choose which filter to use.&quot;&quot;&quot;
+    if FILTER == &quot;brighter&quot;:
+        return brighter(colour)
+    elif FILTER == &quot;greyscale&quot;:
+        return ___(colour)              # GAP 3: which function makes it grey?
+    else:
+        return colour
+
+
+def draw_pixel(x, y, colour):
+    &quot;&quot;&quot;Draw one square pixel. (x, y) is its top-left corner.&quot;&quot;&quot;
+    turtle.penup()
+    turtle.goto(x, y)
+    turtle.setheading(0)
+    turtle.pendown()
+    turtle.fillcolor(colour)
+    turtle.begin_fill()
+    for side in range(4):
+        turtle.forward(PIXEL)
+        turtle.right(90)
+    turtle.end_fill()
+
+
+def draw_picture(start_x, start_y, use_filter):
+    &quot;&quot;&quot;Draw the whole picture, with or without the filter.&quot;&quot;&quot;
+    for row in range(len(picture)):
+        for col in range(len(picture[row])):
+            colour = colours[picture[row][col]]
+            if use_filter:
+                colour = apply_filter(colour)
+            draw_pixel(start_x + col * PIXEL, start_y - row * PIXEL, colour)
+
+
+# ----- Main program: the original on the left, the filtered copy on the right -----
+turtle.colormode(255)
+turtle.speed(0)
+turtle.hideturtle()
+turtle.tracer(0)
+turtle.pencolor(&quot;grey&quot;)
+
+draw_picture(-230, 100, False)
+draw_picture(30, 100, True)
+
+turtle.update()
+turtle.done()
+</textarea>
+
+<div class="extendblock">
+  <div class="eyebrow">Once it's debugged &mdash; extension tasks</div>
+  <p class="extend-lead">Work through these in order &mdash; each tier builds on the last.</p>
+  <div class="tiers"><div class="tier tier-bronze">
+  <div class="tier-badge">Bronze</div>
+  <ul><li>Fill the 3 gaps.</li>
+<li>Try both filters.</li></ul>
+</div><div class="tier tier-silver">
+  <div class="tier-badge">Silver</div>
+  <ul><li>Put your own pixel art into the program.</li>
+<li>Make a darker() filter: take 60 away, but never go below 0.</li></ul>
+</div><div class="tier tier-gold">
+  <div class="tier-badge">Gold</div>
+  <ul><li>Make an invert() filter: 255 minus each number.</li>
+<li>Write a function that squashes a row like &#x27;WWWBB&#x27; into &#x27;W3 B2&#x27;.</li></ul>
+</div></div>
+</div>
+
+</main>
+<footer>Debug it. Extend it. Make it yours, then run it in Thonny.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="../copy.js"></script>
+</body>
+</html>

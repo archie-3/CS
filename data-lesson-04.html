@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>It&#x27;s all numbers · Lesson 4: Why is my phone full?</title>
+<meta name="claude:search" content="Year 9 computing lesson 4 of the data representation unit: Why is my phone full?. Resolution, colours and file size. Diagnostic questions, interactive tasks, a challenge zone with GCSE-style questions, and a fill-the-gaps plenary.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{--ink:#102a43;--acc:#0b6e6e;--gold:#f0b429;--lt:#e6f4f1;--line:#cfe3df;--exc:#fff3c4;--muted:#4a5560}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font-family:"Atkinson Hyperlegible",system-ui,sans-serif;color:#17202a;background:#fff;font-size:18px;line-height:1.55}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+h1,h2,h3{font-family:Lexend,sans-serif;line-height:1.15}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.hero{background:var(--ink);color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='40'%3E%3Ctext x='4' y='16' font-family='monospace' font-size='13' fill='%23ffffff' fill-opacity='.07'%3E1 0%3C/text%3E%3Ctext x='30' y='34' font-family='monospace' font-size='13' fill='%23ffffff' fill-opacity='.07'%3E0 1%3C/text%3E%3C/svg%3E")}
+.hin{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:24px;align-items:center;padding:30px 20px 26px}
+.kick{color:var(--gold);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px;margin:0 0 6px}
+.hero h1{font-size:clamp(32px,5vw,48px);margin:0 0 8px}
+.hero p.sub{margin:0;opacity:.92;max-width:62ch}
+.badge{width:110px;height:110px}
+@media(max-width:620px){.hin{grid-template-columns:1fr}.badge{display:none}}
+h2{font-size:26px;color:var(--ink);margin:30px 0 10px}
+h3{margin:0 0 8px;font-size:19px;color:var(--acc)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+.box{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:16px}
+.box ul,.box ol{margin:0;padding-left:24px}.box li{margin:4px 0}.box p{margin:0}
+.lo{background:var(--lt);border:0}
+.ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+@media (max-width:760px){.ladder{grid-template-columns:1fr}}
+.ladder div{background:#fff;border-radius:12px;padding:10px 12px}
+.ladder b{display:block;font-size:15px;color:var(--ink)}
+.ladder .s{outline:3px solid var(--acc)}.ladder .x{background:var(--exc)}
+.starter{background:var(--ink);color:#fff;border:0}.starter h3{color:var(--gold)}
+.gd{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.gd{grid-template-columns:1fr}}
+.gd div{border-radius:12px;padding:12px 14px}.gd .good{background:#dcfce7}.gd .bad{background:#fee2e2}
+.gd b{display:block;margin-bottom:2px}
+.words ul{list-style:none;padding:0;columns:2;column-gap:28px}.words li{break-inside:avoid;margin:0 0 8px}.words b{color:var(--acc)}
+@media (max-width:760px){.words ul{columns:1}}
+.help{background:#e9f2ff;border:0}.recap{background:var(--exc);border:0}.go{background:#ede9fe;border:0}.plenary{background:var(--lt);border:0}.results{border-style:dashed}.task .game{border:0;padding:0;margin:8px 0 0}.beads{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px;margin:12px 0 0;font-family:"JetBrains Mono",monospace;font-size:16px}.beads span{background:var(--lt);border-radius:8px;padding:5px 8px}.beads b{display:inline-block;width:22px;font-family:Lexend,sans-serif}.challenge{background:var(--exc);border:0}
+.btn{display:inline-block;margin:10px 10px 0 0;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:10px}
+.port{background:#fff;border:2px dashed var(--line);border-radius:14px;padding:12px 16px;color:var(--muted)}
+.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:24px 0 40px}
+.pn a{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 16px;color:var(--acc);font-weight:700;text-decoration:none}
+.pn a:hover{border-color:var(--acc)}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:0 0 10px}
+.card{display:block;background:var(--lt);border:2px solid transparent;border-radius:16px;padding:14px 16px;text-decoration:none;color:#17202a;transition:transform .15s,border-color .15s}
+.card:hover,.card:focus-visible{border-color:var(--acc);transform:translateY(-2px)}
+.card .n{font-family:Lexend,sans-serif;font-size:26px;font-weight:700;color:var(--acc);line-height:1}
+.card b{display:block;font-family:Lexend,sans-serif;font-size:18px;margin:6px 0 4px}
+.card small{color:#6b4e00;font-weight:700;font-size:14px}
+.tools .card{background:#fff;border-color:var(--line)}
+
+.q{background:var(--lt);border-radius:14px;padding:14px 16px;margin-bottom:12px}.q p{margin:0 0 10px;font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--acc);background:#fff;color:var(--acc);cursor:pointer;text-align:left}
+.opt:hover{background:var(--acc);color:#fff}.opt[disabled]{cursor:default;opacity:.5}.opt.picked{background:var(--acc);color:#fff;opacity:1}
+.fb{display:none;margin-top:10px;padding:10px 12px;border-radius:10px}.fb.ok{display:block;background:#e3f4ea;color:#14532d}.fb.no{display:block;background:#fbe5e3;color:#7f1d1d}
+.score{font-weight:700;color:var(--acc);margin:4px 0 8px}
+.trow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.trow .tq{min-width:220px;font-weight:700}.trow input{width:200px}
+.trow select,.plen select{font:inherit;font-size:17px;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:#fff}
+.plen select.ok{border-color:#16a34a;background:#e3f4ea}.plen select.no{border-color:#dc2626;background:#fbe5e3}
+.tm{font-weight:700;font-size:20px}.tm.ok{color:#14532d}.tm.no{color:#8a1c1c}
+.plen{line-height:2.4;font-size:19px}
+.gq{background:var(--lt);border-radius:14px;padding:14px 16px;margin-bottom:12px}.gq p{margin:0 0 8px}
+.gq textarea{font:inherit;width:100%;border:2px solid var(--line);border-radius:10px;padding:8px 10px}
+.marks{color:#6b4e00;font-weight:700}.model{background:#fff;border-radius:10px;padding:10px 12px;margin-top:8px}.model p{margin:0 0 6px}
+.bin{font-family:'JetBrains Mono',monospace;font-weight:700;margin:10px 0;padding-left:28px;font-size:18px}
+.res-list{margin:6px 0 10px;padding-left:22px}
+
+.game{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 16px}
+.game h3{margin:0 0 6px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.gbtn{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--acc);background:#fff;color:var(--acc);cursor:pointer}
+.gbtn:hover{background:var(--acc);color:#fff}
+.gbtn.main{background:var(--acc);color:#fff}
+.out{font-weight:700;color:var(--ink);font-size:20px}
+.msg{min-height:28px;font-weight:700;margin:8px 0 0}
+.msg.ok{color:#14532d}.msg.no{color:#8a1c1c}
+.bcards{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin:12px 0}
+.bcard{font:inherit;min-height:84px;border-radius:12px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:4px}
+.bcard b{font-size:22px}.bcard small{font-size:14px;color:#4a5560}
+.bcard[aria-pressed="true"]{background:var(--ink);color:#fff}.bcard[aria-pressed="true"] small{color:#d9e2ec}
+@media(max-width:560px){.bcards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.big{font-size:34px;font-weight:700;color:var(--acc);font-family:Lexend,sans-serif}
+.codes{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin:10px 0;font-size:15px}
+.codes span{background:var(--lt);border-radius:8px;padding:4px 6px;text-align:center}
+input[type=text]{font:inherit;font-size:18px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;min-height:44px;width:min(100%,420px)}
+input[type=range]{width:min(100%,360px);accent-color:var(--acc)}
+.sw{width:120px;height:120px;border-radius:14px;border:2px solid var(--line)}
+.sliders label{display:grid;grid-template-columns:70px minmax(0,1fr) 48px;gap:10px;align-items:center;margin:6px 0;font-weight:700}
+.hl{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin:12px 0}
+.hl .card2{background:var(--lt);border-radius:14px;padding:14px;text-align:center;min-height:120px;display:grid;align-content:center}
+.hl .card2 b{font-size:20px}.hl .card2 span{color:#4a5560}
+@media(max-width:560px){.hl{grid-template-columns:1fr}}
+canvas{max-width:100%;height:auto;border-radius:12px;border:2px solid var(--line);background:#fff}
+.grid8{display:grid;grid-template-columns:repeat(8,34px);gap:2px;margin:10px 0}
+.grid8 button{width:34px;height:34px;border:1px solid #9aa5b1;background:#fff;padding:0;cursor:pointer}
+.grid8 button.on{background:#102a43}
+.pix{display:grid;gap:1px;background:#9aa5b1;border:1px solid #9aa5b1;width:max-content}
+.pix span{width:28px;height:28px;display:grid;place-items:center;font-size:9px;font-weight:700}
+.res{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end}
+.res figure{margin:0;text-align:center}.res figcaption{font-size:15px;margin-top:4px}
+</style>
+<!--cl-frame--><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap"><link rel="stylesheet" href="site.css"><!--/cl-frame--></head>
+<body>
+<!--cl-frame--><div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb"><a href="data-rep.html">Year 9 › It&#x27;s all numbers</a></span></div><!--/cl-frame--><header class="hero"><div class="wrap hin"><div><p class="kick">Year 9 · It&#x27;s all numbers · Lesson 4 of 7</p><h1>Why is my phone full?</h1><p class="sub">Resolution, colours and file size</p></div><svg class="badge" viewBox="0 0 110 110" aria-hidden="true"><rect x="10" y="10" width="16" height="16" rx="3" fill="#0b6e6e"/><rect x="28" y="10" width="16" height="16" rx="3" fill="#f0b429"/><rect x="46" y="10" width="16" height="16" rx="3" fill="#f0b429"/><rect x="64" y="10" width="16" height="16" rx="3" fill="#f0b429"/><rect x="82" y="10" width="16" height="16" rx="3" fill="#0b6e6e"/><rect x="10" y="28" width="16" height="16" rx="3" fill="#f0b429"/><rect x="28" y="28" width="16" height="16" rx="3" fill="#102a43"/><rect x="46" y="28" width="16" height="16" rx="3" fill="#f0b429"/><rect x="64" y="28" width="16" height="16" rx="3" fill="#102a43"/><rect x="82" y="28" width="16" height="16" rx="3" fill="#f0b429"/><rect x="10" y="46" width="16" height="16" rx="3" fill="#f0b429"/><rect x="28" y="46" width="16" height="16" rx="3" fill="#f0b429"/><rect x="46" y="46" width="16" height="16" rx="3" fill="#f0b429"/><rect x="64" y="46" width="16" height="16" rx="3" fill="#f0b429"/><rect x="82" y="46" width="16" height="16" rx="3" fill="#f0b429"/><rect x="10" y="64" width="16" height="16" rx="3" fill="#f0b429"/><rect x="28" y="64" width="16" height="16" rx="3" fill="#102a43"/><rect x="46" y="64" width="16" height="16" rx="3" fill="#102a43"/><rect x="64" y="64" width="16" height="16" rx="3" fill="#102a43"/><rect x="82" y="64" width="16" height="16" rx="3" fill="#f0b429"/><rect x="10" y="82" width="16" height="16" rx="3" fill="#0b6e6e"/><rect x="28" y="82" width="16" height="16" rx="3" fill="#f0b429"/><rect x="46" y="82" width="16" height="16" rx="3" fill="#f0b429"/><rect x="64" y="82" width="16" height="16" rx="3" fill="#f0b429"/><rect x="82" y="82" width="16" height="16" rx="3" fill="#0b6e6e"/><text x="55" y="106" text-anchor="middle" font-family="monospace" font-size="11" fill="#fff" fill-opacity=".8">01101</text></svg></div></header>
+<main class="wrap">
+<div class="box lo" style="margin-top:28px"><h3>Learning objective</h3><p>To explore why more pixels and more colours make bigger files.</p><div class="ladder"><div><b>Developing</b>I can say which of two files is bigger.</div><div class="s"><b>Secure</b>I can explain how resolution and colours change file size.</div><div class="x"><b>Excelling</b>I can give tips to save space on a phone and explain what you lose.</div></div></div>
+<div class="box recap"><h3>Remember</h3><p><b>More pixels and more colours = bigger files.</b></p><ul><li>Resolution = how many pixels a picture has.</li><li>KB → MB → GB: each step is about 1000 times bigger.</li><li>Video is many pictures every second, so it fills a phone fast.</li></ul></div>
+<div class="box words"><h3>Key words to learn</h3><ul><li><b>resolution</b>: How many pixels a picture has. More pixels = more detail.</li><li><b>file size</b>: How much storage a file uses.</li><li><b>megabyte (MB)</b>: About one million bytes. A photo is a few MB.</li><li><b>gigabyte (GB)</b>: About 1000 MB. Phones have 64 GB, 128 GB or more.</li><li><b>storage</b>: Where a device keeps files, like photos and apps.</li></ul></div>
+<h2>Tasks</h2>
+<div class="box task"><h3>Task 1: Check your understanding</h3><p style="margin:0 0 8px">Answer each question. You will see straight away if you are right, and why.</p><div class="w" data-kind="quiz"><script type="application/json">{"qs": [["Which file is usually the biggest?", ["1 minute of 4K video", "A photo", "A song", "A text message"], 0, "Video is many pictures every second, so it is huge."], ["What is resolution?", ["How many pixels a picture has", "How bright a picture is", "How big the screen is", "How fast the internet is"], 0, "More pixels = more detail = higher resolution."], ["The same photo at 100 x 100 pixels and at 1000 x 1000 pixels. Which file is bigger?", ["1000 x 1000", "100 x 100", "They are the same", "You can't tell"], 0, "1000 x 1000 has far more pixels, so far more numbers to store."], ["Which order goes from smallest to biggest?", ["KB, MB, GB", "GB, MB, KB", "MB, KB, GB", "KB, GB, MB"], 0, "Kilobyte, then megabyte, then gigabyte. Each is about 1000 times bigger."], ["You lower the video quality to save space. What do you lose?", ["The videos look less sharp", "The phone gets slower", "The videos get longer", "Nothing"], 0, "Fewer pixels = smaller file, but less detail. That is the trade-off."]], "name": "Task 1: Check your understanding"}</script></div></div><div class="box task"><h3>Task 2: Higher or lower?</h3><p style="margin:0 0 8px">Is the second file bigger or smaller than the first? Get the longest streak you can.</p>
+<div class="game" id="g-size">
+  <p style="margin:0">Is the second file <b>bigger</b> or <b>smaller</b> than the first?</p>
+  <div class="hl"><div class="card2"><b id="sA"></b><span id="sAs"></span></div><div class="row" style="flex-direction:column"><button class="gbtn main" id="sBig">Bigger</button><button class="gbtn" id="sSmall">Smaller</button></div><div class="card2"><b id="sB"></b><span id="sBs">?</span></div></div>
+  <div class="row"><span>Streak: <b id="sStreak">0</b></span><span>Best: <b id="sBest">0</b></span></div>
+  <p class="msg" id="sMsg" aria-live="polite"></p>
+  <p style="font-size:14px;color:#4a5560;margin:4px 0 0">Sizes are rough guides. Real files are different sizes.</p>
+</div>
+<script>
+{const F=[["A text message",140],["An emoji",4],["Your 8 x 8 pixel art",200],["A one-page essay (just text)",10000],["A 1-minute voice note",150000],["A photo from a phone",3000000],["A 3-minute song",4000000],["1 minute of HD video",100000000],["1 minute of 4K video",400000000],["A 2-hour film in HD",4000000000],["A big game app",8000000000],["A website page",2000000]];
+function fmt(b){if(b<1000)return 'about '+b+' bytes';if(b<1e6)return 'about '+Math.round(b/1000)+' KB';if(b<1e9)return 'about '+Math.round(b/1e6)+' MB';return 'about '+Math.round(b/1e9)+' GB'}
+let a,b,streak=0,best=0,busy=false;function pick(not){let x;do{x=F[Math.floor(Math.random()*F.length)]}while(not&&(x===not||x[1]===not[1]));return x}
+function draw(){document.getElementById('sA').textContent=a[0];document.getElementById('sAs').textContent=fmt(a[1]);document.getElementById('sB').textContent=b[0];document.getElementById('sBs').textContent='?'}
+function go(bigger){if(busy)return;busy=true;const ok=bigger?b[1]>a[1]:b[1]<a[1];document.getElementById('sBs').textContent=fmt(b[1]);
+ const m=document.getElementById('sMsg');if(ok){streak++;best=Math.max(best,streak);m.textContent='Correct!';m.className='msg ok'}else{streak=0;m.textContent='Not this time. '+b[0]+' is '+fmt(b[1])+'.';m.className='msg no'}
+ document.getElementById('sStreak').textContent=streak;document.getElementById('sBest').textContent=best;
+ setTimeout(()=>{a=b;b=pick(a);draw();busy=false},1400)}
+document.getElementById('sBig').onclick=()=>go(true);document.getElementById('sSmall').onclick=()=>go(false);a=pick();b=pick(a);draw();}
+</script></div><div class="box task"><h3>Task 3: Zoom and compare</h3><p style="margin:0 0 8px">The same picture at three resolutions. Which looks best? Which file is biggest?</p>
+<div class="game" id="g-res">
+  <div class="res" id="rBox"></div>
+</div>
+<script>
+{function col(x,y){const cx=0.72,cy=0.24,dx=x-cx,dy=y-cy;if(dx*dx+dy*dy<0.018)return[255,200,0];
+ if(y>0.82)return[60,150,60];if(y>0.48&&y<=0.82&&x>0.18&&x<0.62){if(x>0.34&&x<0.46&&y>0.62)return[120,70,20];if(y>0.56&&y<0.68&&((x>0.22&&x<0.31)||(x>0.5&&x<0.59)))return[170,220,255];return[200,60,50]}
+ if(y>0.3&&y<=0.48&&Math.abs(x-0.4)<(y-0.3)*1.3)return[120,40,30];return[150,200,255]}
+[8,16,32].forEach(n=>{const c=document.createElement('canvas'),S=128;c.width=S;c.height=S;const g=c.getContext('2d');const p=S/n;
+ for(let j=0;j<n;j++)for(let i=0;i<n;i++){const k=col((i+0.5)/n,(j+0.5)/n);g.fillStyle='rgb('+k+')';g.fillRect(i*p,j*p,Math.ceil(p),Math.ceil(p))}
+ const f=document.createElement('figure');f.appendChild(c);const cap=document.createElement('figcaption');cap.innerHTML='<b>'+n+' x '+n+'</b><br>'+(n*n)+' pixels';f.appendChild(cap);document.getElementById('rBox').appendChild(f)});}
+</script></div><div class="box task"><h3>Task 4: Smallest to biggest</h3><p style="margin:0 0 8px">Put these files in order, from the smallest file to the biggest.</p><div class="w" data-kind="order"><script type="application/json">{"items": ["A text message", "A 1-minute voice note", "A photo from a phone", "1 minute of HD video", "A 2-hour film in HD"], "name": "Task 4: Smallest to biggest"}</script></div></div><div class="box task"><h3>Task 5: My phone is full! A plan</h3><p style="margin:0 0 8px">Your friend&#x27;s phone is full. Help them.</p><ol><li>Write 3 tips to free space on a phone.</li><li>For each tip, write what they lose (for example: less sharp videos).</li><li>Which tip saves the MOST space? Why?</li><li>Read the good and danger of cloud storage below. Would you use it?</li></ol></div>
+<div class="box"><h3>Good or danger? Cloud storage</h3><div class="gd"><div class="good"><b>Good</b>Your photos are safe if you lose your phone, and your phone has more space.</div><div class="bad"><b>Danger</b>Someone could see your photos if your password is weak, and you need the internet.</div></div><p style="margin:10px 0 0">Is it mostly good, or mostly a danger? Say why: 'I think ___ because ___.'</p></div>
+<h2>Challenge zone</h2>
+<p style="margin:0 0 12px">Finished the tasks? These are harder. Try as many as you can, and screenshot the ones you finish.</p>
+<div class="box task"><h3>C1: Units challenge</h3><p style="margin:0 0 8px">Each step is about 1000 times bigger: KB → MB → GB → TB.</p><div class="w" data-kind="typed"><script type="application/json">{"items": [["3000 MB = ? GB", ["3"]], ["2 GB = ? MB", ["2000"]], ["5000 KB = ? MB", ["5"]], ["4000 GB = ? TB", ["4"]]], "name": "C1: Units challenge"}</script></div></div><div class="box task"><h3>C2: GCSE-style questions</h3><div class="w" data-kind="gcse"><script type="application/json">{"qs": [["Explain how increasing the resolution of an image affects its file size.", 2], ["Give one reason to make a photo smaller before you email it.", 1], ["Give one advantage and one disadvantage of storing photos in the cloud.", 2]], "name": "C2: GCSE-style questions"}</script></div></div><div class="box task"><h3>C3: Make your own: a &#x27;free up space&#x27; poster</h3><p style="margin:0 0 8px">Make a poster for Year 7.</p><ol><li>Title: &#x27;Why is my phone full?&#x27;</li><li>Show 5 tips to free space, with a picture for each.</li><li>For each tip, show what you lose.</li><li>Add one fact about file sizes from this lesson.</li></ol></div>
+<div class="box go"><h3>Go further</h3><p>Zoom into a real photo until you can see the numbers for every pixel.</p><a class="btn" href="https://www.csfieldguide.org.nz/en/interactives/pixel-viewer/" target="_blank" rel="noopener">CS Field Guide: Pixel Viewer ↗</a></div>
+<div class="box plenary"><h3>Plenary: check yourself</h3><p style="margin:0 0 6px">Choose the missing word for each gap, then press Check.</p><div class="w" data-kind="plenary"><script type="application/json">{"sentence": "More {0} means more detail and a bigger file. 1 GB is about 1000 {1}. Video fills a phone fast because it is many {2} every second.", "answers": ["pixels", "MB", "pictures"], "extra": ["KB", "sounds"], "name": "Plenary"}</script></div></div>
+<div class="box results"><h3>My results</h3><p style="margin:0">Your scores, and how many tries each question took, appear here as you check each task. Copy them into your portfolio.</p><ul class="res-list" id="resList"></ul><button class="gbtn" id="resCopy">Copy my results</button><p id="resNote" class="msg" aria-live="polite"></p></div>
+<div class="box help"><h3>Need help?</h3><p>Bigger picture = more pixels = more numbers to store. Each step (KB, MB, GB) is about 1000 times bigger.</p><a class="btn" href="https://www.thenational.academy/teachers/programmes/computing-secondary-ks3/units/data-representation-images-and-sound/lessons/file-size-of-digital-images" target="_blank" rel="noopener">Oak: File size of digital images ↗</a></div>
+<p class="port">Screenshot your work and paste it into your digital portfolio.</p>
+<nav class="pn" aria-label="Lessons"><a href="data-lesson-03.html">← Lesson 3</a><a href="data-lesson-05.html">Lesson 5 →</a></nav>
+</main>
+<script src="data-rep.js"></script>
+</body>
+</html>

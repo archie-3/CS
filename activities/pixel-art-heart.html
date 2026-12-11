@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pixel art 2: fill the gaps · Computing Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;500&family=Chakra+Petch:wght@600;700&family=Oxanium:wght@600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="t-turtle">
+<div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="../index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb"><a href="../pixels.html">Year 9 › Pixel art in Python</a></span></div>
+<main class="shell">
+<a class="backlink" href="../pixels.html">&larr; Back to Pixel art in Python</a>
+<div class="tags" style="margin-bottom:10px;">
+  <span class="tag extend">extend</span>
+  <span class="tag level">intermediate</span>
+</div>
+<h1>Pixel art 2: fill the gaps</h1>
+<p style="max-width:60ch;">Fill the 5 gaps to draw the heart. Then design your own picture.</p>
+
+<div class="instructions"><div class="eyebrow">Instructions</div>Fill each ___ so the program draws the target picture. The comments tell you what goes in each gap.
+
+Gap 1: bright red has red = 255.
+Gap 2: how many sides does a square have?
+Gap 3: the length of this row.
+Gap 4: each new row goes further down.
+Gap 5: which letter are we drawing?
+
+Then design your own 8 x 8 pixel art: change the list and the colours. Plan it on squared paper first.
+
+When it&#x27;s finished, take a screenshot of your code and picture for your portfolio.</div>
+
+
+
+<figure class="targetimg">
+  <div class="eyebrow">Your target picture</div>
+  <img src="../assets/pixel-heart-target.png" alt="Target picture for Pixel art 2: fill the gaps">
+</figure>
+
+<div class="codepanel">
+  <div class="codebar">
+    <span>pixel-art-heart.py</span>
+    <div class="actions">
+      <button onclick="copyCode('src-pixel-art-heart', this)">Copy code</button>
+      <button onclick="downloadCode('src-pixel-art-heart', 'pixel-art-heart.py')">Download .py</button>
+    </div>
+  </div>
+  <pre><code class="language-python"># Pixel art: fill the gaps
+# Name:          Date:
+# Fill each ___ so the program draws the target picture (a red heart).
+# Then design your own picture by changing the list and the colours.
+
+import turtle
+
+PIXEL = 30   # the size of one pixel on the screen
+
+# ----- The picture: 8 rows of 8 pixels -----
+picture = [
+    &quot;........&quot;,
+    &quot;.RR..RR.&quot;,
+    &quot;RRRRRRRR&quot;,
+    &quot;RRRRRRRR&quot;,
+    &quot;.RRRRRR.&quot;,
+    &quot;..RRRR..&quot;,
+    &quot;...RR...&quot;,
+    &quot;........&quot;,
+]
+
+# ----- What colour each letter means: (red, green, blue) -----
+colours = {
+    &quot;.&quot;: (255, 255, 255),   # white
+    &quot;R&quot;: (___, 0, 0),       # GAP 1: bright red has red = 255
+}
+
+
+def draw_pixel(x, y, colour):
+    &quot;&quot;&quot;Draw one square pixel. (x, y) is its top-left corner.&quot;&quot;&quot;
+    turtle.penup()
+    turtle.goto(x, y)
+    turtle.setheading(0)
+    turtle.pendown()
+    turtle.fillcolor(colour)
+    turtle.begin_fill()
+    for side in range(___):            # GAP 2: how many sides does a square have?
+        turtle.forward(PIXEL)
+        turtle.right(90)
+    turtle.end_fill()
+
+
+# ----- Main program -----
+turtle.colormode(255)
+turtle.speed(0)
+turtle.hideturtle()
+turtle.tracer(0)
+turtle.pencolor(&quot;grey&quot;)
+
+start_x = -len(picture[0]) * PIXEL // 2
+start_y = len(picture) * PIXEL // 2
+
+for row in range(len(picture)):
+    for col in range(len(picture[___])):     # GAP 3: the length of this row
+        letter = picture[row][col]
+        x = start_x + col * PIXEL
+        y = start_y - ___ * PIXEL            # GAP 4: each new row goes further down
+        draw_pixel(x, y, colours[___])       # GAP 5: which letter are we drawing?
+
+turtle.update()
+turtle.done()
+</code></pre>
+</div>
+<textarea id="src-pixel-art-heart" style="position:absolute; left:-9999px; top:-9999px;" readonly># Pixel art: fill the gaps
+# Name:          Date:
+# Fill each ___ so the program draws the target picture (a red heart).
+# Then design your own picture by changing the list and the colours.
+
+import turtle
+
+PIXEL = 30   # the size of one pixel on the screen
+
+# ----- The picture: 8 rows of 8 pixels -----
+picture = [
+    &quot;........&quot;,
+    &quot;.RR..RR.&quot;,
+    &quot;RRRRRRRR&quot;,
+    &quot;RRRRRRRR&quot;,
+    &quot;.RRRRRR.&quot;,
+    &quot;..RRRR..&quot;,
+    &quot;...RR...&quot;,
+    &quot;........&quot;,
+]
+
+# ----- What colour each letter means: (red, green, blue) -----
+colours = {
+    &quot;.&quot;: (255, 255, 255),   # white
+    &quot;R&quot;: (___, 0, 0),       # GAP 1: bright red has red = 255
+}
+
+
+def draw_pixel(x, y, colour):
+    &quot;&quot;&quot;Draw one square pixel. (x, y) is its top-left corner.&quot;&quot;&quot;
+    turtle.penup()
+    turtle.goto(x, y)
+    turtle.setheading(0)
+    turtle.pendown()
+    turtle.fillcolor(colour)
+    turtle.begin_fill()
+    for side in range(___):            # GAP 2: how many sides does a square have?
+        turtle.forward(PIXEL)
+        turtle.right(90)
+    turtle.end_fill()
+
+
+# ----- Main program -----
+turtle.colormode(255)
+turtle.speed(0)
+turtle.hideturtle()
+turtle.tracer(0)
+turtle.pencolor(&quot;grey&quot;)
+
+start_x = -len(picture[0]) * PIXEL // 2
+start_y = len(picture) * PIXEL // 2
+
+for row in range(len(picture)):
+    for col in range(len(picture[___])):     # GAP 3: the length of this row
+        letter = picture[row][col]
+        x = start_x + col * PIXEL
+        y = start_y - ___ * PIXEL            # GAP 4: each new row goes further down
+        draw_pixel(x, y, colours[___])       # GAP 5: which letter are we drawing?
+
+turtle.update()
+turtle.done()
+</textarea>
+
+<div class="extendblock">
+  <div class="eyebrow">Once it's debugged &mdash; extension tasks</div>
+  <p class="extend-lead">Work through these in order &mdash; each tier builds on the last.</p>
+  <div class="tiers"><div class="tier tier-bronze">
+  <div class="tier-badge">Bronze</div>
+  <ul><li>Fill all 5 gaps and draw the heart.</li></ul>
+</div><div class="tier tier-silver">
+  <div class="tier-badge">Silver</div>
+  <ul><li>Design your own 8 x 8 picture with at least 3 colours.</li></ul>
+</div><div class="tier tier-gold">
+  <div class="tier-badge">Gold</div>
+  <ul><li>Make a 16 x 16 picture.</li>
+<li>Add a second frame and draw it next to the first, like an animation.</li></ul>
+</div></div>
+</div>
+
+</main>
+<footer>Debug it. Extend it. Make it yours, then run it in Thonny.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="../copy.js"></script>
+</body>
+</html>

@@ -1,903 +1,1003 @@
 [
- {
-  "slug": "ukraine-flag",
-  "title": "Ukraine Flag",
-  "kind": "debug",
-  "level": "intermediate",
-  "summary": "A two-stripe flag is drawn, but the second stripe lands in the wrong place.",
-  "instructions": "Run the program. It should draw two horizontal stripes stacked on top of each other — blue above yellow, matching the real Ukrainian flag — but something's wrong with where the turtle draws the second rectangle. Read through the code and figure out where the turtle actually is after it finishes drawing the first (blue) rectangle. That's the bug: fix the turtle's position before it starts the yellow rectangle so the two stripes stack correctly instead of overlapping.",
-  "starter_code": "import turtle\nimport time\nturtle. fillcolor(\"blue\") # pick the colour\nturtle.begin_fill() # starts the fill \nturtle.forward(200)\nturtle.right(90)\nturtle.forward(80)\nturtle.right(90)\nturtle.forward(200)\nturtle.right(90)\nturtle.forward(80)\nturtle.end_fill() #stops the fill \ntime.sleep(5)\n\n\nturtle. fillcolor(\"yellow\") #decides the colour\nturtle.begin_fill() #starts to fill \nturtle.forward(200)\nturtle.right(90)\nturtle.forward(80)\nturtle.right(90)\nturtle.forward(200)\nturtle.right(90)\nturtle.forward(80)\nturtle.end_fill() #ends the fill ",
-  "category": "turtle"
- },
- {
-  "slug": "germany-flag",
-  "title": "Germany Flag",
-  "kind": "extend",
-  "level": "beginner",
-  "summary": "The flag outline and fill colours are set up — fill in the drawing code for each stripe.",
-  "instructions": "Write a program to draw a flag that is 250 turtle steps wide, and 80 turtle steps high.\nThe top third should be 'black'.\nThe middle third should be 'red'.\nThe bottom third should be 'yellow'.\n\nEach stripe already has begin_fill()/end_fill() and a fillcolor() set — you need to add the forward()/right() movements between them to actually draw each rectangle, and move the turtle into position for the next stripe before it starts filling.",
-  "starter_code": "'''Write a program to draw a flag that is 250 turtle steps wide, and 80 turtle steps high.\nThe top third should be 'black'.\nThe middle third should be 'red'.\nThe bottom third should be 'yellow'.'''\n\n\nimport turtle\nimport time\nturtle.penup()\nturtle.goto(-100,150)\nturtle.pendown()\n\n#Creates the black part of the flag\nturtle. fillcolor(\"black\")\nturtle.begin_fill() #Start filling in the shape\n\nturtle.end_fill() #Stop filling in the shape\ntime.sleep(5) #Waits for 5 seconds\n\n#red part of the flag\n\nturtle. fillcolor(\"red\")\nturtle.begin_fill()  #Start filling in the shape\n\nturtle.end_fill() #Stop filling in the shape\ntime.sleep(5) #waits for 5 seconds\n\n#Can you create the yellow part of the flag?\nturtle. fillcolor(\"yellow\")\nturtle.begin_fill()  #Start filling in the shape\n\nturtle.end_fill() #Stop filling in the shape\ntime.sleep(5) #waits for 5 seconds",
-  "category": "turtle"
- },
- {
-  "slug": "mali-flag",
-  "title": "Mali Flag",
-  "kind": "extend",
-  "level": "intermediate",
-  "summary": "Only a placeholder blue fill is set up — build the three vertical stripes from scratch.",
-  "instructions": "Write a program to draw a flag that is 180 turtle steps wide, and 120 turtle steps high.\nThe left third should be 'limegreen'.\nThe middle third should be 'gold'.\nThe right third should be 'red'.\n\nThe starter code only sets a blue fill colour as a placeholder — replace it with your own code (fillcolor, begin_fill, forward, right/left, end_fill) to build the correct three-stripe flag, moving the turtle into position between stripes.",
-  "starter_code": "'''Write a program to draw a flag that is 180 turtle steps wide, and 120 turtle steps high.\nThe left third should be 'limegreen'.\nThe middle third should be 'gold'.\nThe right third should be 'red'.'''\n\nimport turtle\nimport time\nturtle. fillcolor(\"blue\") \n#Your code goes here\n\nturtle.end_fill() #ends the fill \ntime.sleep(1)",
-  "category": "turtle"
- },
- {
-  "slug": "bahamas-flag",
-  "title": "Bahamas Flag",
-  "kind": "extend",
-  "level": "advanced",
-  "summary": "A wider flag with horizontal stripes plus a filled triangle — build it from a blank slate.",
-  "instructions": "This flag is a little wider than the others. Write a program to draw a flag that is 200 turtle steps wide, and 120 turtle steps high.\nThe top third should be 'deepskyblue'.\nThe middle third should be 'gold'.\nThe bottom third should be 'deepskyblue'.\nThe triangle should be 'black'. It should have sides of length 120 and the internal angles should be 60 degrees.\n\nThink about the order you draw things in — you'll probably want to draw the three horizontal stripes first, then draw the black equilateral triangle on top along the left edge.",
-  "starter_code": "'''This flag is a little wider than the others. Write a program to draw a flag that is 200 turtle steps wide, and 120 turtle steps high.\nThe top third should be 'deepskyblue'.\nThe middle third should be 'gold'.\nThe bottom third should be 'deepskyblue'.\nThe triangle should be 'black'. It should have sides of length 120 and the internal angles should be 60 degrees.\n\n'''\n\nimport turtle\nimport time\nturtle. fillcolor(\"blue\") \n#Your code goes here\n\nturtle.end_fill() #ends the fill \ntime.sleep(1)",
-  "category": "turtle"
- },
- {
-  "slug": "mondrian",
-  "title": "Mondrian in Turtle",
-  "kind": "extend",
-  "level": "intermediate",
-  "summary": "Recreate a Mondrian-style painting: coloured boxes first, then thick black lines on top. One box and one line are done for you.",
-  "instructions": "Make the target picture below using turtle. No def needed: copy and change the code that is already there.\n\nStep 1: Draw the coloured boxes. The red box is done for you. Copy its code for the blue and yellow boxes, then change the colour, the corner (goto) and the sizes.\nStep 2: Draw the thick black lines ON TOP of the boxes. The first line is done for you. Use penup, goto, pendown, goto for each line.\nStep 3: Draw a thick border around the whole 400 x 400 picture.\n\nCommands you need:\nimport turtle  ·  load the turtle commands\nturtle.speed(0), turtle.hideturtle()  ·  draw quickly and hide the arrow\nturtle.penup(), turtle.goto(x, y), turtle.pendown()  ·  move to a corner without drawing a line\nturtle.setheading(0)  ·  face right before each box, so every box draws the same way\nturtle.fillcolor(\"red\")  ·  choose the colour of a box\nturtle.begin_fill() … turtle.end_fill()  ·  colour in the shape drawn between them\nfor i in range(2): forward(width), right(90), forward(height), right(90)  ·  draw a rectangle\nturtle.pensize(10), turtle.pencolor(\"black\")  ·  make the thick black lines\nturtle.done()  ·  keep the window open at the end\n\nTip: draw the coloured boxes FIRST, then the thick black lines on top.",
-  "starter_code": "'''Mondrian in Turtle\nDraw a picture in the style of the artist Piet Mondrian:\ncoloured boxes with thick black lines, inside a 400 x 400 square.\nLook at the target picture on the activity page.'''\n\nimport turtle\n\nturtle.speed(0)\nturtle.hideturtle()\n\n# The picture is a 400 x 400 square.\n# Top left corner = (-200, 200)    Bottom right corner = (200, -200)\n\n# ---------- STEP 1: coloured boxes (draw these FIRST) ----------\nturtle.pensize(1)\nturtle.pencolor(\"black\")\n\n# Red box: top left corner (-200, 200), width 140, height 140\n# (This one is done for you. Read it carefully!)\nturtle.fillcolor(\"red\")\nturtle.penup()\nturtle.goto(-200, 200)\nturtle.setheading(0)\nturtle.pendown()\nturtle.begin_fill()\nfor i in range(2):\n    turtle.forward(140)\n    turtle.right(90)\n    turtle.forward(140)\n    turtle.right(90)\nturtle.end_fill()\n\n# Blue box: top left corner (120, -120), width 80, height 80\n# Copy the red box code and change the colour, the corner and the sizes.\n\n\n# Yellow box: top left corner (-60, -120), width 180, height 80\n\n\n# ---------- STEP 2: thick black lines (draw these ON TOP) ----------\nturtle.pensize(10)\nturtle.pencolor(\"black\")\n\n# Vertical line at x = -60, from the top (y = 200) to the bottom (y = -200)\n# (This one is done for you.)\nturtle.penup()\nturtle.goto(-60, 200)\nturtle.pendown()\nturtle.goto(-60, -200)\n\n# Vertical line at x = 120, from top to bottom\n\n\n# Horizontal line at y = 60, from left (x = -200) to right (x = 200)\n\n\n# Horizontal line at y = -120, from left to right\n\n\n# Short line at x = 160, from y = 200 down to y = 60\n\n\n# ---------- STEP 3: thick border around the whole picture ----------\n# Start at the top left corner (-200, 200), face right, then\n# repeat 4 times: forward 400, turn right 90\n\n\nturtle.done()\n",
-  "category": "turtle",
-  "target_image": "mondrian-target.png",
-  "extend_tiers": [
-   {
-    "tier": "Bronze",
-    "tasks": [
-     "Finish the blue and yellow boxes so your picture matches the target.",
-     "Add all the black lines and the border."
+  {
+    "slug": "ukraine-flag",
+    "title": "Ukraine Flag",
+    "kind": "debug",
+    "level": "intermediate",
+    "summary": "A two-stripe flag is drawn, but the second stripe lands in the wrong place.",
+    "instructions": "Run the program. It should draw two horizontal stripes stacked on top of each other — blue above yellow, matching the real Ukrainian flag — but something's wrong with where the turtle draws the second rectangle. Read through the code and figure out where the turtle actually is after it finishes drawing the first (blue) rectangle. That's the bug: fix the turtle's position before it starts the yellow rectangle so the two stripes stack correctly instead of overlapping.",
+    "starter_code": "import turtle\nimport time\nturtle. fillcolor(\"blue\") # pick the colour\nturtle.begin_fill() # starts the fill \nturtle.forward(200)\nturtle.right(90)\nturtle.forward(80)\nturtle.right(90)\nturtle.forward(200)\nturtle.right(90)\nturtle.forward(80)\nturtle.end_fill() #stops the fill \ntime.sleep(5)\n\n\nturtle. fillcolor(\"yellow\") #decides the colour\nturtle.begin_fill() #starts to fill \nturtle.forward(200)\nturtle.right(90)\nturtle.forward(80)\nturtle.right(90)\nturtle.forward(200)\nturtle.right(90)\nturtle.forward(80)\nturtle.end_fill() #ends the fill ",
+    "category": "turtle"
+  },
+  {
+    "slug": "germany-flag",
+    "title": "Germany Flag",
+    "kind": "extend",
+    "level": "beginner",
+    "summary": "The flag outline and fill colours are set up — fill in the drawing code for each stripe.",
+    "instructions": "Write a program to draw a flag that is 250 turtle steps wide, and 80 turtle steps high.\nThe top third should be 'black'.\nThe middle third should be 'red'.\nThe bottom third should be 'yellow'.\n\nEach stripe already has begin_fill()/end_fill() and a fillcolor() set — you need to add the forward()/right() movements between them to actually draw each rectangle, and move the turtle into position for the next stripe before it starts filling.",
+    "starter_code": "'''Write a program to draw a flag that is 250 turtle steps wide, and 80 turtle steps high.\nThe top third should be 'black'.\nThe middle third should be 'red'.\nThe bottom third should be 'yellow'.'''\n\n\nimport turtle\nimport time\nturtle.penup()\nturtle.goto(-100,150)\nturtle.pendown()\n\n#Creates the black part of the flag\nturtle. fillcolor(\"black\")\nturtle.begin_fill() #Start filling in the shape\n\nturtle.end_fill() #Stop filling in the shape\ntime.sleep(5) #Waits for 5 seconds\n\n#red part of the flag\n\nturtle. fillcolor(\"red\")\nturtle.begin_fill()  #Start filling in the shape\n\nturtle.end_fill() #Stop filling in the shape\ntime.sleep(5) #waits for 5 seconds\n\n#Can you create the yellow part of the flag?\nturtle. fillcolor(\"yellow\")\nturtle.begin_fill()  #Start filling in the shape\n\nturtle.end_fill() #Stop filling in the shape\ntime.sleep(5) #waits for 5 seconds",
+    "category": "turtle"
+  },
+  {
+    "slug": "mali-flag",
+    "title": "Mali Flag",
+    "kind": "extend",
+    "level": "intermediate",
+    "summary": "Only a placeholder blue fill is set up — build the three vertical stripes from scratch.",
+    "instructions": "Write a program to draw a flag that is 180 turtle steps wide, and 120 turtle steps high.\nThe left third should be 'limegreen'.\nThe middle third should be 'gold'.\nThe right third should be 'red'.\n\nThe starter code only sets a blue fill colour as a placeholder — replace it with your own code (fillcolor, begin_fill, forward, right/left, end_fill) to build the correct three-stripe flag, moving the turtle into position between stripes.",
+    "starter_code": "'''Write a program to draw a flag that is 180 turtle steps wide, and 120 turtle steps high.\nThe left third should be 'limegreen'.\nThe middle third should be 'gold'.\nThe right third should be 'red'.'''\n\nimport turtle\nimport time\nturtle. fillcolor(\"blue\") \n#Your code goes here\n\nturtle.end_fill() #ends the fill \ntime.sleep(1)",
+    "category": "turtle"
+  },
+  {
+    "slug": "bahamas-flag",
+    "title": "Bahamas Flag",
+    "kind": "extend",
+    "level": "advanced",
+    "summary": "A wider flag with horizontal stripes plus a filled triangle — build it from a blank slate.",
+    "instructions": "This flag is a little wider than the others. Write a program to draw a flag that is 200 turtle steps wide, and 120 turtle steps high.\nThe top third should be 'deepskyblue'.\nThe middle third should be 'gold'.\nThe bottom third should be 'deepskyblue'.\nThe triangle should be 'black'. It should have sides of length 120 and the internal angles should be 60 degrees.\n\nThink about the order you draw things in — you'll probably want to draw the three horizontal stripes first, then draw the black equilateral triangle on top along the left edge.",
+    "starter_code": "'''This flag is a little wider than the others. Write a program to draw a flag that is 200 turtle steps wide, and 120 turtle steps high.\nThe top third should be 'deepskyblue'.\nThe middle third should be 'gold'.\nThe bottom third should be 'deepskyblue'.\nThe triangle should be 'black'. It should have sides of length 120 and the internal angles should be 60 degrees.\n\n'''\n\nimport turtle\nimport time\nturtle. fillcolor(\"blue\") \n#Your code goes here\n\nturtle.end_fill() #ends the fill \ntime.sleep(1)",
+    "category": "turtle"
+  },
+  {
+    "slug": "mondrian",
+    "title": "Mondrian in Turtle",
+    "kind": "extend",
+    "level": "intermediate",
+    "summary": "Recreate a Mondrian-style painting: coloured boxes first, then thick black lines on top. One box and one line are done for you.",
+    "instructions": "Make the target picture below using turtle. No def needed: copy and change the code that is already there.\n\nStep 1: Draw the coloured boxes. The red box is done for you. Copy its code for the blue and yellow boxes, then change the colour, the corner (goto) and the sizes.\nStep 2: Draw the thick black lines ON TOP of the boxes. The first line is done for you. Use penup, goto, pendown, goto for each line.\nStep 3: Draw a thick border around the whole 400 x 400 picture.\n\nCommands you need:\nimport turtle  ·  load the turtle commands\nturtle.speed(0), turtle.hideturtle()  ·  draw quickly and hide the arrow\nturtle.penup(), turtle.goto(x, y), turtle.pendown()  ·  move to a corner without drawing a line\nturtle.setheading(0)  ·  face right before each box, so every box draws the same way\nturtle.fillcolor(\"red\")  ·  choose the colour of a box\nturtle.begin_fill() … turtle.end_fill()  ·  colour in the shape drawn between them\nfor i in range(2): forward(width), right(90), forward(height), right(90)  ·  draw a rectangle\nturtle.pensize(10), turtle.pencolor(\"black\")  ·  make the thick black lines\nturtle.done()  ·  keep the window open at the end\n\nTip: draw the coloured boxes FIRST, then the thick black lines on top.",
+    "starter_code": "'''Mondrian in Turtle\nDraw a picture in the style of the artist Piet Mondrian:\ncoloured boxes with thick black lines, inside a 400 x 400 square.\nLook at the target picture on the activity page.'''\n\nimport turtle\n\nturtle.speed(0)\nturtle.hideturtle()\n\n# The picture is a 400 x 400 square.\n# Top left corner = (-200, 200)    Bottom right corner = (200, -200)\n\n# ---------- STEP 1: coloured boxes (draw these FIRST) ----------\nturtle.pensize(1)\nturtle.pencolor(\"black\")\n\n# Red box: top left corner (-200, 200), width 140, height 140\n# (This one is done for you. Read it carefully!)\nturtle.fillcolor(\"red\")\nturtle.penup()\nturtle.goto(-200, 200)\nturtle.setheading(0)\nturtle.pendown()\nturtle.begin_fill()\nfor i in range(2):\n    turtle.forward(140)\n    turtle.right(90)\n    turtle.forward(140)\n    turtle.right(90)\nturtle.end_fill()\n\n# Blue box: top left corner (120, -120), width 80, height 80\n# Copy the red box code and change the colour, the corner and the sizes.\n\n\n# Yellow box: top left corner (-60, -120), width 180, height 80\n\n\n# ---------- STEP 2: thick black lines (draw these ON TOP) ----------\nturtle.pensize(10)\nturtle.pencolor(\"black\")\n\n# Vertical line at x = -60, from the top (y = 200) to the bottom (y = -200)\n# (This one is done for you.)\nturtle.penup()\nturtle.goto(-60, 200)\nturtle.pendown()\nturtle.goto(-60, -200)\n\n# Vertical line at x = 120, from top to bottom\n\n\n# Horizontal line at y = 60, from left (x = -200) to right (x = 200)\n\n\n# Horizontal line at y = -120, from left to right\n\n\n# Short line at x = 160, from y = 200 down to y = 60\n\n\n# ---------- STEP 3: thick border around the whole picture ----------\n# Start at the top left corner (-200, 200), face right, then\n# repeat 4 times: forward 400, turn right 90\n\n\nturtle.done()\n",
+    "category": "turtle",
+    "target_image": "mondrian-target.png",
+    "extend_tiers": [
+      {
+        "tier": "Bronze",
+        "tasks": [
+          "Finish the blue and yellow boxes so your picture matches the target.",
+          "Add all the black lines and the border."
+        ]
+      },
+      {
+        "tier": "Silver",
+        "tasks": [
+          "Change the colours and sizes to make your own Mondrian design.",
+          "Add one more coloured box and one more black line in a new place."
+        ]
+      },
+      {
+        "tier": "Gold",
+        "tasks": [
+          "Use a variable for the line thickness (for example thick = 10) so you can change every line at once.",
+          "Make the whole picture bigger: 600 x 600. Which numbers do you need to change?"
+        ]
+      }
     ]
-   },
-   {
-    "tier": "Silver",
-    "tasks": [
-     "Change the colours and sizes to make your own Mondrian design.",
-     "Add one more coloured box and one more black line in a new place."
+  },
+  {
+    "slug": "twelve-pointed-star",
+    "title": "For Loop — 12 Pointed Star",
+    "kind": "extend",
+    "level": "beginner",
+    "summary": "A working 6-pointed star loop is provided — work out what to change to get 12 points.",
+    "instructions": "Run the program and watch it draw a 6-pointed star using a for loop. Read the loop carefully: it repeats a forward-and-back movement a certain number of times, turning a bit each time. Can you work out which two numbers control how many points the star has, and change them to make a 12 pointed star instead? Try changing the pensize too and see what happens.",
+    "starter_code": "import turtle\nimport time\n\n\nturtle.pencolor(\"light blue\")\nturtle.pensize (10)  #What happens if you change the number?\n\n\nfor i in range(6): #repeat the code below the number in the bracket \n  turtle.forward(100)\n  turtle.backward(100)\n  turtle.left(30)\ntime.sleep(5) # gets the program to wait 5 secs\n\n# Can you finish this program to make a 12 pointed star?",
+    "category": "turtle"
+  },
+  {
+    "slug": "turtle-race",
+    "title": "Turtle Race",
+    "kind": "extend",
+    "level": "advanced",
+    "summary": "A racing game's title screen works — add the track, the racers, and the race logic.",
+    "instructions": "The title text already displays. Following the comments in order, extend the program to:\n1. Draw a start line and a finish line.\n2. Add 4 turtles in different colours, lined up at the start line.\n3. Write a loop where, each time through, every turtle moves forward a random number of steps between 1 and 8.\n4. Add an if statement that checks whether a turtle has reached the finish line, and if so prints out that it won and stops the race.",
+    "starter_code": "#Python Turtle Race \nimport turtle\nimport random \n\n#this code sets the background colour & writes the title\nmyPen = turtle.Turtle()\nturtle.Screen().bgcolor(\"skyblue\")\nmyPen.shape(\"arrow\")\nmyPen.pensize(2)\nmyPen.speed(10)\nmyPen.color(\"white\")\nmyPen.write(\"Turtle Race!\", align='center',  font=(\"Arial\", 20, \"normal\"))\n\n#insert the code to draw the start line below\n\n\n\n\n#insert the code to draw the finish line below\n\n\n\n\n\n#insert the code to add 4 turtles below\n\n\n\n\n\n\n\n#Let's start the race! insert the code so that each time the loop runs \n#turtles will move randomly between 1 -8 turtle steps below\n\n \n \n  \n  #insert an if statement below so that when the turtle reaches the finish line it is declared a winner!\n  \n",
+    "category": "turtle"
+  },
+  {
+    "slug": "envelope-challenge",
+    "title": "The Envelope Challenge",
+    "kind": "extend",
+    "level": "advanced",
+    "summary": "Trace over a background outline image to complete a classic pen-tracing puzzle.",
+    "instructions": "This is the classic Envelope Challenge (from 101computing.net/the-envelope-challenge/). A faint envelope outline is shown behind the turtle's starting path — your job is to continue the pen.goto() calls so the turtle traces the rest of the envelope outline exactly, without lifting the pen (penup/pendown) at the wrong moment. Look at the background image carefully to figure out the coordinates of each corner.",
+    "starter_code": "#The Envelope Challenge - www.101computing.net/the-envelope-challenge/\nimport turtle\nscreen = turtle.Screen()\n\n# this assures that the size of the screen will always be 400x400 ...\nscreen.setup(400, 400)\nscreen.bgpic(\"envelopebg.png\")\n\npen = turtle.Turtle()\npen.shape(\"arrow\")\npen.speed(100)\npen.color(\"#810081\")\npen.pensize(6)\npen.penup()\n\npen.goto(-150,-150)\npen.pendown()\npen.goto(-150,75)\npen.goto(150,75)\n\n#Continue the code here...\n",
+    "asset_filename": "envelopebg.png",
+    "category": "turtle"
+  },
+  {
+    "slug": "christmas-broken-tree",
+    "title": "Christmas: The Broken Tree",
+    "kind": "debug",
+    "level": "beginner",
+    "summary": "The elves' Christmas tree program has two bugs. One triangle won't join up and one won't colour in properly.",
+    "instructions": "Run the program. It should draw a Christmas tree made of three green triangles stacked on top of each other, with a brown trunk. But the elves made TWO mistakes.\n\nBug 1: one triangle doesn't join up. Hint: to draw a triangle, the turtle turns 360 ÷ 3 = 120 degrees at each corner. Find the triangle that turns the wrong amount.\n\nBug 2: one triangle isn't coloured in properly, and the trunk looks strange too. Hint: every begin_fill() needs a matching end_fill(). Which triangle is missing one?\n\nLook at the target picture to see what the tree should look like.",
+    "starter_code": "'''Christmas: The Broken Tree\nThe elves wrote this program to draw a Christmas tree,\nbut there are TWO bugs hiding in it. Run it, look at the picture, then fix the code.'''\n\nimport turtle\n\nturtle.speed(0)\nturtle.hideturtle()\n\n# ---------- Bottom triangle ----------\nturtle.penup()\nturtle.goto(-120, -100)\nturtle.setheading(0)\nturtle.pendown()\nturtle.fillcolor(\"dark green\")\nturtle.begin_fill()\nfor i in range(3):\n    turtle.forward(240)\n    turtle.left(120)\nturtle.end_fill()\n\n# ---------- Middle triangle ----------\nturtle.penup()\nturtle.goto(-95, -10)\nturtle.setheading(0)\nturtle.pendown()\nturtle.fillcolor(\"green\")\nturtle.begin_fill()\nfor i in range(3):\n    turtle.forward(190)\n    turtle.left(100)\nturtle.end_fill()\n\n# ---------- Top triangle ----------\nturtle.penup()\nturtle.goto(-70, 70)\nturtle.setheading(0)\nturtle.pendown()\nturtle.fillcolor(\"forest green\")\nturtle.begin_fill()\nfor i in range(3):\n    turtle.forward(140)\n    turtle.left(120)\n\n\n# ---------- Trunk ----------\nturtle.penup()\nturtle.goto(-20, -100)\nturtle.setheading(0)\nturtle.pendown()\nturtle.fillcolor(\"saddle brown\")\nturtle.begin_fill()\nfor i in range(4):\n    turtle.forward(40)\n    turtle.right(90)\nturtle.end_fill()\n\nturtle.done()\n",
+    "target_image": "xmas-tree-target.png",
+    "category": "christmas-turtle",
+    "extend_tiers": [
+      {
+        "tier": "Bronze",
+        "tasks": [
+          "Fix both bugs so your tree matches the target picture."
+        ]
+      },
+      {
+        "tier": "Silver",
+        "tasks": [
+          "Change the greens to your own colours.",
+          "Add a red pot under the trunk: a filled rectangle 80 wide and 40 tall."
+        ]
+      },
+      {
+        "tier": "Gold",
+        "tasks": [
+          "Add a fourth, smaller triangle at the very top. Which numbers do you need for goto and forward?"
+        ]
+      }
     ]
-   },
-   {
-    "tier": "Gold",
-    "tasks": [
-     "Use a variable for the line thickness (for example thick = 10) so you can change every line at once.",
-     "Make the whole picture bigger: 600 x 600. Which numbers do you need to change?"
+  },
+  {
+    "slug": "christmas-star-baubles",
+    "title": "Christmas: Star and Baubles",
+    "kind": "extend",
+    "level": "intermediate",
+    "summary": "Use a for loop to put a 5-pointed gold star on the tree, then use random to hang baubles all over it.",
+    "instructions": "The tree is already drawn for you. Follow the steps in the comments.\n\nStep 1: Finish the loop for the gold star. A 5-pointed star repeats forward and turn 5 times, turning 144 degrees each time.\nStep 2: One bauble is done for you. Copy it to add 4 more in different places and colours.\nStep 3: Finish the loop that adds 15 random baubles. Choose a y range that keeps them on the tree, and pick a random colour from the list.\n\nCommands you need:\nimport random  ·  load the random commands\nfor i in range(5):  ·  repeat the indented code 5 times\nturtle.right(144)  ·  turn right 144 degrees\nturtle.dot(20, \"red\")  ·  draw a filled circle, size 20\nrandom.randint(-60, 60)  ·  a random whole number from -60 to 60\nrandom.choice(colours)  ·  pick a random item from the list\n\nTip: if a bauble lands off the tree, make your x or y range smaller.",
+    "starter_code": "'''Christmas: Star and Baubles\nThe tree is already drawn for you.\nAdd a gold star on top, then decorate the tree with baubles.\nLook at the target picture on the activity page.'''\n\nimport turtle\nimport random\n\nturtle.speed(0)\nturtle.hideturtle()\n\n# ---------- The tree (done for you) ----------\n# ---------- Bottom triangle ----------\nturtle.penup()\nturtle.goto(-120, -100)\nturtle.setheading(0)\nturtle.pendown()\nturtle.fillcolor(\"dark green\")\nturtle.begin_fill()\nfor i in range(3):\n    turtle.forward(240)\n    turtle.left(120)\nturtle.end_fill()\n\n# ---------- Middle triangle ----------\nturtle.penup()\nturtle.goto(-95, -10)\nturtle.setheading(0)\nturtle.pendown()\nturtle.fillcolor(\"green\")\nturtle.begin_fill()\nfor i in range(3):\n    turtle.forward(190)\n    turtle.left(120)\nturtle.end_fill()\n\n# ---------- Top triangle ----------\nturtle.penup()\nturtle.goto(-70, 70)\nturtle.setheading(0)\nturtle.pendown()\nturtle.fillcolor(\"forest green\")\nturtle.begin_fill()\nfor i in range(3):\n    turtle.forward(140)\n    turtle.left(120)\nturtle.end_fill()\n\n# ---------- Trunk ----------\nturtle.penup()\nturtle.goto(-20, -100)\nturtle.setheading(0)\nturtle.pendown()\nturtle.fillcolor(\"saddle brown\")\nturtle.begin_fill()\nfor i in range(4):\n    turtle.forward(40)\n    turtle.right(90)\nturtle.end_fill()\n\n# ---------- STEP 1: gold star on top ----------\n# A 5-pointed star is a loop: repeat 5 times -> forward(60), right(144)\n# Finish the loop below. (Remember the 12-pointed star? Same idea, different numbers.)\nturtle.penup()\nturtle.goto(-30, 215)\nturtle.setheading(0)\nturtle.pendown()\nturtle.pencolor(\"gold\")\nturtle.fillcolor(\"gold\")\nturtle.begin_fill()\nfor i in range(2):          # change this: how many points does the star need?\n    turtle.forward(60)\n    turtle.right(90)        # change this: how many degrees?\nturtle.end_fill()\nturtle.pencolor(\"black\")\n\n# ---------- STEP 2: baubles ----------\n# One bauble is done for you. turtle.dot(size, colour) draws a filled circle.\nturtle.penup()\nturtle.goto(-40, -40)\nturtle.dot(20, \"red\")\n\n# Copy the 2 lines above to add 4 more baubles in different places and colours.\n\n\n# ---------- STEP 3: random baubles with a loop ----------\n# This loop adds 15 baubles in random places, but some land OFF the tree\n# and they are all red. Fix the y range, then use random.choice(colours).\ncolours = [\"red\", \"gold\", \"blue\", \"purple\", \"silver\", \"orange\"]\nfor i in range(15):\n    x = random.randint(-60, 60)\n    y = random.randint(-200, 200)    # change this range so baubles stay on the tree\n    turtle.goto(x, y)\n    turtle.dot(15, \"red\")            # change \"red\" to a random colour from the list\n\nturtle.done()\n",
+    "target_image": "xmas-baubles-target.png",
+    "category": "christmas-turtle",
+    "extend_tiers": [
+      {
+        "tier": "Bronze",
+        "tasks": [
+          "Finish the star loop so a gold star sits on top of the tree.",
+          "Add 4 more baubles by copying the first one."
+        ]
+      },
+      {
+        "tier": "Silver",
+        "tasks": [
+          "Finish the random bauble loop.",
+          "Add 2 new colours to the colours list."
+        ]
+      },
+      {
+        "tier": "Gold",
+        "tasks": [
+          "Make the bauble size random too.",
+          "Baubles near the top of the tree should be closer together. Can you make the x range get smaller as y gets bigger? (Hint: the tree gets about 1 step narrower for every 2 steps up.)"
+        ]
+      }
     ]
-   }
-  ]
- },
- {
-  "slug": "twelve-pointed-star",
-  "title": "For Loop — 12 Pointed Star",
-  "kind": "extend",
-  "level": "beginner",
-  "summary": "A working 6-pointed star loop is provided — work out what to change to get 12 points.",
-  "instructions": "Run the program and watch it draw a 6-pointed star using a for loop. Read the loop carefully: it repeats a forward-and-back movement a certain number of times, turning a bit each time. Can you work out which two numbers control how many points the star has, and change them to make a 12 pointed star instead? Try changing the pensize too and see what happens.",
-  "starter_code": "import turtle\nimport time\n\n\nturtle.pencolor(\"light blue\")\nturtle.pensize (10)  #What happens if you change the number?\n\n\nfor i in range(6): #repeat the code below the number in the bracket \n  turtle.forward(100)\n  turtle.backward(100)\n  turtle.left(30)\ntime.sleep(5) # gets the program to wait 5 secs\n\n# Can you finish this program to make a 12 pointed star?",
-  "category": "turtle"
- },
- {
-  "slug": "turtle-race",
-  "title": "Turtle Race",
-  "kind": "extend",
-  "level": "advanced",
-  "summary": "A racing game's title screen works — add the track, the racers, and the race logic.",
-  "instructions": "The title text already displays. Following the comments in order, extend the program to:\n1. Draw a start line and a finish line.\n2. Add 4 turtles in different colours, lined up at the start line.\n3. Write a loop where, each time through, every turtle moves forward a random number of steps between 1 and 8.\n4. Add an if statement that checks whether a turtle has reached the finish line, and if so prints out that it won and stops the race.",
-  "starter_code": "#Python Turtle Race \nimport turtle\nimport random \n\n#this code sets the background colour & writes the title\nmyPen = turtle.Turtle()\nturtle.Screen().bgcolor(\"skyblue\")\nmyPen.shape(\"arrow\")\nmyPen.pensize(2)\nmyPen.speed(10)\nmyPen.color(\"white\")\nmyPen.write(\"Turtle Race!\", align='center',  font=(\"Arial\", 20, \"normal\"))\n\n#insert the code to draw the start line below\n\n\n\n\n#insert the code to draw the finish line below\n\n\n\n\n\n#insert the code to add 4 turtles below\n\n\n\n\n\n\n\n#Let's start the race! insert the code so that each time the loop runs \n#turtles will move randomly between 1 -8 turtle steps below\n\n \n \n  \n  #insert an if statement below so that when the turtle reaches the finish line it is declared a winner!\n  \n",
-  "category": "turtle"
- },
- {
-  "slug": "envelope-challenge",
-  "title": "The Envelope Challenge",
-  "kind": "extend",
-  "level": "advanced",
-  "summary": "Trace over a background outline image to complete a classic pen-tracing puzzle.",
-  "instructions": "This is the classic Envelope Challenge (from 101computing.net/the-envelope-challenge/). A faint envelope outline is shown behind the turtle's starting path — your job is to continue the pen.goto() calls so the turtle traces the rest of the envelope outline exactly, without lifting the pen (penup/pendown) at the wrong moment. Look at the background image carefully to figure out the coordinates of each corner.",
-  "starter_code": "#The Envelope Challenge - www.101computing.net/the-envelope-challenge/\nimport turtle\nscreen = turtle.Screen()\n\n# this assures that the size of the screen will always be 400x400 ...\nscreen.setup(400, 400)\nscreen.bgpic(\"envelopebg.png\")\n\npen = turtle.Turtle()\npen.shape(\"arrow\")\npen.speed(100)\npen.color(\"#810081\")\npen.pensize(6)\npen.penup()\n\npen.goto(-150,-150)\npen.pendown()\npen.goto(-150,75)\npen.goto(150,75)\n\n#Continue the code here...\n",
-  "asset_filename": "envelopebg.png",
-  "category": "turtle"
- },
- {
-  "slug": "christmas-broken-tree",
-  "title": "Christmas: The Broken Tree",
-  "kind": "debug",
-  "level": "beginner",
-  "summary": "The elves' Christmas tree program has two bugs. One triangle won't join up and one won't colour in properly.",
-  "instructions": "Run the program. It should draw a Christmas tree made of three green triangles stacked on top of each other, with a brown trunk. But the elves made TWO mistakes.\n\nBug 1: one triangle doesn't join up. Hint: to draw a triangle, the turtle turns 360 ÷ 3 = 120 degrees at each corner. Find the triangle that turns the wrong amount.\n\nBug 2: one triangle isn't coloured in properly, and the trunk looks strange too. Hint: every begin_fill() needs a matching end_fill(). Which triangle is missing one?\n\nLook at the target picture to see what the tree should look like.",
-  "starter_code": "'''Christmas: The Broken Tree\nThe elves wrote this program to draw a Christmas tree,\nbut there are TWO bugs hiding in it. Run it, look at the picture, then fix the code.'''\n\nimport turtle\n\nturtle.speed(0)\nturtle.hideturtle()\n\n# ---------- Bottom triangle ----------\nturtle.penup()\nturtle.goto(-120, -100)\nturtle.setheading(0)\nturtle.pendown()\nturtle.fillcolor(\"dark green\")\nturtle.begin_fill()\nfor i in range(3):\n    turtle.forward(240)\n    turtle.left(120)\nturtle.end_fill()\n\n# ---------- Middle triangle ----------\nturtle.penup()\nturtle.goto(-95, -10)\nturtle.setheading(0)\nturtle.pendown()\nturtle.fillcolor(\"green\")\nturtle.begin_fill()\nfor i in range(3):\n    turtle.forward(190)\n    turtle.left(100)\nturtle.end_fill()\n\n# ---------- Top triangle ----------\nturtle.penup()\nturtle.goto(-70, 70)\nturtle.setheading(0)\nturtle.pendown()\nturtle.fillcolor(\"forest green\")\nturtle.begin_fill()\nfor i in range(3):\n    turtle.forward(140)\n    turtle.left(120)\n\n\n# ---------- Trunk ----------\nturtle.penup()\nturtle.goto(-20, -100)\nturtle.setheading(0)\nturtle.pendown()\nturtle.fillcolor(\"saddle brown\")\nturtle.begin_fill()\nfor i in range(4):\n    turtle.forward(40)\n    turtle.right(90)\nturtle.end_fill()\n\nturtle.done()\n",
-  "target_image": "xmas-tree-target.png",
-  "category": "christmas-turtle",
-  "extend_tiers": [
-   {
-    "tier": "Bronze",
-    "tasks": [
-     "Fix both bugs so your tree matches the target picture."
+  },
+  {
+    "slug": "christmas-card",
+    "title": "Christmas: Turtle Christmas Card",
+    "kind": "extend",
+    "level": "advanced",
+    "summary": "Turn your decorated tree into a Christmas card with a night sky, falling snow, snowy ground and a greeting.",
+    "instructions": "Your tree, star and baubles are drawn for you. Follow the steps in the comments to turn it into a Christmas card.\n\nStep 1: Change the background to a night sky.\nStep 2: Use a loop and random to draw 150 snowflakes (white dots) in random places.\nStep 3: Draw a white filled rectangle along the bottom for snow on the ground.\nStep 4: Write a greeting with turtle.write.\n\nCommands you need:\nturtle.bgcolor(\"midnight blue\")  ·  change the background colour\nrandom.randint(-250, 250)  ·  a random whole number\nturtle.dot(5, \"white\")  ·  draw a snowflake\nturtle.begin_fill() … turtle.end_fill()  ·  colour in a shape\nturtle.write(\"Merry Christmas!\", align=\"center\", font=(\"Arial\", 28, \"bold\"))  ·  write text\n\nTip: things drawn later go ON TOP. If the snow covers your tree, move your snow code above the tree code.\n\nWhen it's finished, take a screenshot of your card for your portfolio.",
+    "starter_code": "'''Christmas: Turtle Christmas Card\nYour decorated tree is drawn for you.\nTurn it into a Christmas card: night sky, falling snow, snowy ground and a greeting.\nLook at the target picture on the activity page.'''\n\nimport turtle\nimport random\n\nturtle.speed(0)\nturtle.hideturtle()\n\nturtle.setup(520, 520)\n\n# ---------- The tree, star and baubles (done for you) ----------\n# ---------- Bottom triangle ----------\nturtle.penup()\nturtle.goto(-120, -100)\nturtle.setheading(0)\nturtle.pendown()\nturtle.fillcolor(\"dark green\")\nturtle.begin_fill()\nfor i in range(3):\n    turtle.forward(240)\n    turtle.left(120)\nturtle.end_fill()\n\n# ---------- Middle triangle ----------\nturtle.penup()\nturtle.goto(-95, -10)\nturtle.setheading(0)\nturtle.pendown()\nturtle.fillcolor(\"green\")\nturtle.begin_fill()\nfor i in range(3):\n    turtle.forward(190)\n    turtle.left(120)\nturtle.end_fill()\n\n# ---------- Top triangle ----------\nturtle.penup()\nturtle.goto(-70, 70)\nturtle.setheading(0)\nturtle.pendown()\nturtle.fillcolor(\"forest green\")\nturtle.begin_fill()\nfor i in range(3):\n    turtle.forward(140)\n    turtle.left(120)\nturtle.end_fill()\n\n# ---------- Trunk ----------\nturtle.penup()\nturtle.goto(-20, -100)\nturtle.setheading(0)\nturtle.pendown()\nturtle.fillcolor(\"saddle brown\")\nturtle.begin_fill()\nfor i in range(4):\n    turtle.forward(40)\n    turtle.right(90)\nturtle.end_fill()\n# ---------- STEP 1: gold star on top ----------\n# A 5-pointed star is a loop: repeat 5 times -> forward(60), right(144)\nturtle.penup()\nturtle.goto(-30, 215)\nturtle.setheading(0)\nturtle.pendown()\nturtle.pencolor(\"gold\")\nturtle.fillcolor(\"gold\")\nturtle.begin_fill()\nfor i in range(5):\n    turtle.forward(60)\n    turtle.right(144)\nturtle.end_fill()\nturtle.pencolor(\"black\")\n# ---------- STEP 2 and 3: baubles ----------\ncolours = [\"red\", \"gold\", \"blue\", \"purple\", \"silver\", \"orange\"]\nturtle.penup()\nfor i in range(15):\n    x = random.randint(-60, 60)\n    y = random.randint(-80, 120)\n    turtle.goto(x, y)\n    turtle.dot(15, random.choice(colours))\n\n# ---------- STEP 1: night sky ----------\n# Change the background colour. Try \"midnight blue\" or \"dark slate blue\".\n# turtle.bgcolor(\"   \")\n\n\n# ---------- STEP 2: falling snow ----------\n# Write a loop that draws 150 white dots in random places.\n# x can be from -250 to 250, y can be from -250 to 250.\n# Use turtle.penup(), turtle.goto(x, y) and turtle.dot(size, \"white\")\n# Make the size random too: random.randint(3, 8)\n\n\n# ---------- STEP 3: snow on the ground ----------\n# Draw a white filled rectangle along the bottom of the window.\n# Start at (-250, -160), width 500, height 90.\n\n\n# ---------- STEP 4: your greeting ----------\n# turtle.write writes text on the screen. Move to (0, -230) first.\n# turtle.pencolor(\"red\")\n# turtle.write(\"Merry Christmas!\", align=\"center\", font=(\"Arial\", 28, \"bold\"))\n\nturtle.done()\n",
+    "target_image": "xmas-card-target.png",
+    "category": "christmas-turtle",
+    "extend_tiers": [
+      {
+        "tier": "Bronze",
+        "tasks": [
+          "Complete steps 1 to 4 so your card looks like the target."
+        ]
+      },
+      {
+        "tier": "Silver",
+        "tasks": [
+          "Add your name under the greeting in a smaller font.",
+          "Add a moon: a big pale yellow dot in the sky."
+        ]
+      },
+      {
+        "tier": "Gold",
+        "tasks": [
+          "Add a second, smaller tree. Can you use variables for the x and y position so you only change two numbers to move it?"
+        ]
+      }
     ]
-   },
-   {
-    "tier": "Silver",
-    "tasks": [
-     "Change the greens to your own colours.",
-     "Add a red pot under the trunk: a filled rectangle 80 wide and 40 tall."
+  },
+  {
+    "slug": "christmas-snowflakes",
+    "title": "Christmas: Snowflake Factory",
+    "kind": "extend",
+    "level": "advanced",
+    "summary": "Use a function and a loop to draw a 6-armed snowflake, then a whole snowstorm. Gold: a Koch snowflake using recursion.",
+    "instructions": "The function arm(size) draws ONE arm of a snowflake and comes back to the middle.\n\nStep 1: The code only draws 2 arms. Change it into a for loop that calls arm(100) 6 times, turning 60 degrees each time (360 ÷ 6 = 60).\nStep 2: Make your own function called snowflake(size) that draws all 6 arms. Then use a loop to draw 10 snowflakes in random places with random sizes.\n\nCommands you need:\ndef snowflake(size):  ·  make your own function\nsnowflake(50)  ·  call your function\nturtle.penup(), turtle.goto(x, y), turtle.pendown()  ·  move without drawing\nrandom.randint(20, 60)  ·  a random size\n\nGold challenge: the Koch snowflake. This shape is made of a line that is split into 4 smaller lines, and each of those is split again, and again. A function that calls itself is called recursion.\n\ndef koch(length, level):\n    if level == 0:\n        turtle.forward(length)\n    else:\n        koch(length / 3, level - 1)\n        turtle.left(60)\n        koch(length / 3, level - 1)\n        turtle.right(120)\n        koch(length / 3, level - 1)\n        turtle.left(60)\n        koch(length / 3, level - 1)\n\nCall koch(300, 3) three times, turning right 120 degrees after each one. What happens when you change the level to 0, 1, 2 or 4?",
+    "starter_code": "'''Christmas: Snowflake Factory\nA function draws ONE arm of a snowflake.\nCall it in a loop to make a whole snowflake, then make a snowstorm!'''\n\nimport turtle\nimport random\n\nturtle.speed(0)\nturtle.hideturtle()\nturtle.bgcolor(\"light sky blue\")\nturtle.pencolor(\"white\")\nturtle.pensize(4)\n\n\ndef arm(size):\n    # draws one arm of a snowflake, then comes back to the middle\n    turtle.forward(size)\n    # the little V at the end of the arm\n    turtle.left(45)\n    turtle.forward(size / 3)\n    turtle.backward(size / 3)\n    turtle.right(90)\n    turtle.forward(size / 3)\n    turtle.backward(size / 3)\n    turtle.left(45)\n    turtle.backward(size)\n\n\n# ---------- STEP 1: one snowflake ----------\n# This only draws 2 arms. A snowflake has 6 arms.\n# Change it to a loop that calls arm() 6 times and turns 360 / 6 = 60 degrees each time.\narm(100)\nturtle.right(60)\narm(100)\n\n\n# ---------- STEP 2: a snowstorm ----------\n# Make your own function called snowflake(size) that draws all 6 arms.\n# Then use a loop to draw 10 snowflakes in random places with random sizes.\n# Remember turtle.penup(), turtle.goto(x, y), turtle.pendown()\n\n\nturtle.done()\n",
+    "target_image": "xmas-snowflake-target.png",
+    "category": "christmas-turtle",
+    "extend_tiers": [
+      {
+        "tier": "Bronze",
+        "tasks": [
+          "Use a loop to draw one snowflake with 6 arms."
+        ]
+      },
+      {
+        "tier": "Silver",
+        "tasks": [
+          "Make a snowflake(size) function.",
+          "Draw a snowstorm of 10 snowflakes in random places and sizes."
+        ]
+      },
+      {
+        "tier": "Gold",
+        "tasks": [
+          "Draw a Koch snowflake using the koch function in the instructions.",
+          "Fill it in white and try different levels."
+        ]
+      }
     ]
-   },
-   {
-    "tier": "Gold",
-    "tasks": [
-     "Add a fourth, smaller triangle at the very top. Which numbers do you need for goto and forward?"
+  },
+  {
+    "slug": "christmas-reindeer-race",
+    "title": "Christmas: Reindeer Race",
+    "kind": "extend",
+    "level": "advanced",
+    "summary": "A Christmas remix of Turtle Race. Add the start and finish lines, four reindeer (Rudolph is red!) and the race logic.",
+    "instructions": "This is the Turtle Race with a Christmas twist. The title already displays. Following the comments in order, extend the program to:\n1. Draw a start line (x = -200) and a finish line (x = 200).\n2. Add 4 reindeer turtles. Make Rudolph red and the others brown, lined up at the start line.\n3. Write a loop where, each time through, every reindeer moves forward a random number of steps between 1 and 8.\n4. Add an if statement that checks whether a reindeer has reached the finish line. If so, write who won and stop the race.\n\nTip: a reindeer's x position is reindeer.xcor()",
+    "starter_code": "#Python Reindeer Race\nimport turtle\nimport random\n\n#this code sets a snowy background & writes the title\nmyPen = turtle.Turtle()\nturtle.Screen().bgcolor(\"white\")\nmyPen.hideturtle()\nmyPen.speed(10)\nmyPen.penup()\nmyPen.goto(0, 160)\nmyPen.color(\"red\")\nmyPen.write(\"Reindeer Race!\", align='center', font=(\"Arial\", 24, \"bold\"))\n\n#insert the code to draw the start line below (x = -200)\n\n\n\n\n#insert the code to draw the finish line below (x = 200)\n\n\n\n\n#insert the code to add 4 reindeer below\n#Use .shape(\"turtle\") and .color(\"saddle brown\"). Rudolph is red!\n#Line them up at the start line, one above the other.\n\n\n\n\n\n\n\n#Let's start the race! Insert a loop so that each time it runs,\n#every reindeer moves forward a random number of steps between 1 and 8\n\n\n\n  #insert an if statement below so that when a reindeer reaches the finish line\n  #it is declared the winner and the race stops\n",
+    "target_image": "xmas-race-target.png",
+    "category": "christmas-turtle",
+    "extend_tiers": [
+      {
+        "tier": "Bronze",
+        "tasks": [
+          "Draw the lines and add the 4 reindeer.",
+          "Make the race run and stop when one reindeer wins."
+        ]
+      },
+      {
+        "tier": "Silver",
+        "tasks": [
+          "Write the winner's name on the screen with turtle.write.",
+          "Ask the user to guess the winner with input() before the race, and tell them if they were right."
+        ]
+      },
+      {
+        "tier": "Gold",
+        "tasks": [
+          "Put the reindeer in a list and use a for loop to move them all, so you could add 9 reindeer easily."
+        ]
+      }
     ]
-   }
-  ]
- },
- {
-  "slug": "christmas-star-baubles",
-  "title": "Christmas: Star and Baubles",
-  "kind": "extend",
-  "level": "intermediate",
-  "summary": "Use a for loop to put a 5-pointed gold star on the tree, then use random to hang baubles all over it.",
-  "instructions": "The tree is already drawn for you. Follow the steps in the comments.\n\nStep 1: Finish the loop for the gold star. A 5-pointed star repeats forward and turn 5 times, turning 144 degrees each time.\nStep 2: One bauble is done for you. Copy it to add 4 more in different places and colours.\nStep 3: Finish the loop that adds 15 random baubles. Choose a y range that keeps them on the tree, and pick a random colour from the list.\n\nCommands you need:\nimport random  ·  load the random commands\nfor i in range(5):  ·  repeat the indented code 5 times\nturtle.right(144)  ·  turn right 144 degrees\nturtle.dot(20, \"red\")  ·  draw a filled circle, size 20\nrandom.randint(-60, 60)  ·  a random whole number from -60 to 60\nrandom.choice(colours)  ·  pick a random item from the list\n\nTip: if a bauble lands off the tree, make your x or y range smaller.",
-  "starter_code": "'''Christmas: Star and Baubles\nThe tree is already drawn for you.\nAdd a gold star on top, then decorate the tree with baubles.\nLook at the target picture on the activity page.'''\n\nimport turtle\nimport random\n\nturtle.speed(0)\nturtle.hideturtle()\n\n# ---------- The tree (done for you) ----------\n# ---------- Bottom triangle ----------\nturtle.penup()\nturtle.goto(-120, -100)\nturtle.setheading(0)\nturtle.pendown()\nturtle.fillcolor(\"dark green\")\nturtle.begin_fill()\nfor i in range(3):\n    turtle.forward(240)\n    turtle.left(120)\nturtle.end_fill()\n\n# ---------- Middle triangle ----------\nturtle.penup()\nturtle.goto(-95, -10)\nturtle.setheading(0)\nturtle.pendown()\nturtle.fillcolor(\"green\")\nturtle.begin_fill()\nfor i in range(3):\n    turtle.forward(190)\n    turtle.left(120)\nturtle.end_fill()\n\n# ---------- Top triangle ----------\nturtle.penup()\nturtle.goto(-70, 70)\nturtle.setheading(0)\nturtle.pendown()\nturtle.fillcolor(\"forest green\")\nturtle.begin_fill()\nfor i in range(3):\n    turtle.forward(140)\n    turtle.left(120)\nturtle.end_fill()\n\n# ---------- Trunk ----------\nturtle.penup()\nturtle.goto(-20, -100)\nturtle.setheading(0)\nturtle.pendown()\nturtle.fillcolor(\"saddle brown\")\nturtle.begin_fill()\nfor i in range(4):\n    turtle.forward(40)\n    turtle.right(90)\nturtle.end_fill()\n\n# ---------- STEP 1: gold star on top ----------\n# A 5-pointed star is a loop: repeat 5 times -> forward(60), right(144)\n# Finish the loop below. (Remember the 12-pointed star? Same idea, different numbers.)\nturtle.penup()\nturtle.goto(-30, 215)\nturtle.setheading(0)\nturtle.pendown()\nturtle.pencolor(\"gold\")\nturtle.fillcolor(\"gold\")\nturtle.begin_fill()\nfor i in range(2):          # change this: how many points does the star need?\n    turtle.forward(60)\n    turtle.right(90)        # change this: how many degrees?\nturtle.end_fill()\nturtle.pencolor(\"black\")\n\n# ---------- STEP 2: baubles ----------\n# One bauble is done for you. turtle.dot(size, colour) draws a filled circle.\nturtle.penup()\nturtle.goto(-40, -40)\nturtle.dot(20, \"red\")\n\n# Copy the 2 lines above to add 4 more baubles in different places and colours.\n\n\n# ---------- STEP 3: random baubles with a loop ----------\n# This loop adds 15 baubles in random places, but some land OFF the tree\n# and they are all red. Fix the y range, then use random.choice(colours).\ncolours = [\"red\", \"gold\", \"blue\", \"purple\", \"silver\", \"orange\"]\nfor i in range(15):\n    x = random.randint(-60, 60)\n    y = random.randint(-200, 200)    # change this range so baubles stay on the tree\n    turtle.goto(x, y)\n    turtle.dot(15, \"red\")            # change \"red\" to a random colour from the list\n\nturtle.done()\n",
-  "target_image": "xmas-baubles-target.png",
-  "category": "christmas-turtle",
-  "extend_tiers": [
-   {
-    "tier": "Bronze",
-    "tasks": [
-     "Finish the star loop so a gold star sits on top of the tree.",
-     "Add 4 more baubles by copying the first one."
+  },
+  {
+    "slug": "quiz-debug",
+    "title": "Debug the Quiz Program",
+    "kind": "debug",
+    "level": "beginner",
+    "summary": "A two-question quiz has a couple of mistakes stopping it from running at all.",
+    "instructions": "This quiz program won't run yet — it has two separate mistakes in it. Open it in Thonny and press Run. Python will stop at the first problem it finds and print an error message with a line number — read that message carefully, it tells you what kind of mistake it is. Fix that one issue, run again, and you'll likely hit a second error further down. Keep fixing and re-running until both quiz questions work correctly.",
+    "starter_code": "# A simple quiz program\nprint(\"Welcome to the quiz!\")\n\nanswer1 = input(\"What does CPU stand for? \")\nif answer1 == \"Central Processing Unit\"\n    print(\"Correct!\")\nelse:\n    print(\"Wrong! The answer is Central Processing Unit.\")\n\nanswer2 = input(\"How many bits are in a byte? \")\nif answer2 = \"8\":\n    print(\"Correct!\")\nelse:\n    print(\"Wrong! The answer is 8.\")  # Quiz ends here\n",
+    "category": "debug",
+    "extend_tiers": [
+      {
+        "tier": "Bronze",
+        "tasks": [
+          "Add a third question to the quiz. Choose your own topic.",
+          "Run the program and check all three answers work correctly.",
+          "Print a message at the end: \"Thank you for playing!\""
+        ]
+      },
+      {
+        "tier": "Silver",
+        "tasks": [
+          "Add a score counter. Start at 0.",
+          "Each correct answer adds 1 to the score.",
+          "Print at the end: \"You scored X out of 3.\"",
+          "Hint: use score += 1 for each correct answer."
+        ]
+      },
+      {
+        "tier": "Gold",
+        "tasks": [
+          "Make answers case-insensitive (try .lower()).",
+          "Add input validation — if user types nothing, ask again.",
+          "Add a 4th question where the answer is a number. Handle int() safely.",
+          "⭐ Print 'Perfect score!' only if they got all 4 correct."
+        ]
+      }
     ]
-   },
-   {
-    "tier": "Silver",
-    "tasks": [
-     "Finish the random bauble loop.",
-     "Add 2 new colours to the colours list."
+  },
+  {
+    "slug": "times-tables",
+    "title": "Times Table Generator",
+    "kind": "debug",
+    "level": "beginner",
+    "category": "debug",
+    "summary": "A times table prints, but it's missing one row it should have.",
+    "instructions": "Run the program and choose a number. It prints a times table for that number — but compare it to the real times table (check on paper or in your head for a number you know well, like 5). One row is missing from the end. Look at the range() the loop uses and work out why it stops one row early, then fix it.",
+    "starter_code": "# Prints the times table for a chosen number\nnumber = int(input(\"Which times table would you like? \"))\n\nfor i in range(1, 10):\n    print(number, \"x\", i, \"=\", number * i)\n",
+    "extend_ideas": [
+      "Let the user also choose how many rows to print (e.g. up to 20), instead of it always stopping at a fixed number.",
+      "Line the output up neatly in columns, e.g. using f-strings with fixed widths, so the equals signs all line up."
     ]
-   },
-   {
-    "tier": "Gold",
-    "tasks": [
-     "Make the bauble size random too.",
-     "Baubles near the top of the tree should be closer together. Can you make the x range get smaller as y gets bigger? (Hint: the tree gets about 1 step narrower for every 2 steps up.)"
+  },
+  {
+    "slug": "password-checker",
+    "title": "Password Strength Checker",
+    "kind": "debug",
+    "level": "intermediate",
+    "category": "debug",
+    "summary": "A password checker calls short passwords \"strong\" when it shouldn't.",
+    "instructions": "This program should only call a password \"Strong\" if it is at least 8 characters long AND contains at least one digit — both conditions need to be true. Run it and test it with a few different passwords: something short with a number in it (like \"cat1\"), something long with no number, and something that meets both rules. You should be able to find an input that gets called \"Strong\" when it clearly shouldn't be. Look closely at the condition in the if statement to find the mistake.",
+    "starter_code": "# Checks if a password is strong enough (needs 8+ characters and at least one digit)\npassword = input(\"Enter a new password: \")\nhas_digit = False\n\nfor character in password:\n    if character.isdigit():\n        has_digit = True\n\nif len(password) >= 8 or has_digit:\n    print(\"Strong password!\")\nelse:\n    print(\"Weak password - make it at least 8 characters long and include a number.\")\n",
+    "extend_ideas": [
+      "Also require at least one uppercase letter before a password counts as strong.",
+      "Instead of just Strong/Weak, give the password a score out of 3 based on how many of the criteria (length, digit, uppercase) it actually meets."
     ]
-   }
-  ]
- },
- {
-  "slug": "christmas-card",
-  "title": "Christmas: Turtle Christmas Card",
-  "kind": "extend",
-  "level": "advanced",
-  "summary": "Turn your decorated tree into a Christmas card with a night sky, falling snow, snowy ground and a greeting.",
-  "instructions": "Your tree, star and baubles are drawn for you. Follow the steps in the comments to turn it into a Christmas card.\n\nStep 1: Change the background to a night sky.\nStep 2: Use a loop and random to draw 150 snowflakes (white dots) in random places.\nStep 3: Draw a white filled rectangle along the bottom for snow on the ground.\nStep 4: Write a greeting with turtle.write.\n\nCommands you need:\nturtle.bgcolor(\"midnight blue\")  ·  change the background colour\nrandom.randint(-250, 250)  ·  a random whole number\nturtle.dot(5, \"white\")  ·  draw a snowflake\nturtle.begin_fill() … turtle.end_fill()  ·  colour in a shape\nturtle.write(\"Merry Christmas!\", align=\"center\", font=(\"Arial\", 28, \"bold\"))  ·  write text\n\nTip: things drawn later go ON TOP. If the snow covers your tree, move your snow code above the tree code.\n\nWhen it's finished, take a screenshot of your card for your portfolio.",
-  "starter_code": "'''Christmas: Turtle Christmas Card\nYour decorated tree is drawn for you.\nTurn it into a Christmas card: night sky, falling snow, snowy ground and a greeting.\nLook at the target picture on the activity page.'''\n\nimport turtle\nimport random\n\nturtle.speed(0)\nturtle.hideturtle()\n\nturtle.setup(520, 520)\n\n# ---------- The tree, star and baubles (done for you) ----------\n# ---------- Bottom triangle ----------\nturtle.penup()\nturtle.goto(-120, -100)\nturtle.setheading(0)\nturtle.pendown()\nturtle.fillcolor(\"dark green\")\nturtle.begin_fill()\nfor i in range(3):\n    turtle.forward(240)\n    turtle.left(120)\nturtle.end_fill()\n\n# ---------- Middle triangle ----------\nturtle.penup()\nturtle.goto(-95, -10)\nturtle.setheading(0)\nturtle.pendown()\nturtle.fillcolor(\"green\")\nturtle.begin_fill()\nfor i in range(3):\n    turtle.forward(190)\n    turtle.left(120)\nturtle.end_fill()\n\n# ---------- Top triangle ----------\nturtle.penup()\nturtle.goto(-70, 70)\nturtle.setheading(0)\nturtle.pendown()\nturtle.fillcolor(\"forest green\")\nturtle.begin_fill()\nfor i in range(3):\n    turtle.forward(140)\n    turtle.left(120)\nturtle.end_fill()\n\n# ---------- Trunk ----------\nturtle.penup()\nturtle.goto(-20, -100)\nturtle.setheading(0)\nturtle.pendown()\nturtle.fillcolor(\"saddle brown\")\nturtle.begin_fill()\nfor i in range(4):\n    turtle.forward(40)\n    turtle.right(90)\nturtle.end_fill()\n# ---------- STEP 1: gold star on top ----------\n# A 5-pointed star is a loop: repeat 5 times -> forward(60), right(144)\nturtle.penup()\nturtle.goto(-30, 215)\nturtle.setheading(0)\nturtle.pendown()\nturtle.pencolor(\"gold\")\nturtle.fillcolor(\"gold\")\nturtle.begin_fill()\nfor i in range(5):\n    turtle.forward(60)\n    turtle.right(144)\nturtle.end_fill()\nturtle.pencolor(\"black\")\n# ---------- STEP 2 and 3: baubles ----------\ncolours = [\"red\", \"gold\", \"blue\", \"purple\", \"silver\", \"orange\"]\nturtle.penup()\nfor i in range(15):\n    x = random.randint(-60, 60)\n    y = random.randint(-80, 120)\n    turtle.goto(x, y)\n    turtle.dot(15, random.choice(colours))\n\n# ---------- STEP 1: night sky ----------\n# Change the background colour. Try \"midnight blue\" or \"dark slate blue\".\n# turtle.bgcolor(\"   \")\n\n\n# ---------- STEP 2: falling snow ----------\n# Write a loop that draws 150 white dots in random places.\n# x can be from -250 to 250, y can be from -250 to 250.\n# Use turtle.penup(), turtle.goto(x, y) and turtle.dot(size, \"white\")\n# Make the size random too: random.randint(3, 8)\n\n\n# ---------- STEP 3: snow on the ground ----------\n# Draw a white filled rectangle along the bottom of the window.\n# Start at (-250, -160), width 500, height 90.\n\n\n# ---------- STEP 4: your greeting ----------\n# turtle.write writes text on the screen. Move to (0, -230) first.\n# turtle.pencolor(\"red\")\n# turtle.write(\"Merry Christmas!\", align=\"center\", font=(\"Arial\", 28, \"bold\"))\n\nturtle.done()\n",
-  "target_image": "xmas-card-target.png",
-  "category": "christmas-turtle",
-  "extend_tiers": [
-   {
-    "tier": "Bronze",
-    "tasks": [
-     "Complete steps 1 to 4 so your card looks like the target."
+  },
+  {
+    "slug": "shopping-list-total",
+    "title": "Shopping List Total",
+    "kind": "debug",
+    "level": "beginner",
+    "category": "debug",
+    "summary": "A shopping list total and average come out wrong — the loop isn't adding things up correctly.",
+    "instructions": "This program should add up all 5 prices in the list to get a total, then divide by 5 to get the average. Run it and work out the total yourself by hand (or on a calculator) to check it — the program's answer will be wrong. Look at what happens inside the for loop each time it runs, and think about the difference between replacing a value and adding to it.",
+    "starter_code": "# Calculates the total and average price of items in a shopping list\nprices = [2.50, 4.00, 1.20, 6.75, 3.30]\n\ntotal = 0\nfor price in prices:\n    total = price\n\naverage = total / len(prices)\n\nprint(\"Total spent: £\" + str(total))\nprint(\"Average price: £\" + str(average))\n",
+    "extend_ideas": [
+      "Print out the most expensive item in the list, using max().",
+      "Ask the user to enter one more price with input(), add it to the list, and include it in the total and average."
     ]
-   },
-   {
-    "tier": "Silver",
-    "tasks": [
-     "Add your name under the greeting in a smaller font.",
-     "Add a moon: a big pale yellow dot in the sky."
+  },
+  {
+    "slug": "number-guessing-game",
+    "title": "Number Guessing Game",
+    "kind": "debug",
+    "level": "intermediate",
+    "category": "debug",
+    "summary": "A guessing game's hints are unreliable — it sometimes tells you \"too low\" when your guess was too high.",
+    "instructions": "Run the program a few times and pay close attention to the hints. Try guessing well below the secret number, then well above it, and watch what happens each time. You should notice the hints aren't behaving sensibly — guessing too low gives you two hints at once, and guessing too high gives you no hint at all. There are two if statements checking the guess against the secret number — look closely at the comparison operators (< and >) used in each one.",
+    "starter_code": "import random\n\nsecret_number = random.randint(1, 50)\nguess = 0\n\nwhile guess != secret_number:\n    guess = int(input(\"Guess a number between 1 and 50: \"))\n    if guess < secret_number:\n        print(\"Too low!\")\n    if guess < secret_number:\n        print(\"Too high!\")\n\nprint(\"Well done, you guessed it!\")\n",
+    "extend_ideas": [
+      "Add a counter that keeps track of how many guesses the player took, and print it once they win.",
+      "Limit the player to a maximum of 6 guesses — if they run out, print \"Game over!\" and reveal the correct number."
     ]
-   },
-   {
-    "tier": "Gold",
-    "tasks": [
-     "Add a second, smaller tree. Can you use variables for the x and y position so you only change two numbers to move it?"
+  },
+  {
+    "slug": "palindrome-checker",
+    "title": "Palindrome Checker",
+    "kind": "debug",
+    "level": "beginner",
+    "category": "debug",
+    "summary": "A palindrome checker says every word is a palindrome, even ones that clearly aren't.",
+    "instructions": "A palindrome is a word that reads the same forwards and backwards (like \"level\" or \"madam\"). Run this program with an obvious non-palindrome, like \"python\" — it will still claim it's a palindrome, which is wrong. The bug is in how the word is reversed: look up how Python's string slicing works with a step value of -1 versus a step value of 1, and fix the line that's supposed to reverse the word.",
+    "starter_code": "# Checks whether a word is a palindrome (reads the same forwards and backwards)\nword = input(\"Enter a word: \")\nreversed_word = word[::1]\n\nif word == reversed_word:\n    print(word, \"is a palindrome!\")\nelse:\n    print(word, \"is not a palindrome.\")\n",
+    "extend_ideas": [
+      "Make the check ignore uppercase/lowercase differences, so \"Level\" and \"level\" both count as palindromes.",
+      "Put the check in a loop so the user can keep entering words, stopping only when they type \"quit\"."
     ]
-   }
-  ]
- },
- {
-  "slug": "christmas-snowflakes",
-  "title": "Christmas: Snowflake Factory",
-  "kind": "extend",
-  "level": "advanced",
-  "summary": "Use a function and a loop to draw a 6-armed snowflake, then a whole snowstorm. Gold: a Koch snowflake using recursion.",
-  "instructions": "The function arm(size) draws ONE arm of a snowflake and comes back to the middle.\n\nStep 1: The code only draws 2 arms. Change it into a for loop that calls arm(100) 6 times, turning 60 degrees each time (360 ÷ 6 = 60).\nStep 2: Make your own function called snowflake(size) that draws all 6 arms. Then use a loop to draw 10 snowflakes in random places with random sizes.\n\nCommands you need:\ndef snowflake(size):  ·  make your own function\nsnowflake(50)  ·  call your function\nturtle.penup(), turtle.goto(x, y), turtle.pendown()  ·  move without drawing\nrandom.randint(20, 60)  ·  a random size\n\nGold challenge: the Koch snowflake. This shape is made of a line that is split into 4 smaller lines, and each of those is split again, and again. A function that calls itself is called recursion.\n\ndef koch(length, level):\n    if level == 0:\n        turtle.forward(length)\n    else:\n        koch(length / 3, level - 1)\n        turtle.left(60)\n        koch(length / 3, level - 1)\n        turtle.right(120)\n        koch(length / 3, level - 1)\n        turtle.left(60)\n        koch(length / 3, level - 1)\n\nCall koch(300, 3) three times, turning right 120 degrees after each one. What happens when you change the level to 0, 1, 2 or 4?",
-  "starter_code": "'''Christmas: Snowflake Factory\nA function draws ONE arm of a snowflake.\nCall it in a loop to make a whole snowflake, then make a snowstorm!'''\n\nimport turtle\nimport random\n\nturtle.speed(0)\nturtle.hideturtle()\nturtle.bgcolor(\"light sky blue\")\nturtle.pencolor(\"white\")\nturtle.pensize(4)\n\n\ndef arm(size):\n    # draws one arm of a snowflake, then comes back to the middle\n    turtle.forward(size)\n    # the little V at the end of the arm\n    turtle.left(45)\n    turtle.forward(size / 3)\n    turtle.backward(size / 3)\n    turtle.right(90)\n    turtle.forward(size / 3)\n    turtle.backward(size / 3)\n    turtle.left(45)\n    turtle.backward(size)\n\n\n# ---------- STEP 1: one snowflake ----------\n# This only draws 2 arms. A snowflake has 6 arms.\n# Change it to a loop that calls arm() 6 times and turns 360 / 6 = 60 degrees each time.\narm(100)\nturtle.right(60)\narm(100)\n\n\n# ---------- STEP 2: a snowstorm ----------\n# Make your own function called snowflake(size) that draws all 6 arms.\n# Then use a loop to draw 10 snowflakes in random places with random sizes.\n# Remember turtle.penup(), turtle.goto(x, y), turtle.pendown()\n\n\nturtle.done()\n",
-  "target_image": "xmas-snowflake-target.png",
-  "category": "christmas-turtle",
-  "extend_tiers": [
-   {
-    "tier": "Bronze",
-    "tasks": [
-     "Use a loop to draw one snowflake with 6 arms."
+  },
+  {
+    "slug": "christmas-advent-calendar",
+    "title": "Christmas: Advent Calendar Countdown",
+    "kind": "debug",
+    "level": "beginner",
+    "category": "christmas-debug",
+    "summary": "The advent calendar should open 24 doors and then say Merry Christmas once, but it stops early and repeats itself.",
+    "instructions": "This program should print one line for each day of advent, from Day 1 to Day 24, showing the treat behind each door. After the very last door it should print \"Merry Christmas!\" once.\n\nRun it and read the output carefully. Count the days. How many doors open? How many times does \"Merry Christmas!\" appear?\n\nThere are TWO bugs. Hint: check what range() really counts up to, and check which lines are inside the for loop.",
+    "starter_code": "# Advent calendar: open a door for every day from 1 to 24,\n# then print a Christmas message ONCE at the end.\ntreats = [\"chocolate\", \"candy cane\", \"gingerbread man\", \"satsuma\"]\n\nfor day in range(1, 24):\n    treat = treats[day % 4]\n    print(\"Day\", day, \"- open the door to find a\", treat)\n    print(\"Merry Christmas!\")\n",
+    "extend_ideas": [
+      "Ask the user what today's date is in December (1 to 24) and only open the doors up to that day.",
+      "Add input validation: keep asking until the user types a number from 1 to 24.",
+      "Print how many days are left until Christmas Day (25 December)."
     ]
-   },
-   {
-    "tier": "Silver",
-    "tasks": [
-     "Make a snowflake(size) function.",
-     "Draw a snowstorm of 10 snowflakes in random places and sizes."
+  },
+  {
+    "slug": "christmas-naughty-or-nice",
+    "title": "Christmas: Naughty or Nice Checker",
+    "kind": "debug",
+    "level": "beginner",
+    "category": "christmas-debug",
+    "summary": "Santa's checker should put scores of 50 or more on the Nice list, but it crashes, and the boundary is wrong too.",
+    "instructions": "Santa gives every child a behaviour score out of 100. A score of 50 or more puts them on the NICE list. Anything below 50 is NAUGHTY.\n\nRun the program and type a name and a score. It crashes! Read the error message at the bottom of the Shell: what type of error is it, and which line?\n\nOnce it runs, test it properly with boundary data. Try 49, 50 and 51. Does 50 give the right answer?\n\nThere are TWO bugs to find.",
+    "starter_code": "# Santa's Naughty or Nice checker\n# A behaviour score of 50 or more (out of 100) means NICE.\nname = input(\"Child's name: \")\nscore = input(\"Behaviour score out of 100: \")\n\nif score > 50:\n    print(name, \"is on the NICE list!\")\nelse:\n    print(name, \"is on the NAUGHTY list!\")\n",
+    "extend_ideas": [
+      "Validate the score: keep asking until it is between 0 and 100.",
+      "Add a third band: 80 or more is \"VERY NICE - extra presents!\". Think about the order of your if / elif / else.",
+      "Check a whole class: use a loop to enter 5 children, then print how many are on each list."
     ]
-   },
-   {
-    "tier": "Gold",
-    "tasks": [
-     "Draw a Koch snowflake using the koch function in the instructions.",
-     "Fill it in white and try different levels."
+  },
+  {
+    "slug": "christmas-secret-santa",
+    "title": "Christmas: Secret Santa Picker",
+    "kind": "debug",
+    "level": "intermediate",
+    "category": "christmas-debug",
+    "summary": "The Secret Santa picker leaves someone out, and sometimes people have to buy a present for themselves.",
+    "instructions": "This program shuffles a list of names to make Secret Santa pairs. Every person in the list should buy ONE present for someone else, and nobody should ever get themselves.\n\nRun the program at least 5 times (the shuffle is random, so the result changes). Count how many people are buying a present each time. Do you ever see someone buying a present for themselves?\n\nThere are TWO problems. One is a mistake in the loop. The other is something the program never checks. Hint for the second one: you could keep shuffling until nobody has their own name.",
+    "starter_code": "# Secret Santa picker\nimport random\n\nnames = [\"Aiko\", \"Ben\", \"Chloe\", \"Dev\", \"Ella\", \"Finn\"]\nreceivers = names.copy()\nrandom.shuffle(receivers)\n\nfor i in range(len(names) - 1):\n    print(names[i], \"buys a present for\", receivers[i])\n",
+    "extend_ideas": [
+      "Let the user type in the names (ask how many people first) instead of using a fixed list.",
+      "Write each pair to a text file called secret_santa.txt so the teacher can keep a copy.",
+      "Make sure no two people swap with each other (Aiko buys for Ben AND Ben buys for Aiko). Hint: one neat way is to shuffle once, then each person buys for the NEXT person in the shuffled list."
     ]
-   }
-  ]
- },
- {
-  "slug": "christmas-reindeer-race",
-  "title": "Christmas: Reindeer Race",
-  "kind": "extend",
-  "level": "advanced",
-  "summary": "A Christmas remix of Turtle Race. Add the start and finish lines, four reindeer (Rudolph is red!) and the race logic.",
-  "instructions": "This is the Turtle Race with a Christmas twist. The title already displays. Following the comments in order, extend the program to:\n1. Draw a start line (x = -200) and a finish line (x = 200).\n2. Add 4 reindeer turtles. Make Rudolph red and the others brown, lined up at the start line.\n3. Write a loop where, each time through, every reindeer moves forward a random number of steps between 1 and 8.\n4. Add an if statement that checks whether a reindeer has reached the finish line. If so, write who won and stop the race.\n\nTip: a reindeer's x position is reindeer.xcor()",
-  "starter_code": "#Python Reindeer Race\nimport turtle\nimport random\n\n#this code sets a snowy background & writes the title\nmyPen = turtle.Turtle()\nturtle.Screen().bgcolor(\"white\")\nmyPen.hideturtle()\nmyPen.speed(10)\nmyPen.penup()\nmyPen.goto(0, 160)\nmyPen.color(\"red\")\nmyPen.write(\"Reindeer Race!\", align='center', font=(\"Arial\", 24, \"bold\"))\n\n#insert the code to draw the start line below (x = -200)\n\n\n\n\n#insert the code to draw the finish line below (x = 200)\n\n\n\n\n#insert the code to add 4 reindeer below\n#Use .shape(\"turtle\") and .color(\"saddle brown\"). Rudolph is red!\n#Line them up at the start line, one above the other.\n\n\n\n\n\n\n\n#Let's start the race! Insert a loop so that each time it runs,\n#every reindeer moves forward a random number of steps between 1 and 8\n\n\n\n  #insert an if statement below so that when a reindeer reaches the finish line\n  #it is declared the winner and the race stops\n",
-  "target_image": "xmas-race-target.png",
-  "category": "christmas-turtle",
-  "extend_tiers": [
-   {
-    "tier": "Bronze",
-    "tasks": [
-     "Draw the lines and add the 4 reindeer.",
-     "Make the race run and stop when one reindeer wins."
+  },
+  {
+    "slug": "christmas-present-queue",
+    "title": "Christmas: Present Wrapping Queue",
+    "kind": "debug",
+    "level": "intermediate",
+    "category": "christmas-debug",
+    "summary": "A linear search for a child's present only ever finds the first name, and gives up far too early.",
+    "instructions": "The elves have a queue of presents waiting to be wrapped. This program should search the queue (a linear search) and say where a child's present is, or say once that it isn't there.\n\nTest it with these names: Mia, Ava, Isla, mia and Tom. Which ones work? What does the program print for the ones that don't?\n\nThere are TWO bugs. Hint: read the else part very carefully. When does it run, and what does break do? Then think about upper and lower case letters.",
+    "starter_code": "# Elves search the wrapping queue for a child's present (linear search)\nqueue = [\"Mia\", \"Oliver\", \"Noah\", \"Ava\", \"Leo\", \"Isla\"]\n\nname = input(\"Which child's present are you looking for? \")\nfound = False\n\nfor position in range(len(queue)):\n    if queue[position] == name:\n        print(name, \"is at position\", position + 1, \"in the queue\")\n        found = True\n    else:\n        print(name, \"is not in the queue\")\n        break\n",
+    "extend_ideas": [
+      "Count how many comparisons the search makes and print it. What is the worst case for 6 names?",
+      "Add a menu so the elves can add a name to the end of the queue (append) or wrap the next present (remove the first name with pop(0)).",
+      "Sort the queue and write a binary search instead. How many comparisons does it need now?"
     ]
-   },
-   {
-    "tier": "Silver",
-    "tasks": [
-     "Write the winner's name on the screen with turtle.write.",
-     "Ask the user to guess the winner with input() before the race, and tell them if they were right."
+  },
+  {
+    "slug": "christmas-sleigh-sorter",
+    "title": "Christmas: Sleigh Weight Sorter",
+    "kind": "debug",
+    "level": "advanced",
+    "category": "christmas-debug",
+    "summary": "A bubble sort should put the presents in order of weight, but numbers vanish and the list never ends up sorted.",
+    "instructions": "Before loading the sleigh, the elves sort the presents from lightest to heaviest using a bubble sort. The output should be: [1, 3, 7, 9, 12, 18, 25]\n\nRun the program. Compare the \"Before\" and \"After\" lists. Have any weights disappeared or been copied?\n\nThere are TWO bugs. Fix the first one, then run it again: the second bug only shows up once the first one is fixed.\n\nHint 1: look at how the two values are swapped. What is in weights[j] after the first line of the swap runs?\nHint 2: which pair of items does the inner loop never compare?",
+    "starter_code": "# Sort the present weights (kg) from lightest to heaviest with a bubble sort\nweights = [12, 3, 25, 7, 18, 9, 1]\nprint(\"Before:\", weights)\n\nn = len(weights)\nfor i in range(n - 1):\n    for j in range(n - 2):\n        if weights[j] > weights[j + 1]:\n            weights[j] = weights[j + 1]\n            weights[j + 1] = weights[j]\n\nprint(\"After: \", weights)\nprint(\"Heaviest present:\", weights[-1], \"kg\")\n",
+    "extend_ideas": [
+      "Sort from heaviest to lightest instead, so the heaviest presents go in the bottom of the sleigh.",
+      "Add a swapped flag so the sort stops early if a whole pass makes no swaps. Print how many passes it needed.",
+      "Keep a second list of children's names and swap it at the same time, so each name stays with its present."
     ]
-   },
-   {
-    "tier": "Gold",
-    "tasks": [
-     "Put the reindeer in a list and use a for loop to move them all, so you could add 9 reindeer easily."
+  },
+  {
+    "slug": "first-steps",
+    "title": "First Steps in Python",
+    "kind": "extend",
+    "level": "beginner",
+    "category": "turtle-intro",
+    "summary": "Your first turtle program draws a staircase. Run it, then change it.",
+    "instructions": "Copy the code into Thonny and press Run (F5). The turtle draws a blue staircase. Now explore: change the numbers and the colour, and run it again each time. Then make something simple of your own: your first initial, a zigzag or a bigger staircase. If you get an error, check the spelling, the brackets and the capital letters.",
+    "starter_code": "# My first turtle program\nimport turtle\n\nt = turtle.Turtle()     # make a turtle called t\nt.shape(\"turtle\")\nt.pensize(3)\n\n# Draw a staircase\nt.color(\"blue\")\nt.forward(50)\nt.left(90)\nt.forward(50)\nt.right(90)\nt.forward(50)\nt.left(90)\nt.forward(50)\nt.right(90)\nt.forward(50)\n\nturtle.done()\n",
+    "extend_tiers": [
+      {
+        "tier": "Bronze",
+        "tasks": [
+          "Change the colour and the pensize.",
+          "Make the staircase 2 steps longer."
+        ]
+      },
+      {
+        "tier": "Silver",
+        "tasks": [
+          "Draw the first letter of your name."
+        ]
+      },
+      {
+        "tier": "Gold",
+        "tasks": [
+          "Use t.penup() and t.pendown() to draw two separate shapes."
+        ]
+      }
     ]
-   }
-  ]
- },
- {
-  "slug": "quiz-debug",
-  "title": "Debug the Quiz Program",
-  "kind": "debug",
-  "level": "beginner",
-  "summary": "A two-question quiz has a couple of mistakes stopping it from running at all.",
-  "instructions": "This quiz program won't run yet — it has two separate mistakes in it. Open it in Thonny and press Run. Python will stop at the first problem it finds and print an error message with a line number — read that message carefully, it tells you what kind of mistake it is. Fix that one issue, run again, and you'll likely hit a second error further down. Keep fixing and re-running until both quiz questions work correctly.",
-  "starter_code": "# A simple quiz program\nprint(\"Welcome to the quiz!\")\n\nanswer1 = input(\"What does CPU stand for? \")\nif answer1 == \"Central Processing Unit\"\n    print(\"Correct!\")\nelse:\n    print(\"Wrong! The answer is Central Processing Unit.\")\n\nanswer2 = input(\"How many bits are in a byte? \")\nif answer2 = \"8\":\n    print(\"Correct!\")\nelse:\n    print(\"Wrong! The answer is 8.\")  # Quiz ends here\n",
-  "category": "debug",
-  "extend_tiers": [
-   {
-    "tier": "Bronze",
-    "tasks": [
-     "Add a third question to the quiz. Choose your own topic.",
-     "Run the program and check all three answers work correctly.",
-     "Print a message at the end: \"Thank you for playing!\""
+  },
+  {
+    "slug": "square-loop",
+    "title": "Predict, Test: the Square",
+    "kind": "extend",
+    "level": "beginner",
+    "category": "turtle-intro",
+    "summary": "Two squares: one with 8 lines of code, one with a for loop.",
+    "instructions": "Before you run it, PREDICT: draw on paper what you think the program will make. Then TEST: run it in Thonny. Were you right? The first square uses 8 lines of code. The second square uses a for loop to repeat 2 lines 4 times. The lines inside the loop are indented by 4 spaces.",
+    "starter_code": "# Square: without a loop, then with a loop\nimport turtle\n\nt = turtle.Turtle()\nt.shape(\"turtle\")\nt.pensize(3)\n\n# Square 1: 8 lines of code\nt.color(\"red\")\nt.forward(100)\nt.right(90)\nt.forward(100)\nt.right(90)\nt.forward(100)\nt.right(90)\nt.forward(100)\nt.right(90)\n\n# Move to a new place without drawing\nt.penup()\nt.goto(150, 0)\nt.pendown()\n\n# Square 2: the same square with a for loop\nt.color(\"green\")\nfor i in range(4):\n    t.forward(100)\n    t.right(90)\n\nturtle.done()\n",
+    "extend_tiers": [
+      {
+        "tier": "Bronze",
+        "tasks": [
+          "Change the size of the squares."
+        ]
+      },
+      {
+        "tier": "Silver",
+        "tasks": [
+          "Draw a row of 3 squares using goto()."
+        ]
+      },
+      {
+        "tier": "Gold",
+        "tasks": [
+          "Make a square spiral: make each line 10 longer than the last."
+        ]
+      }
     ]
-   },
-   {
-    "tier": "Silver",
-    "tasks": [
-     "Add a score counter. Start at 0.",
-     "Each correct answer adds 1 to the score.",
-     "Print at the end: \"You scored X out of 3.\"",
-     "Hint: use score += 1 for each correct answer."
+  },
+  {
+    "slug": "shape-investigation",
+    "title": "Shape Investigation",
+    "kind": "extend",
+    "level": "beginner",
+    "category": "turtle-intro",
+    "summary": "One loop draws any regular shape. Change the number of sides and find the rule.",
+    "instructions": "The variable sides stores the number of sides. The angle is worked out with angle = 360 / sides. Change sides to 3, 4, 5, 6 and 8. For each shape: predict, test, then screenshot it. Fill in your table: sides, repeats and angle. What is the rule?",
+    "starter_code": "# Shape investigation: draw regular shapes with a loop\nimport turtle\n\nt = turtle.Turtle()\nt.shape(\"turtle\")\nt.pensize(3)\n\nsides = 5                 # change this number!\nangle = 360 / sides       # the turn angle for any regular shape\n\nt.color(\"purple\", \"lavender\")\nt.begin_fill()\nfor i in range(sides):\n    t.forward(100)\n    t.right(angle)\nt.end_fill()\n\nturtle.done()\n",
+    "extend_tiers": [
+      {
+        "tier": "Bronze",
+        "tasks": [
+          "Draw a triangle, square, hexagon and octagon in different colours."
+        ]
+      },
+      {
+        "tier": "Silver",
+        "tasks": [
+          "Draw a circle: 360 tiny steps of 1."
+        ]
+      },
+      {
+        "tier": "Gold",
+        "tasks": [
+          "Draw a pattern: repeat your shape 12 times, turning 30 degrees each time."
+        ]
+      }
     ]
-   },
-   {
-    "tier": "Gold",
-    "tasks": [
-     "Make answers case-insensitive (try .lower()).",
-     "Add input validation — if user types nothing, ask again.",
-     "Add a 4th question where the answer is a number. Handle int() safely.",
-     "⭐ Print 'Perfect score!' only if they got all 4 correct."
+  },
+  {
+    "slug": "emoji-face",
+    "title": "Emoji Face",
+    "kind": "debug",
+    "level": "beginner",
+    "category": "turtle-intro",
+    "summary": "A smiley face, but one eye is in the wrong place! Fix the bug, then add a mouth.",
+    "instructions": "Run the program. The face and the left eye are fine, but the right eye is in the wrong place. Eyes have the same y coordinate and opposite x coordinates. Fix the numbers in the right eye's goto(). Then add a mouth: t.circle(80, 120) draws part of a circle. Use the target picture to help.",
+    "starter_code": "# Emoji face (STARTER: there is a bug!)\nimport turtle\n\nt = turtle.Turtle()\nt.speed(0)\nt.pensize(3)\n\n# ----- Face: a big yellow circle -----\n# circle() draws from the BOTTOM of the circle, so we start at (0, -150)\nt.penup()\nt.goto(0, -150)\nt.pendown()\nt.color(\"black\", \"gold\")\nt.begin_fill()\nt.circle(150)\nt.end_fill()\n\n# ----- Left eye -----\nt.penup()\nt.goto(-50, 40)\nt.pendown()\nt.color(\"black\", \"black\")\nt.begin_fill()\nt.circle(20)\nt.end_fill()\n\n# ----- Right eye -----\n# BUG: the right eye is in the wrong place. Fix the goto() numbers.\nt.penup()\nt.goto(-50, -100)\nt.pendown()\nt.begin_fill()\nt.circle(20)\nt.end_fill()\n\n# ----- Add a mouth here -----\n\nt.hideturtle()\nturtle.done()\n",
+    "target_image": "emoji-face-target.png",
+    "extend_tiers": [
+      {
+        "tier": "Bronze",
+        "tasks": [
+          "Fix the eye and add a smile."
+        ]
+      },
+      {
+        "tier": "Silver",
+        "tasks": [
+          "Use a loop to draw both eyes.",
+          "Add cheeks or glasses."
+        ]
+      },
+      {
+        "tier": "Gold",
+        "tasks": [
+          "Draw a different emotion: sad, surprised or sleepy.",
+          "Draw 3 faces in a row."
+        ]
+      }
     ]
-   }
-  ]
- },
- {
-  "slug": "times-tables",
-  "title": "Times Table Generator",
-  "kind": "debug",
-  "level": "beginner",
-  "category": "debug",
-  "summary": "A times table prints, but it's missing one row it should have.",
-  "instructions": "Run the program and choose a number. It prints a times table for that number — but compare it to the real times table (check on paper or in your head for a number you know well, like 5). One row is missing from the end. Look at the range() the loop uses and work out why it stops one row early, then fix it.",
-  "starter_code": "# Prints the times table for a chosen number\nnumber = int(input(\"Which times table would you like? \"))\n\nfor i in range(1, 10):\n    print(number, \"x\", i, \"=\", number * i)\n",
-  "extend_ideas": [
-   "Let the user also choose how many rows to print (e.g. up to 20), instead of it always stopping at a fixed number.",
-   "Line the output up neatly in columns, e.g. using f-strings with fixed widths, so the equals signs all line up."
-  ]
- },
- {
-  "slug": "password-checker",
-  "title": "Password Strength Checker",
-  "kind": "debug",
-  "level": "intermediate",
-  "category": "debug",
-  "summary": "A password checker calls short passwords \"strong\" when it shouldn't.",
-  "instructions": "This program should only call a password \"Strong\" if it is at least 8 characters long AND contains at least one digit — both conditions need to be true. Run it and test it with a few different passwords: something short with a number in it (like \"cat1\"), something long with no number, and something that meets both rules. You should be able to find an input that gets called \"Strong\" when it clearly shouldn't be. Look closely at the condition in the if statement to find the mistake.",
-  "starter_code": "# Checks if a password is strong enough (needs 8+ characters and at least one digit)\npassword = input(\"Enter a new password: \")\nhas_digit = False\n\nfor character in password:\n    if character.isdigit():\n        has_digit = True\n\nif len(password) >= 8 or has_digit:\n    print(\"Strong password!\")\nelse:\n    print(\"Weak password - make it at least 8 characters long and include a number.\")\n",
-  "extend_ideas": [
-   "Also require at least one uppercase letter before a password counts as strong.",
-   "Instead of just Strong/Weak, give the password a score out of 3 based on how many of the criteria (length, digit, uppercase) it actually meets."
-  ]
- },
- {
-  "slug": "shopping-list-total",
-  "title": "Shopping List Total",
-  "kind": "debug",
-  "level": "beginner",
-  "category": "debug",
-  "summary": "A shopping list total and average come out wrong — the loop isn't adding things up correctly.",
-  "instructions": "This program should add up all 5 prices in the list to get a total, then divide by 5 to get the average. Run it and work out the total yourself by hand (or on a calculator) to check it — the program's answer will be wrong. Look at what happens inside the for loop each time it runs, and think about the difference between replacing a value and adding to it.",
-  "starter_code": "# Calculates the total and average price of items in a shopping list\nprices = [2.50, 4.00, 1.20, 6.75, 3.30]\n\ntotal = 0\nfor price in prices:\n    total = price\n\naverage = total / len(prices)\n\nprint(\"Total spent: £\" + str(total))\nprint(\"Average price: £\" + str(average))\n",
-  "extend_ideas": [
-   "Print out the most expensive item in the list, using max().",
-   "Ask the user to enter one more price with input(), add it to the list, and include it in the total and average."
-  ]
- },
- {
-  "slug": "number-guessing-game",
-  "title": "Number Guessing Game",
-  "kind": "debug",
-  "level": "intermediate",
-  "category": "debug",
-  "summary": "A guessing game's hints are unreliable — it sometimes tells you \"too low\" when your guess was too high.",
-  "instructions": "Run the program a few times and pay close attention to the hints. Try guessing well below the secret number, then well above it, and watch what happens each time. You should notice the hints aren't behaving sensibly — guessing too low gives you two hints at once, and guessing too high gives you no hint at all. There are two if statements checking the guess against the secret number — look closely at the comparison operators (< and >) used in each one.",
-  "starter_code": "import random\n\nsecret_number = random.randint(1, 50)\nguess = 0\n\nwhile guess != secret_number:\n    guess = int(input(\"Guess a number between 1 and 50: \"))\n    if guess < secret_number:\n        print(\"Too low!\")\n    if guess < secret_number:\n        print(\"Too high!\")\n\nprint(\"Well done, you guessed it!\")\n",
-  "extend_ideas": [
-   "Add a counter that keeps track of how many guesses the player took, and print it once they win.",
-   "Limit the player to a maximum of 6 guesses — if they run out, print \"Game over!\" and reveal the correct number."
-  ]
- },
- {
-  "slug": "palindrome-checker",
-  "title": "Palindrome Checker",
-  "kind": "debug",
-  "level": "beginner",
-  "category": "debug",
-  "summary": "A palindrome checker says every word is a palindrome, even ones that clearly aren't.",
-  "instructions": "A palindrome is a word that reads the same forwards and backwards (like \"level\" or \"madam\"). Run this program with an obvious non-palindrome, like \"python\" — it will still claim it's a palindrome, which is wrong. The bug is in how the word is reversed: look up how Python's string slicing works with a step value of -1 versus a step value of 1, and fix the line that's supposed to reverse the word.",
-  "starter_code": "# Checks whether a word is a palindrome (reads the same forwards and backwards)\nword = input(\"Enter a word: \")\nreversed_word = word[::1]\n\nif word == reversed_word:\n    print(word, \"is a palindrome!\")\nelse:\n    print(word, \"is not a palindrome.\")\n",
-  "extend_ideas": [
-   "Make the check ignore uppercase/lowercase differences, so \"Level\" and \"level\" both count as palindromes.",
-   "Put the check in a loop so the user can keep entering words, stopping only when they type \"quit\"."
-  ]
- },
- {
-  "slug": "christmas-advent-calendar",
-  "title": "Christmas: Advent Calendar Countdown",
-  "kind": "debug",
-  "level": "beginner",
-  "category": "christmas-debug",
-  "summary": "The advent calendar should open 24 doors and then say Merry Christmas once, but it stops early and repeats itself.",
-  "instructions": "This program should print one line for each day of advent, from Day 1 to Day 24, showing the treat behind each door. After the very last door it should print \"Merry Christmas!\" once.\n\nRun it and read the output carefully. Count the days. How many doors open? How many times does \"Merry Christmas!\" appear?\n\nThere are TWO bugs. Hint: check what range() really counts up to, and check which lines are inside the for loop.",
-  "starter_code": "# Advent calendar: open a door for every day from 1 to 24,\n# then print a Christmas message ONCE at the end.\ntreats = [\"chocolate\", \"candy cane\", \"gingerbread man\", \"satsuma\"]\n\nfor day in range(1, 24):\n    treat = treats[day % 4]\n    print(\"Day\", day, \"- open the door to find a\", treat)\n    print(\"Merry Christmas!\")\n",
-  "extend_ideas": [
-   "Ask the user what today's date is in December (1 to 24) and only open the doors up to that day.",
-   "Add input validation: keep asking until the user types a number from 1 to 24.",
-   "Print how many days are left until Christmas Day (25 December)."
-  ]
- },
- {
-  "slug": "christmas-naughty-or-nice",
-  "title": "Christmas: Naughty or Nice Checker",
-  "kind": "debug",
-  "level": "beginner",
-  "category": "christmas-debug",
-  "summary": "Santa's checker should put scores of 50 or more on the Nice list, but it crashes, and the boundary is wrong too.",
-  "instructions": "Santa gives every child a behaviour score out of 100. A score of 50 or more puts them on the NICE list. Anything below 50 is NAUGHTY.\n\nRun the program and type a name and a score. It crashes! Read the error message at the bottom of the Shell: what type of error is it, and which line?\n\nOnce it runs, test it properly with boundary data. Try 49, 50 and 51. Does 50 give the right answer?\n\nThere are TWO bugs to find.",
-  "starter_code": "# Santa's Naughty or Nice checker\n# A behaviour score of 50 or more (out of 100) means NICE.\nname = input(\"Child's name: \")\nscore = input(\"Behaviour score out of 100: \")\n\nif score > 50:\n    print(name, \"is on the NICE list!\")\nelse:\n    print(name, \"is on the NAUGHTY list!\")\n",
-  "extend_ideas": [
-   "Validate the score: keep asking until it is between 0 and 100.",
-   "Add a third band: 80 or more is \"VERY NICE - extra presents!\". Think about the order of your if / elif / else.",
-   "Check a whole class: use a loop to enter 5 children, then print how many are on each list."
-  ]
- },
- {
-  "slug": "christmas-secret-santa",
-  "title": "Christmas: Secret Santa Picker",
-  "kind": "debug",
-  "level": "intermediate",
-  "category": "christmas-debug",
-  "summary": "The Secret Santa picker leaves someone out, and sometimes people have to buy a present for themselves.",
-  "instructions": "This program shuffles a list of names to make Secret Santa pairs. Every person in the list should buy ONE present for someone else, and nobody should ever get themselves.\n\nRun the program at least 5 times (the shuffle is random, so the result changes). Count how many people are buying a present each time. Do you ever see someone buying a present for themselves?\n\nThere are TWO problems. One is a mistake in the loop. The other is something the program never checks. Hint for the second one: you could keep shuffling until nobody has their own name.",
-  "starter_code": "# Secret Santa picker\nimport random\n\nnames = [\"Aiko\", \"Ben\", \"Chloe\", \"Dev\", \"Ella\", \"Finn\"]\nreceivers = names.copy()\nrandom.shuffle(receivers)\n\nfor i in range(len(names) - 1):\n    print(names[i], \"buys a present for\", receivers[i])\n",
-  "extend_ideas": [
-   "Let the user type in the names (ask how many people first) instead of using a fixed list.",
-   "Write each pair to a text file called secret_santa.txt so the teacher can keep a copy.",
-   "Make sure no two people swap with each other (Aiko buys for Ben AND Ben buys for Aiko). Hint: one neat way is to shuffle once, then each person buys for the NEXT person in the shuffled list."
-  ]
- },
- {
-  "slug": "christmas-present-queue",
-  "title": "Christmas: Present Wrapping Queue",
-  "kind": "debug",
-  "level": "intermediate",
-  "category": "christmas-debug",
-  "summary": "A linear search for a child's present only ever finds the first name, and gives up far too early.",
-  "instructions": "The elves have a queue of presents waiting to be wrapped. This program should search the queue (a linear search) and say where a child's present is, or say once that it isn't there.\n\nTest it with these names: Mia, Ava, Isla, mia and Tom. Which ones work? What does the program print for the ones that don't?\n\nThere are TWO bugs. Hint: read the else part very carefully. When does it run, and what does break do? Then think about upper and lower case letters.",
-  "starter_code": "# Elves search the wrapping queue for a child's present (linear search)\nqueue = [\"Mia\", \"Oliver\", \"Noah\", \"Ava\", \"Leo\", \"Isla\"]\n\nname = input(\"Which child's present are you looking for? \")\nfound = False\n\nfor position in range(len(queue)):\n    if queue[position] == name:\n        print(name, \"is at position\", position + 1, \"in the queue\")\n        found = True\n    else:\n        print(name, \"is not in the queue\")\n        break\n",
-  "extend_ideas": [
-   "Count how many comparisons the search makes and print it. What is the worst case for 6 names?",
-   "Add a menu so the elves can add a name to the end of the queue (append) or wrap the next present (remove the first name with pop(0)).",
-   "Sort the queue and write a binary search instead. How many comparisons does it need now?"
-  ]
- },
- {
-  "slug": "christmas-sleigh-sorter",
-  "title": "Christmas: Sleigh Weight Sorter",
-  "kind": "debug",
-  "level": "advanced",
-  "category": "christmas-debug",
-  "summary": "A bubble sort should put the presents in order of weight, but numbers vanish and the list never ends up sorted.",
-  "instructions": "Before loading the sleigh, the elves sort the presents from lightest to heaviest using a bubble sort. The output should be: [1, 3, 7, 9, 12, 18, 25]\n\nRun the program. Compare the \"Before\" and \"After\" lists. Have any weights disappeared or been copied?\n\nThere are TWO bugs. Fix the first one, then run it again: the second bug only shows up once the first one is fixed.\n\nHint 1: look at how the two values are swapped. What is in weights[j] after the first line of the swap runs?\nHint 2: which pair of items does the inner loop never compare?",
-  "starter_code": "# Sort the present weights (kg) from lightest to heaviest with a bubble sort\nweights = [12, 3, 25, 7, 18, 9, 1]\nprint(\"Before:\", weights)\n\nn = len(weights)\nfor i in range(n - 1):\n    for j in range(n - 2):\n        if weights[j] > weights[j + 1]:\n            weights[j] = weights[j + 1]\n            weights[j + 1] = weights[j]\n\nprint(\"After: \", weights)\nprint(\"Heaviest present:\", weights[-1], \"kg\")\n",
-  "extend_ideas": [
-   "Sort from heaviest to lightest instead, so the heaviest presents go in the bottom of the sleigh.",
-   "Add a swapped flag so the sort stops early if a whole pass makes no swaps. Print how many passes it needed.",
-   "Keep a second list of children's names and swap it at the same time, so each name stays with its present."
-  ]
- },
- {
-  "slug": "first-steps",
-  "title": "First Steps in Python",
-  "kind": "extend",
-  "level": "beginner",
-  "category": "turtle-intro",
-  "summary": "Your first turtle program draws a staircase. Run it, then change it.",
-  "instructions": "Copy the code into Thonny and press Run (F5). The turtle draws a blue staircase. Now explore: change the numbers and the colour, and run it again each time. Then make something simple of your own: your first initial, a zigzag or a bigger staircase. If you get an error, check the spelling, the brackets and the capital letters.",
-  "starter_code": "# My first turtle program\nimport turtle\n\nt = turtle.Turtle()     # make a turtle called t\nt.shape(\"turtle\")\nt.pensize(3)\n\n# Draw a staircase\nt.color(\"blue\")\nt.forward(50)\nt.left(90)\nt.forward(50)\nt.right(90)\nt.forward(50)\nt.left(90)\nt.forward(50)\nt.right(90)\nt.forward(50)\n\nturtle.done()\n",
-  "extend_tiers": [
-   {
-    "tier": "Bronze",
-    "tasks": [
-     "Change the colour and the pensize.",
-     "Make the staircase 2 steps longer."
+  },
+  {
+    "slug": "rainbow",
+    "title": "Rainbow Stripes",
+    "kind": "extend",
+    "level": "beginner",
+    "category": "turtle-intro",
+    "summary": "A loop goes through a list of colours to draw a rainbow.",
+    "instructions": "Run the program. colours is a list. The for loop takes each colour in turn and draws a stripe, then y = y - 40 moves down for the next stripe. Change the order of the colours, then add a 7th colour.",
+    "starter_code": "# Rainbow stripes: a loop goes through a list of colours\nimport turtle\n\nt = turtle.Turtle()\nt.speed(0)\n\n# a list of colours\ncolours = [\"red\", \"orange\", \"yellow\", \"green\", \"blue\", \"purple\"]\ny = 150                 # top of the first stripe\n\nfor colour in colours:\n    t.penup()\n    t.goto(-200, y)\n    t.pendown()\n    t.color(colour)\n    t.begin_fill()\n    for i in range(2):          # rectangle 400 x 40\n        t.forward(400)\n        t.right(90)\n        t.forward(40)\n        t.right(90)\n    t.end_fill()\n    y = y - 40                  # move down for the next stripe\n\nt.hideturtle()\nturtle.done()\n",
+    "extend_tiers": [
+      {
+        "tier": "Bronze",
+        "tasks": [
+          "Change the colours and their order."
+        ]
+      },
+      {
+        "tier": "Silver",
+        "tasks": [
+          "Add a 7th stripe. What else must change?",
+          "Make thinner or wider stripes."
+        ]
+      },
+      {
+        "tier": "Gold",
+        "tasks": [
+          "Draw vertical stripes, or a striped banner in your own colours."
+        ]
+      }
     ]
-   },
-   {
-    "tier": "Silver",
-    "tasks": [
-     "Draw the first letter of your name."
+  },
+  {
+    "slug": "spiral-art",
+    "title": "Spiral Art",
+    "kind": "extend",
+    "level": "beginner",
+    "category": "turtle-intro",
+    "summary": "Change one number inside a loop to make amazing spirals.",
+    "instructions": "Predict first: each line is 5 longer than the last and the turtle turns 91 degrees. Run it. Then change the angle in t.right(91) to 90, 120, 144 and 160. Change only one number at a time. Screenshot your 3 favourite spirals.",
+    "starter_code": "# Spiral art: change one number each time round the loop\nimport turtle\n\nt = turtle.Turtle()\nt.speed(0)\nt.color(\"blue\")\n\nlength = 5                    # start short\n\nfor i in range(60):\n    t.forward(length)\n    t.right(91)               # try 90, 91, 120, 144...\n    length = length + 5       # each line is 5 longer than the last\n\nt.hideturtle()\nturtle.done()\n",
+    "extend_tiers": [
+      {
+        "tier": "Bronze",
+        "tasks": [
+          "Try 5 different angles."
+        ]
+      },
+      {
+        "tier": "Silver",
+        "tasks": [
+          "Change the colour inside the loop using a list of colours."
+        ]
+      },
+      {
+        "tier": "Gold",
+        "tasks": [
+          "Make a flower: draw a circle, turn 10 degrees, repeat 36 times."
+        ]
+      }
     ]
-   },
-   {
-    "tier": "Gold",
-    "tasks": [
-     "Use t.penup() and t.pendown() to draw two separate shapes."
+  },
+  {
+    "slug": "house-scene",
+    "title": "My Scene: House and Sun",
+    "kind": "debug",
+    "level": "beginner",
+    "category": "turtle-intro",
+    "summary": "The house is drawn, but the roof lands inside it! Fix the bug, then build your scene.",
+    "instructions": "Run the program. The walls are a square 200 high, starting at y = -150, so the top of the walls is at y = -150 + 200 = 50. The roof starts in the wrong place. Fix the numbers in the roof's goto(). Then build your scene: add a door (a rectangle), two windows (use a loop), and a sun (a filled circle) with rays drawn by a loop. Use the target picture to help.",
+    "starter_code": "# My scene: house and sun (STARTER: there is a bug!)\nimport turtle\n\nt = turtle.Turtle()\nt.speed(0)\nt.pensize(2)\n\n# ----- House walls: a square -----\nt.penup()\nt.goto(-100, -150)\nt.pendown()\nt.color(\"black\", \"khaki\")\nt.begin_fill()\nfor i in range(4):\n    t.forward(200)\n    t.left(90)\nt.end_fill()\n\n# ----- Roof: a triangle on top of the walls -----\n# BUG: the roof is in the wrong place. Fix the goto() numbers.\nt.penup()\nt.goto(-100, -150)\nt.pendown()\nt.color(\"black\", \"brown\")\nt.begin_fill()\nfor i in range(3):\n    t.forward(200)\n    t.left(120)\nt.end_fill()\n\n# ----- Add the door, windows and sun here -----\n\nt.hideturtle()\nturtle.done()\n",
+    "target_image": "house-scene-target.png",
+    "extend_tiers": [
+      {
+        "tier": "Bronze",
+        "tasks": [
+          "Fix the roof and add a door."
+        ]
+      },
+      {
+        "tier": "Silver",
+        "tasks": [
+          "Add two windows and a sun with 12 rays drawn by a loop."
+        ]
+      },
+      {
+        "tier": "Gold",
+        "tasks": [
+          "Make it yours: a tree, fence, clouds, night sky, or a whole street of houses."
+        ]
+      }
     ]
-   }
-  ]
- },
- {
-  "slug": "square-loop",
-  "title": "Predict, Test: the Square",
-  "kind": "extend",
-  "level": "beginner",
-  "category": "turtle-intro",
-  "summary": "Two squares: one with 8 lines of code, one with a for loop.",
-  "instructions": "Before you run it, PREDICT: draw on paper what you think the program will make. Then TEST: run it in Thonny. Were you right? The first square uses 8 lines of code. The second square uses a for loop to repeat 2 lines 4 times. The lines inside the loop are indented by 4 spaces.",
-  "starter_code": "# Square: without a loop, then with a loop\nimport turtle\n\nt = turtle.Turtle()\nt.shape(\"turtle\")\nt.pensize(3)\n\n# Square 1: 8 lines of code\nt.color(\"red\")\nt.forward(100)\nt.right(90)\nt.forward(100)\nt.right(90)\nt.forward(100)\nt.right(90)\nt.forward(100)\nt.right(90)\n\n# Move to a new place without drawing\nt.penup()\nt.goto(150, 0)\nt.pendown()\n\n# Square 2: the same square with a for loop\nt.color(\"green\")\nfor i in range(4):\n    t.forward(100)\n    t.right(90)\n\nturtle.done()\n",
-  "extend_tiers": [
-   {
-    "tier": "Bronze",
-    "tasks": [
-     "Change the size of the squares."
+  },
+  {
+    "slug": "night-sky",
+    "title": "Random Night Sky",
+    "kind": "extend",
+    "level": "beginner",
+    "category": "turtle-intro",
+    "summary": "80 stars in random places, sizes and colours. Every sky is different!",
+    "instructions": "Run the program twice. Is the sky the same? random.randint() picks a random whole number, and random.choice() picks a random colour from the list. Change the number of stars and the colours, then add a moon with goto() and a big circle.",
+    "starter_code": "# Random night sky: stars in random places, sizes and colours\nimport turtle\nimport random\n\nscreen = turtle.Screen()\nscreen.bgcolor(\"midnightblue\")\n\nt = turtle.Turtle()\nt.speed(0)\nt.penup()\n\ncolours = [\"white\", \"yellow\", \"lightblue\", \"pink\"]\n\nfor i in range(80):\n    x = random.randint(-300, 300)\n    y = random.randint(-220, 220)\n    size = random.randint(2, 8)\n    t.goto(x, y)\n    t.dot(size, random.choice(colours))\n\nt.hideturtle()\nturtle.done()\n",
+    "extend_tiers": [
+      {
+        "tier": "Bronze",
+        "tasks": [
+          "Change the number of stars and the colours."
+        ]
+      },
+      {
+        "tier": "Silver",
+        "tasks": [
+          "Add a moon."
+        ]
+      },
+      {
+        "tier": "Gold",
+        "tasks": [
+          "Make confetti on a white background, or add a shooting star."
+        ]
+      }
     ]
-   },
-   {
-    "tier": "Silver",
-    "tasks": [
-     "Draw a row of 3 squares using goto()."
+  },
+  {
+    "slug": "shape-picker",
+    "title": "Shape Picker",
+    "kind": "extend",
+    "level": "beginner",
+    "category": "turtle-intro",
+    "summary": "The user types a shape and the turtle draws it, using if, elif and else.",
+    "instructions": "Run the program and type a shape in the shell. Test it with: square, TRIANGLE, circle and banana. .lower() turns capital letters into small letters. if, elif and else choose which shape to draw. Then add a 4th shape.",
+    "starter_code": "# Shape picker: the user chooses, the turtle draws\nimport turtle\n\nt = turtle.Turtle()\nt.pensize(3)\n\nshape = input(\"Which shape? square, triangle or circle: \")\nshape = shape.lower()\n\nif shape == \"square\":\n    for i in range(4):\n        t.forward(100)\n        t.left(90)\nelif shape == \"triangle\":\n    for i in range(3):\n        t.forward(100)\n        t.left(120)\nelif shape == \"circle\":\n    t.circle(60)\nelse:\n    print(\"Sorry, I can't draw that shape.\")\n\nturtle.done()\n",
+    "extend_tiers": [
+      {
+        "tier": "Bronze",
+        "tasks": [
+          "Add a pentagon or a hexagon."
+        ]
+      },
+      {
+        "tier": "Silver",
+        "tasks": [
+          "Ask for the colour too."
+        ]
+      },
+      {
+        "tier": "Gold",
+        "tasks": [
+          "Ask for the size and use it, or add a star."
+        ]
+      }
     ]
-   },
-   {
-    "tier": "Gold",
-    "tasks": [
-     "Make a square spiral: make each line 10 longer than the last."
+  },
+  {
+    "slug": "picture-to-order",
+    "title": "Draw a Picture to Order",
+    "kind": "extend",
+    "level": "intermediate",
+    "category": "turtle-intro",
+    "summary": "The shape café: ask for colour, size and shape, then draw it. Another one?",
+    "instructions": "Run the program and order 3 shapes. The answers are stored in variables. int() turns the size into a number. The while loop keeps taking orders until you type no. Bug hunt: what happens if you type big for the size? Why?",
+    "starter_code": "# Draw a picture to order: ask for colour, size and shape\nimport turtle\n\nt = turtle.Turtle()\nt.pensize(3)\nt.speed(0)\n\nagain = \"yes\"\nwhile again == \"yes\":\n    colour = input(\"Colour? \")\n    # int() turns the answer into a number\n    size = int(input(\"Size (10 to 150)? \"))\n    shape = input(\"square, triangle or circle? \").lower()\n\n    t.color(colour)\n    if shape == \"square\":\n        for i in range(4):\n            t.forward(size)\n            t.left(90)\n    elif shape == \"triangle\":\n        for i in range(3):\n            t.forward(size)\n            t.left(120)\n    else:\n        t.circle(size / 2)\n\n    t.penup()\n    t.forward(size + 30)      # move along\n    t.pendown()\n    again = input(\"Another one? yes or no: \").lower()\n\nturtle.done()\n",
+    "extend_tiers": [
+      {
+        "tier": "Bronze",
+        "tasks": [
+          "Add comments to explain each part."
+        ]
+      },
+      {
+        "tier": "Silver",
+        "tasks": [
+          "Add more shapes."
+        ]
+      },
+      {
+        "tier": "Gold",
+        "tasks": [
+          "Only accept sizes from 10 to 150.",
+          "Count how many shapes were drawn."
+        ]
+      }
     ]
-   }
-  ]
- },
- {
-  "slug": "shape-investigation",
-  "title": "Shape Investigation",
-  "kind": "extend",
-  "level": "beginner",
-  "category": "turtle-intro",
-  "summary": "One loop draws any regular shape. Change the number of sides and find the rule.",
-  "instructions": "The variable sides stores the number of sides. The angle is worked out with angle = 360 / sides. Change sides to 3, 4, 5, 6 and 8. For each shape: predict, test, then screenshot it. Fill in your table: sides, repeats and angle. What is the rule?",
-  "starter_code": "# Shape investigation: draw regular shapes with a loop\nimport turtle\n\nt = turtle.Turtle()\nt.shape(\"turtle\")\nt.pensize(3)\n\nsides = 5                 # change this number!\nangle = 360 / sides       # the turn angle for any regular shape\n\nt.color(\"purple\", \"lavender\")\nt.begin_fill()\nfor i in range(sides):\n    t.forward(100)\n    t.right(angle)\nt.end_fill()\n\nturtle.done()\n",
-  "extend_tiers": [
-   {
-    "tier": "Bronze",
-    "tasks": [
-     "Draw a triangle, square, hexagon and octagon in different colours."
+  },
+  {
+    "slug": "character-card",
+    "title": "Create your game character",
+    "kind": "extend",
+    "level": "beginner",
+    "category": "python-programs",
+    "summary": "Lesson 1: Variables and data types.",
+    "instructions": "Copy the code into Thonny. Some values are missing: replace each ___ with a value of the right data type (look at the comment on each line). Run it and read the character card. Then change the name and stats to your own character.",
+    "starter_code": "# ------------------------------------------------\n# Program: Character Card\n# Author:  (your name)\n# Date:    (today's date)\n# Purpose: Store facts about a game character and print a character card\n# ------------------------------------------------\n\n# ----- Variables (data about the character) -----\nname = \"Shadow\"        # string  (text)\nlevel = ___            # integer (whole number)\nhealth = ___           # float   (decimal number)\nhas_sword = ___        # Boolean (True or False)\n\n# ----- Main program -----\nprint(\"===== CHARACTER CARD =====\")\nprint(\"Name:\", name)\nprint(\"Level:\", level)\nprint(\"Health:\", health)\nprint(\"Has a sword:\", has_sword)\n\n# The character takes damage\nhealth = health - 12.5\nprint()\nprint(\"Ouch!\", name, \"was hit. Health is now\", health)\n\n# The character levels up\nlevel = ___\nprint(name, \"levelled up! Level is now\", level)\n",
+    "extend_ideas": [
+      "Use type() to print the data type of each variable.",
+      "Add a second character and compare their stats.",
+      "Add a coins variable (integer) and spend some."
     ]
-   },
-   {
-    "tier": "Silver",
-    "tasks": [
-     "Draw a circle: 360 tiny steps of 1."
+  },
+  {
+    "slug": "mad-libs",
+    "title": "Mad Libs and level-up calculator",
+    "kind": "extend",
+    "level": "beginner",
+    "category": "python-programs",
+    "summary": "Lesson 2: input() and converting data types.",
+    "instructions": "Fill the two ___ blanks: one asks the player for a word, the other turns the XP text into a whole number. Run the program and try it with 250 XP. Bug hunt: what happens if you take int() away?",
+    "starter_code": "# ------------------------------------------------\n# Program: Mad Libs and Level-up Calculator\n# Author:  (your name)\n# Date:    (today's date)\n# Purpose: Ask the player for words and numbers, then use them\n# ------------------------------------------------\n\n# ----- Part 1: Mad Libs (strings) -----\nanimal = input(\"Type an animal: \")\nfood = ___(\"Type a food: \")\nplace = input(\"Type a place: \")\n\nprint()\nprint(\"One day a\", animal, \"walked into\", place + \".\")\nprint(\"It was very hungry, so it ate 100\", food + \"!\")\n\n# ----- Part 2: Level-up calculator (numbers) -----\nxp = input(\"How many XP points do you have? \")\nxp = ___(xp)               # convert text to a whole number\nlevel = xp // 100 + 1      # every 100 XP = 1 level\npoints_needed = 100 - (xp % 100)\n\nprint(\"You are level\", level)\nprint(\"You need\", points_needed, \"more XP to level up.\")\n",
+    "extend_ideas": [
+      "Add 3 more words to your story.",
+      "Use float() to work out an average of 3 scores."
     ]
-   },
-   {
-    "tier": "Gold",
-    "tasks": [
-     "Draw a pattern: repeat your shape 12 times, turning 30 degrees each time."
+  },
+  {
+    "slug": "chatbot-1",
+    "title": "Chatbot 1",
+    "kind": "extend",
+    "level": "beginner",
+    "category": "python-programs",
+    "summary": "Lesson 3: Selection: if, elif, else.",
+    "instructions": "Fill the two ___ blanks with the right selection keywords. Then add two more replies with elif. Test your chatbot with GOOD, good and banana, and write the results in a table.",
+    "starter_code": "# ------------------------------------------------\n# Program: Chatbot 1\n# Author:  (your name)\n# Date:    (today's date)\n# Purpose: A chatbot that replies to the user using if, elif and else\n# ------------------------------------------------\n\n# ----- Variables -----\nbot_name = \"Robo\"\n\n# ----- Main program -----\nprint(\"Hello! I am\", bot_name + \".\")\nuser_name = input(\"What is your name? \")\nprint(\"Nice to meet you,\", user_name + \"!\")\n\nfeeling = input(\"How are you today? \")\nfeeling = feeling.lower()          # 'GOOD' and 'Good' both become 'good'\n\nif feeling == \"good\":\n    print(\"Great! I am happy for you.\")\n___ feeling == \"bad\":\n    print(\"Oh no. I hope your day gets better.\")\nelif feeling == \"tired\":\n    print(\"Remember to get some sleep tonight!\")\n___\n    print(\"I don't understand, but thank you for telling me.\")\n",
+    "extend_ideas": [
+      "Give your chatbot a personality.",
+      "Use the user's name in every reply."
     ]
-   }
-  ]
- },
- {
-  "slug": "emoji-face",
-  "title": "Emoji Face",
-  "kind": "debug",
-  "level": "beginner",
-  "category": "turtle-intro",
-  "summary": "A smiley face, but one eye is in the wrong place! Fix the bug, then add a mouth.",
-  "instructions": "Run the program. The face and the left eye are fine, but the right eye is in the wrong place. Eyes have the same y coordinate and opposite x coordinates. Fix the numbers in the right eye's goto(). Then add a mouth: t.circle(80, 120) draws part of a circle. Use the target picture to help.",
-  "starter_code": "# Emoji face (STARTER: there is a bug!)\nimport turtle\n\nt = turtle.Turtle()\nt.speed(0)\nt.pensize(3)\n\n# ----- Face: a big yellow circle -----\n# circle() draws from the BOTTOM of the circle, so we start at (0, -150)\nt.penup()\nt.goto(0, -150)\nt.pendown()\nt.color(\"black\", \"gold\")\nt.begin_fill()\nt.circle(150)\nt.end_fill()\n\n# ----- Left eye -----\nt.penup()\nt.goto(-50, 40)\nt.pendown()\nt.color(\"black\", \"black\")\nt.begin_fill()\nt.circle(20)\nt.end_fill()\n\n# ----- Right eye -----\n# BUG: the right eye is in the wrong place. Fix the goto() numbers.\nt.penup()\nt.goto(-50, -100)\nt.pendown()\nt.begin_fill()\nt.circle(20)\nt.end_fill()\n\n# ----- Add a mouth here -----\n\nt.hideturtle()\nturtle.done()\n",
-  "target_image": "emoji-face-target.png",
-  "extend_tiers": [
-   {
-    "tier": "Bronze",
-    "tasks": [
-     "Fix the eye and add a smile."
+  },
+  {
+    "slug": "chatbot-2",
+    "title": "Chatbot 2",
+    "kind": "extend",
+    "level": "beginner",
+    "category": "python-programs",
+    "summary": "Lesson 4: While loops and keywords.",
+    "instructions": "Fill the blanks: one keyword starts the loop, the other checks if a word is inside the message. Then add two more keywords. Ask a partner to try to break your chatbot.",
+    "starter_code": "# ------------------------------------------------\n# Program: Chatbot 2\n# Author:  (your name)\n# Date:    (today's date)\n# Purpose: A chatbot that keeps talking until the user types 'bye'\n# ------------------------------------------------\n\n# ----- Variables -----\nbot_name = \"Robo\"\nmessage = \"\"            # start with an empty message\ncount = 0               # how many messages the user sent\n\n# ----- Main program -----\nprint(\"Hi, I am\", bot_name + \". Type 'bye' to stop.\")\n\n___ message != \"bye\":\n    message = input(\"You: \").lower()\n    count = count + 1\n\n    if \"football\" ___ message:\n        print(bot_name + \": I love football! Who is your favourite team?\")\n    elif \"music\" in message:\n        print(bot_name + \": Music is great. What song are you listening to?\")\n    elif \"hello\" in message or \"hi\" in message:\n        print(bot_name + \": Hello again!\")\n    elif message == \"bye\":\n        print(bot_name + \": Goodbye! You sent\", count, \"messages.\")\n    else:\n        print(bot_name + \": Tell me more!\")\n",
+    "extend_ideas": [
+      "Pick a random reply from a list.",
+      "Remember the user's name.",
+      "Discuss: how is this different from an AI chatbot?"
     ]
-   },
-   {
-    "tier": "Silver",
-    "tasks": [
-     "Use a loop to draw both eyes.",
-     "Add cheeks or glasses."
+  },
+  {
+    "slug": "guessing-game",
+    "title": "Guessing game",
+    "kind": "extend",
+    "level": "intermediate",
+    "category": "python-programs",
+    "summary": "Lesson 5: Random numbers, loops and counting.",
+    "instructions": "Fill the three ___ blanks: the random function, the counter, and the comparison for 'too low'. Play 3 times. What is the best strategy?",
+    "starter_code": "# ------------------------------------------------\n# Program: Guessing Game\n# Author:  (your name)\n# Date:    (today's date)\n# Purpose: The computer picks a secret number and the player guesses it\n# ------------------------------------------------\n\n# ----- Imports -----\nimport random\n\n# ----- Variables -----\nsecret = random.___(1, 50)   # a random whole number from 1 to 50\nguess = 0\nguesses = 0                      # counter\n\n# ----- Main program -----\nprint(\"I am thinking of a number from 1 to 50.\")\n\nwhile guess != secret:\n    guess = int(input(\"Your guess: \"))\n    guesses = ___\n\n    if guess > secret:\n        print(\"Too high!\")\n    elif guess ___ secret:\n        print(\"Too low!\")\n\nprint(\"You got it in\", guesses, \"guesses!\")\n",
+    "extend_ideas": [
+      "Add easy, medium and hard levels.",
+      "Allow only 7 guesses."
     ]
-   },
-   {
-    "tier": "Gold",
-    "tasks": [
-     "Draw a different emotion: sad, surprised or sleepy.",
-     "Draw 3 faces in a row."
+  },
+  {
+    "slug": "maths-quiz",
+    "title": "Maths quiz game",
+    "kind": "extend",
+    "level": "intermediate",
+    "category": "python-programs",
+    "summary": "Lesson 6: For loops and a score.",
+    "instructions": "Fill the two ___ blanks to finish the for loop and the score. Test it with right and wrong answers. Then change NUM_QUESTIONS to 10: does the whole quiz change?",
+    "starter_code": "# ------------------------------------------------\n# Program: Maths Quiz\n# Author:  (your name)\n# Date:    (today's date)\n# Purpose: Ask random times-table questions and keep a score\n# ------------------------------------------------\n\n# ----- Imports -----\nimport random\n\n# ----- Constants (values that do not change) -----\nNUM_QUESTIONS = 5\n\n# ----- Variables -----\nscore = 0\n\n# ----- Main program -----\nprint(\"Times-tables quiz:\", NUM_QUESTIONS, \"questions\")\n\nfor question in ___(NUM_QUESTIONS):\n    a = random.randint(2, 12)\n    b = random.randint(2, 12)\n    answer = int(input(str(a) + \" x \" + str(b) + \" = \"))\n\n    if answer == a * b:\n        print(\"Correct!\")\n        score = ___\n    else:\n        print(\"Not quite. The answer is\", a * b)\n\nprint(\"You scored\", score, \"out of\", NUM_QUESTIONS)\n",
+    "extend_ideas": [
+      "Let the player choose the times table.",
+      "Give a percentage score."
     ]
-   }
-  ]
- },
- {
-  "slug": "rainbow",
-  "title": "Rainbow Stripes",
-  "kind": "extend",
-  "level": "beginner",
-  "category": "turtle-intro",
-  "summary": "A loop goes through a list of colours to draw a rainbow.",
-  "instructions": "Run the program. colours is a list. The for loop takes each colour in turn and draws a stripe, then y = y - 40 moves down for the next stripe. Change the order of the colours, then add a 7th colour.",
-  "starter_code": "# Rainbow stripes: a loop goes through a list of colours\nimport turtle\n\nt = turtle.Turtle()\nt.speed(0)\n\n# a list of colours\ncolours = [\"red\", \"orange\", \"yellow\", \"green\", \"blue\", \"purple\"]\ny = 150                 # top of the first stripe\n\nfor colour in colours:\n    t.penup()\n    t.goto(-200, y)\n    t.pendown()\n    t.color(colour)\n    t.begin_fill()\n    for i in range(2):          # rectangle 400 x 40\n        t.forward(400)\n        t.right(90)\n        t.forward(40)\n        t.right(90)\n    t.end_fill()\n    y = y - 40                  # move down for the next stripe\n\nt.hideturtle()\nturtle.done()\n",
-  "extend_tiers": [
-   {
-    "tier": "Bronze",
-    "tasks": [
-     "Change the colours and their order."
+  },
+  {
+    "slug": "password-functions",
+    "title": "Functions: password checker",
+    "kind": "extend",
+    "level": "intermediate",
+    "category": "python-programs",
+    "summary": "Lesson 7: def, parameters and return.",
+    "instructions": "Never type a real password: make up practice ones. Fill the blanks so that is_long_enough() and has_capital() return the right values. Test with: abc, correcthorsebattery, Correcthorse9battery. Which one is strong, and why?",
+    "starter_code": "# ------------------------------------------------\n# Program: Password Checker\n# Author:  (your name)\n# Date:    (today's date)\n# Purpose: Check how strong a password is, using functions\n# Never type a real password. Make up practice ones.\n# ------------------------------------------------\n\n# ----- Functions -----\ndef is_long_enough(password):\n    \"\"\"Return True if the password has 12 or more characters.\"\"\"\n    return ___(password) >= 12\n\n\ndef has_number(password):\n    \"\"\"Return True if the password has at least one digit.\"\"\"\n    for character in password:\n        if character.isdigit():\n            return True\n    return False\n\n\ndef has_capital(password):\n    \"\"\"Return True if the password has at least one capital letter.\"\"\"\n    for character in password:\n        if character.isupper():\n            return ___\n    return ___\n\n\n# ----- Main program -----\npassword = input(\"Type a practice password: \")\n\npoints = 0\nif is_long_enough(password):\n    points = points + 1\nif has_number(password):\n    points = points + 1\nif has_capital(password):\n    points = points + 1\n\nif points == 3:\n    print(\"Strong password!\")\nelif points == 2:\n    print(\"OK password. Can you make it stronger?\")\nelse:\n    print(\"Weak password. Try three random words.\")\n",
+    "extend_ideas": [
+      "Add has_symbol().",
+      "Check against a list of common passwords like 'password123'.",
+      "Tell the user what to improve."
     ]
-   },
-   {
-    "tier": "Silver",
-    "tasks": [
-     "Add a 7th stripe. What else must change?",
-     "Make thinner or wider stripes."
+  },
+  {
+    "slug": "magic-8-ball",
+    "title": "Lists: Magic 8-ball or rock, paper, scissors",
+    "kind": "extend",
+    "level": "intermediate",
+    "category": "python-programs",
+    "summary": "Lesson 8: Lists and random.choice().",
+    "instructions": "Fill the blank to pick a random answer from the list. Run it and ask a question. Then add 5 more answers to the list.",
+    "starter_code": "# ------------------------------------------------\n# Program: Magic 8-Ball\n# Author:  (your name)\n# Date:    (today's date)\n# Purpose: Answer a question with a random answer from a list\n# ------------------------------------------------\n\n# ----- Imports -----\nimport random\n\n# ----- Variables -----\nanswers = [\"Yes!\", \"No.\", \"Maybe.\", \"Ask again later.\", \"Definitely!\", \"I don't think so.\"]\n\n# ----- Main program -----\nprint(\"Ask the Magic 8-Ball a yes/no question.\")\nquestion = input(\"Your question: \")\nprint(\"The Magic 8-Ball says:\", random.___(answers))\n",
+    "extend_ideas": [
+      "Try the Rock, Paper, Scissors activity: best of 5 against the computer."
     ]
-   },
-   {
-    "tier": "Gold",
-    "tasks": [
-     "Draw vertical stripes, or a striped banner in your own colours."
+  },
+  {
+    "slug": "rock-paper-scissors",
+    "title": "Rock, Paper, Scissors",
+    "kind": "extend",
+    "level": "intermediate",
+    "category": "python-programs",
+    "summary": "Lesson 8 Gold: best of 5 against the computer, using a list, a function and a loop.",
+    "instructions": "This program works. Run it and play. Read the winner() function: it takes two parameters and returns 'player', 'computer' or 'draw'. Then extend it.",
+    "starter_code": "# ------------------------------------------------\n# Program: Rock, Paper, Scissors\n# Author:  (your name)\n# Date:    (today's date)\n# Purpose: Play best of 5 against the computer\n# ------------------------------------------------\n\n# ----- Imports -----\nimport random\n\n# ----- Constants -----\nCHOICES = [\"rock\", \"paper\", \"scissors\"]\nROUNDS = 5\n\n# ----- Functions -----\ndef winner(player, computer):\n    \"\"\"Return 'player', 'computer' or 'draw'.\"\"\"\n    if player == computer:\n        return \"draw\"\n    if (player == \"rock\" and computer == \"scissors\") or \\\n       (player == \"paper\" and computer == \"rock\") or \\\n       (player == \"scissors\" and computer == \"paper\"):\n        return \"player\"\n    return \"computer\"\n\n\n# ----- Main program -----\nplayer_score = 0\ncomputer_score = 0\n\nfor round_number in range(ROUNDS):\n    player = input(\"rock, paper or scissors? \").lower()\n    while player not in CHOICES:\n        player = input(\"Please type rock, paper or scissors: \").lower()\n    computer = random.choice(CHOICES)\n    print(\"The computer chose\", computer)\n\n    result = winner(player, computer)\n    if result == \"player\":\n        player_score = player_score + 1\n        print(\"You win this round!\")\n    elif result == \"computer\":\n        computer_score = computer_score + 1\n        print(\"The computer wins this round.\")\n    else:\n        print(\"It's a draw.\")\n\nprint(\"Final score: you\", player_score, \"- computer\", computer_score)\n",
+    "extend_ideas": [
+      "Add 'lizard' and 'Spock' to the game.",
+      "Print a picture (ASCII art) for each choice.",
+      "Ask the player how many rounds to play."
     ]
-   }
-  ]
- },
- {
-  "slug": "spiral-art",
-  "title": "Spiral Art",
-  "kind": "extend",
-  "level": "beginner",
-  "category": "turtle-intro",
-  "summary": "Change one number inside a loop to make amazing spirals.",
-  "instructions": "Predict first: each line is 5 longer than the last and the turtle turns 91 degrees. Run it. Then change the angle in t.right(91) to 90, 120, 144 and 160. Change only one number at a time. Screenshot your 3 favourite spirals.",
-  "starter_code": "# Spiral art: change one number each time round the loop\nimport turtle\n\nt = turtle.Turtle()\nt.speed(0)\nt.color(\"blue\")\n\nlength = 5                    # start short\n\nfor i in range(60):\n    t.forward(length)\n    t.right(91)               # try 90, 91, 120, 144...\n    length = length + 5       # each line is 5 longer than the last\n\nt.hideturtle()\nturtle.done()\n",
-  "extend_tiers": [
-   {
-    "tier": "Bronze",
-    "tasks": [
-     "Try 5 different angles."
+  },
+  {
+    "slug": "own-program",
+    "title": "Own program: plan",
+    "kind": "extend",
+    "level": "intermediate",
+    "category": "python-programs",
+    "summary": "Lesson 9: Decomposition and design.",
+    "instructions": "Use this template for your own program. Fill in the header comment first. Keep every section: imports, constants, functions, main program. Build in small steps and test after every step.",
+    "starter_code": "# ------------------------------------------------\n# Program: (name of your program)\n# Author:  (your name)\n# Date:    (today's date)\n# Purpose: (one sentence: what does your program do?)\n# ------------------------------------------------\n\n# ----- Imports -----\nimport random\n\n# ----- Constants (values that do not change) -----\nMAX_TURNS = 3\n\n# ----- Functions -----\ndef say_hello(name):\n    \"\"\"Greet the player by name.\"\"\"\n    print(\"Welcome,\", name + \"!\")\n\n\n# ----- Main program -----\nplayer = input(\"What is your name? \")\nsay_hello(player)\n\n# Build your program here, one small step at a time.\n# Test after every step!\n",
+    "extend_ideas": [
+      "Text adventure idea: each room is a function, and an inventory list stores what you carry."
     ]
-   },
-   {
-    "tier": "Silver",
-    "tasks": [
-     "Change the colour inside the loop using a list of colours."
-    ]
-   },
-   {
-    "tier": "Gold",
-    "tasks": [
-     "Make a flower: draw a circle, turn 10 degrees, repeat 36 times."
-    ]
-   }
-  ]
- },
- {
-  "slug": "house-scene",
-  "title": "My Scene: House and Sun",
-  "kind": "debug",
-  "level": "beginner",
-  "category": "turtle-intro",
-  "summary": "The house is drawn, but the roof lands inside it! Fix the bug, then build your scene.",
-  "instructions": "Run the program. The walls are a square 200 high, starting at y = -150, so the top of the walls is at y = -150 + 200 = 50. The roof starts in the wrong place. Fix the numbers in the roof's goto(). Then build your scene: add a door (a rectangle), two windows (use a loop), and a sun (a filled circle) with rays drawn by a loop. Use the target picture to help.",
-  "starter_code": "# My scene: house and sun (STARTER: there is a bug!)\nimport turtle\n\nt = turtle.Turtle()\nt.speed(0)\nt.pensize(2)\n\n# ----- House walls: a square -----\nt.penup()\nt.goto(-100, -150)\nt.pendown()\nt.color(\"black\", \"khaki\")\nt.begin_fill()\nfor i in range(4):\n    t.forward(200)\n    t.left(90)\nt.end_fill()\n\n# ----- Roof: a triangle on top of the walls -----\n# BUG: the roof is in the wrong place. Fix the goto() numbers.\nt.penup()\nt.goto(-100, -150)\nt.pendown()\nt.color(\"black\", \"brown\")\nt.begin_fill()\nfor i in range(3):\n    t.forward(200)\n    t.left(120)\nt.end_fill()\n\n# ----- Add the door, windows and sun here -----\n\nt.hideturtle()\nturtle.done()\n",
-  "target_image": "house-scene-target.png",
-  "extend_tiers": [
-   {
-    "tier": "Bronze",
-    "tasks": [
-     "Fix the roof and add a door."
-    ]
-   },
-   {
-    "tier": "Silver",
-    "tasks": [
-     "Add two windows and a sun with 12 rays drawn by a loop."
-    ]
-   },
-   {
-    "tier": "Gold",
-    "tasks": [
-     "Make it yours: a tree, fence, clouds, night sky, or a whole street of houses."
-    ]
-   }
-  ]
- },
- {
-  "slug": "night-sky",
-  "title": "Random Night Sky",
-  "kind": "extend",
-  "level": "beginner",
-  "category": "turtle-intro",
-  "summary": "80 stars in random places, sizes and colours. Every sky is different!",
-  "instructions": "Run the program twice. Is the sky the same? random.randint() picks a random whole number, and random.choice() picks a random colour from the list. Change the number of stars and the colours, then add a moon with goto() and a big circle.",
-  "starter_code": "# Random night sky: stars in random places, sizes and colours\nimport turtle\nimport random\n\nscreen = turtle.Screen()\nscreen.bgcolor(\"midnightblue\")\n\nt = turtle.Turtle()\nt.speed(0)\nt.penup()\n\ncolours = [\"white\", \"yellow\", \"lightblue\", \"pink\"]\n\nfor i in range(80):\n    x = random.randint(-300, 300)\n    y = random.randint(-220, 220)\n    size = random.randint(2, 8)\n    t.goto(x, y)\n    t.dot(size, random.choice(colours))\n\nt.hideturtle()\nturtle.done()\n",
-  "extend_tiers": [
-   {
-    "tier": "Bronze",
-    "tasks": [
-     "Change the number of stars and the colours."
-    ]
-   },
-   {
-    "tier": "Silver",
-    "tasks": [
-     "Add a moon."
-    ]
-   },
-   {
-    "tier": "Gold",
-    "tasks": [
-     "Make confetti on a white background, or add a shooting star."
-    ]
-   }
-  ]
- },
- {
-  "slug": "shape-picker",
-  "title": "Shape Picker",
-  "kind": "extend",
-  "level": "beginner",
-  "category": "turtle-intro",
-  "summary": "The user types a shape and the turtle draws it, using if, elif and else.",
-  "instructions": "Run the program and type a shape in the shell. Test it with: square, TRIANGLE, circle and banana. .lower() turns capital letters into small letters. if, elif and else choose which shape to draw. Then add a 4th shape.",
-  "starter_code": "# Shape picker: the user chooses, the turtle draws\nimport turtle\n\nt = turtle.Turtle()\nt.pensize(3)\n\nshape = input(\"Which shape? square, triangle or circle: \")\nshape = shape.lower()\n\nif shape == \"square\":\n    for i in range(4):\n        t.forward(100)\n        t.left(90)\nelif shape == \"triangle\":\n    for i in range(3):\n        t.forward(100)\n        t.left(120)\nelif shape == \"circle\":\n    t.circle(60)\nelse:\n    print(\"Sorry, I can't draw that shape.\")\n\nturtle.done()\n",
-  "extend_tiers": [
-   {
-    "tier": "Bronze",
-    "tasks": [
-     "Add a pentagon or a hexagon."
-    ]
-   },
-   {
-    "tier": "Silver",
-    "tasks": [
-     "Ask for the colour too."
-    ]
-   },
-   {
-    "tier": "Gold",
-    "tasks": [
-     "Ask for the size and use it, or add a star."
-    ]
-   }
-  ]
- },
- {
-  "slug": "picture-to-order",
-  "title": "Draw a Picture to Order",
-  "kind": "extend",
-  "level": "intermediate",
-  "category": "turtle-intro",
-  "summary": "The shape café: ask for colour, size and shape, then draw it. Another one?",
-  "instructions": "Run the program and order 3 shapes. The answers are stored in variables. int() turns the size into a number. The while loop keeps taking orders until you type no. Bug hunt: what happens if you type big for the size? Why?",
-  "starter_code": "# Draw a picture to order: ask for colour, size and shape\nimport turtle\n\nt = turtle.Turtle()\nt.pensize(3)\nt.speed(0)\n\nagain = \"yes\"\nwhile again == \"yes\":\n    colour = input(\"Colour? \")\n    # int() turns the answer into a number\n    size = int(input(\"Size (10 to 150)? \"))\n    shape = input(\"square, triangle or circle? \").lower()\n\n    t.color(colour)\n    if shape == \"square\":\n        for i in range(4):\n            t.forward(size)\n            t.left(90)\n    elif shape == \"triangle\":\n        for i in range(3):\n            t.forward(size)\n            t.left(120)\n    else:\n        t.circle(size / 2)\n\n    t.penup()\n    t.forward(size + 30)      # move along\n    t.pendown()\n    again = input(\"Another one? yes or no: \").lower()\n\nturtle.done()\n",
-  "extend_tiers": [
-   {
-    "tier": "Bronze",
-    "tasks": [
-     "Add comments to explain each part."
-    ]
-   },
-   {
-    "tier": "Silver",
-    "tasks": [
-     "Add more shapes."
-    ]
-   },
-   {
-    "tier": "Gold",
-    "tasks": [
-     "Only accept sizes from 10 to 150.",
-     "Count how many shapes were drawn."
-    ]
-   }
-  ]
- },
- {
-  "slug": "character-card",
-  "title": "Create your game character",
-  "kind": "extend",
-  "level": "beginner",
-  "category": "python-programs",
-  "summary": "Lesson 1: Variables and data types.",
-  "instructions": "Copy the code into Thonny. Some values are missing: replace each ___ with a value of the right data type (look at the comment on each line). Run it and read the character card. Then change the name and stats to your own character.",
-  "starter_code": "# ------------------------------------------------\n# Program: Character Card\n# Author:  (your name)\n# Date:    (today's date)\n# Purpose: Store facts about a game character and print a character card\n# ------------------------------------------------\n\n# ----- Variables (data about the character) -----\nname = \"Shadow\"        # string  (text)\nlevel = ___            # integer (whole number)\nhealth = ___           # float   (decimal number)\nhas_sword = ___        # Boolean (True or False)\n\n# ----- Main program -----\nprint(\"===== CHARACTER CARD =====\")\nprint(\"Name:\", name)\nprint(\"Level:\", level)\nprint(\"Health:\", health)\nprint(\"Has a sword:\", has_sword)\n\n# The character takes damage\nhealth = health - 12.5\nprint()\nprint(\"Ouch!\", name, \"was hit. Health is now\", health)\n\n# The character levels up\nlevel = ___\nprint(name, \"levelled up! Level is now\", level)\n",
-  "extend_ideas": [
-   "Use type() to print the data type of each variable.",
-   "Add a second character and compare their stats.",
-   "Add a coins variable (integer) and spend some."
-  ]
- },
- {
-  "slug": "mad-libs",
-  "title": "Mad Libs and level-up calculator",
-  "kind": "extend",
-  "level": "beginner",
-  "category": "python-programs",
-  "summary": "Lesson 2: input() and converting data types.",
-  "instructions": "Fill the two ___ blanks: one asks the player for a word, the other turns the XP text into a whole number. Run the program and try it with 250 XP. Bug hunt: what happens if you take int() away?",
-  "starter_code": "# ------------------------------------------------\n# Program: Mad Libs and Level-up Calculator\n# Author:  (your name)\n# Date:    (today's date)\n# Purpose: Ask the player for words and numbers, then use them\n# ------------------------------------------------\n\n# ----- Part 1: Mad Libs (strings) -----\nanimal = input(\"Type an animal: \")\nfood = ___(\"Type a food: \")\nplace = input(\"Type a place: \")\n\nprint()\nprint(\"One day a\", animal, \"walked into\", place + \".\")\nprint(\"It was very hungry, so it ate 100\", food + \"!\")\n\n# ----- Part 2: Level-up calculator (numbers) -----\nxp = input(\"How many XP points do you have? \")\nxp = ___(xp)               # convert text to a whole number\nlevel = xp // 100 + 1      # every 100 XP = 1 level\npoints_needed = 100 - (xp % 100)\n\nprint(\"You are level\", level)\nprint(\"You need\", points_needed, \"more XP to level up.\")\n",
-  "extend_ideas": [
-   "Add 3 more words to your story.",
-   "Use float() to work out an average of 3 scores."
-  ]
- },
- {
-  "slug": "chatbot-1",
-  "title": "Chatbot 1",
-  "kind": "extend",
-  "level": "beginner",
-  "category": "python-programs",
-  "summary": "Lesson 3: Selection: if, elif, else.",
-  "instructions": "Fill the two ___ blanks with the right selection keywords. Then add two more replies with elif. Test your chatbot with GOOD, good and banana, and write the results in a table.",
-  "starter_code": "# ------------------------------------------------\n# Program: Chatbot 1\n# Author:  (your name)\n# Date:    (today's date)\n# Purpose: A chatbot that replies to the user using if, elif and else\n# ------------------------------------------------\n\n# ----- Variables -----\nbot_name = \"Robo\"\n\n# ----- Main program -----\nprint(\"Hello! I am\", bot_name + \".\")\nuser_name = input(\"What is your name? \")\nprint(\"Nice to meet you,\", user_name + \"!\")\n\nfeeling = input(\"How are you today? \")\nfeeling = feeling.lower()          # 'GOOD' and 'Good' both become 'good'\n\nif feeling == \"good\":\n    print(\"Great! I am happy for you.\")\n___ feeling == \"bad\":\n    print(\"Oh no. I hope your day gets better.\")\nelif feeling == \"tired\":\n    print(\"Remember to get some sleep tonight!\")\n___\n    print(\"I don't understand, but thank you for telling me.\")\n",
-  "extend_ideas": [
-   "Give your chatbot a personality.",
-   "Use the user's name in every reply."
-  ]
- },
- {
-  "slug": "chatbot-2",
-  "title": "Chatbot 2",
-  "kind": "extend",
-  "level": "beginner",
-  "category": "python-programs",
-  "summary": "Lesson 4: While loops and keywords.",
-  "instructions": "Fill the blanks: one keyword starts the loop, the other checks if a word is inside the message. Then add two more keywords. Ask a partner to try to break your chatbot.",
-  "starter_code": "# ------------------------------------------------\n# Program: Chatbot 2\n# Author:  (your name)\n# Date:    (today's date)\n# Purpose: A chatbot that keeps talking until the user types 'bye'\n# ------------------------------------------------\n\n# ----- Variables -----\nbot_name = \"Robo\"\nmessage = \"\"            # start with an empty message\ncount = 0               # how many messages the user sent\n\n# ----- Main program -----\nprint(\"Hi, I am\", bot_name + \". Type 'bye' to stop.\")\n\n___ message != \"bye\":\n    message = input(\"You: \").lower()\n    count = count + 1\n\n    if \"football\" ___ message:\n        print(bot_name + \": I love football! Who is your favourite team?\")\n    elif \"music\" in message:\n        print(bot_name + \": Music is great. What song are you listening to?\")\n    elif \"hello\" in message or \"hi\" in message:\n        print(bot_name + \": Hello again!\")\n    elif message == \"bye\":\n        print(bot_name + \": Goodbye! You sent\", count, \"messages.\")\n    else:\n        print(bot_name + \": Tell me more!\")\n",
-  "extend_ideas": [
-   "Pick a random reply from a list.",
-   "Remember the user's name.",
-   "Discuss: how is this different from an AI chatbot?"
-  ]
- },
- {
-  "slug": "guessing-game",
-  "title": "Guessing game",
-  "kind": "extend",
-  "level": "intermediate",
-  "category": "python-programs",
-  "summary": "Lesson 5: Random numbers, loops and counting.",
-  "instructions": "Fill the three ___ blanks: the random function, the counter, and the comparison for 'too low'. Play 3 times. What is the best strategy?",
-  "starter_code": "# ------------------------------------------------\n# Program: Guessing Game\n# Author:  (your name)\n# Date:    (today's date)\n# Purpose: The computer picks a secret number and the player guesses it\n# ------------------------------------------------\n\n# ----- Imports -----\nimport random\n\n# ----- Variables -----\nsecret = random.___(1, 50)   # a random whole number from 1 to 50\nguess = 0\nguesses = 0                      # counter\n\n# ----- Main program -----\nprint(\"I am thinking of a number from 1 to 50.\")\n\nwhile guess != secret:\n    guess = int(input(\"Your guess: \"))\n    guesses = ___\n\n    if guess > secret:\n        print(\"Too high!\")\n    elif guess ___ secret:\n        print(\"Too low!\")\n\nprint(\"You got it in\", guesses, \"guesses!\")\n",
-  "extend_ideas": [
-   "Add easy, medium and hard levels.",
-   "Allow only 7 guesses."
-  ]
- },
- {
-  "slug": "maths-quiz",
-  "title": "Maths quiz game",
-  "kind": "extend",
-  "level": "intermediate",
-  "category": "python-programs",
-  "summary": "Lesson 6: For loops and a score.",
-  "instructions": "Fill the two ___ blanks to finish the for loop and the score. Test it with right and wrong answers. Then change NUM_QUESTIONS to 10: does the whole quiz change?",
-  "starter_code": "# ------------------------------------------------\n# Program: Maths Quiz\n# Author:  (your name)\n# Date:    (today's date)\n# Purpose: Ask random times-table questions and keep a score\n# ------------------------------------------------\n\n# ----- Imports -----\nimport random\n\n# ----- Constants (values that do not change) -----\nNUM_QUESTIONS = 5\n\n# ----- Variables -----\nscore = 0\n\n# ----- Main program -----\nprint(\"Times-tables quiz:\", NUM_QUESTIONS, \"questions\")\n\nfor question in ___(NUM_QUESTIONS):\n    a = random.randint(2, 12)\n    b = random.randint(2, 12)\n    answer = int(input(str(a) + \" x \" + str(b) + \" = \"))\n\n    if answer == a * b:\n        print(\"Correct!\")\n        score = ___\n    else:\n        print(\"Not quite. The answer is\", a * b)\n\nprint(\"You scored\", score, \"out of\", NUM_QUESTIONS)\n",
-  "extend_ideas": [
-   "Let the player choose the times table.",
-   "Give a percentage score."
-  ]
- },
- {
-  "slug": "password-functions",
-  "title": "Functions: password checker",
-  "kind": "extend",
-  "level": "intermediate",
-  "category": "python-programs",
-  "summary": "Lesson 7: def, parameters and return.",
-  "instructions": "Never type a real password: make up practice ones. Fill the blanks so that is_long_enough() and has_capital() return the right values. Test with: abc, correcthorsebattery, Correcthorse9battery. Which one is strong, and why?",
-  "starter_code": "# ------------------------------------------------\n# Program: Password Checker\n# Author:  (your name)\n# Date:    (today's date)\n# Purpose: Check how strong a password is, using functions\n# Never type a real password. Make up practice ones.\n# ------------------------------------------------\n\n# ----- Functions -----\ndef is_long_enough(password):\n    \"\"\"Return True if the password has 12 or more characters.\"\"\"\n    return ___(password) >= 12\n\n\ndef has_number(password):\n    \"\"\"Return True if the password has at least one digit.\"\"\"\n    for character in password:\n        if character.isdigit():\n            return True\n    return False\n\n\ndef has_capital(password):\n    \"\"\"Return True if the password has at least one capital letter.\"\"\"\n    for character in password:\n        if character.isupper():\n            return ___\n    return ___\n\n\n# ----- Main program -----\npassword = input(\"Type a practice password: \")\n\npoints = 0\nif is_long_enough(password):\n    points = points + 1\nif has_number(password):\n    points = points + 1\nif has_capital(password):\n    points = points + 1\n\nif points == 3:\n    print(\"Strong password!\")\nelif points == 2:\n    print(\"OK password. Can you make it stronger?\")\nelse:\n    print(\"Weak password. Try three random words.\")\n",
-  "extend_ideas": [
-   "Add has_symbol().",
-   "Check against a list of common passwords like 'password123'.",
-   "Tell the user what to improve."
-  ]
- },
- {
-  "slug": "magic-8-ball",
-  "title": "Lists: Magic 8-ball or rock, paper, scissors",
-  "kind": "extend",
-  "level": "intermediate",
-  "category": "python-programs",
-  "summary": "Lesson 8: Lists and random.choice().",
-  "instructions": "Fill the blank to pick a random answer from the list. Run it and ask a question. Then add 5 more answers to the list.",
-  "starter_code": "# ------------------------------------------------\n# Program: Magic 8-Ball\n# Author:  (your name)\n# Date:    (today's date)\n# Purpose: Answer a question with a random answer from a list\n# ------------------------------------------------\n\n# ----- Imports -----\nimport random\n\n# ----- Variables -----\nanswers = [\"Yes!\", \"No.\", \"Maybe.\", \"Ask again later.\", \"Definitely!\", \"I don't think so.\"]\n\n# ----- Main program -----\nprint(\"Ask the Magic 8-Ball a yes/no question.\")\nquestion = input(\"Your question: \")\nprint(\"The Magic 8-Ball says:\", random.___(answers))\n",
-  "extend_ideas": [
-   "Try the Rock, Paper, Scissors activity: best of 5 against the computer."
-  ]
- },
- {
-  "slug": "rock-paper-scissors",
-  "title": "Rock, Paper, Scissors",
-  "kind": "extend",
-  "level": "intermediate",
-  "category": "python-programs",
-  "summary": "Lesson 8 Gold: best of 5 against the computer, using a list, a function and a loop.",
-  "instructions": "This program works. Run it and play. Read the winner() function: it takes two parameters and returns 'player', 'computer' or 'draw'. Then extend it.",
-  "starter_code": "# ------------------------------------------------\n# Program: Rock, Paper, Scissors\n# Author:  (your name)\n# Date:    (today's date)\n# Purpose: Play best of 5 against the computer\n# ------------------------------------------------\n\n# ----- Imports -----\nimport random\n\n# ----- Constants -----\nCHOICES = [\"rock\", \"paper\", \"scissors\"]\nROUNDS = 5\n\n# ----- Functions -----\ndef winner(player, computer):\n    \"\"\"Return 'player', 'computer' or 'draw'.\"\"\"\n    if player == computer:\n        return \"draw\"\n    if (player == \"rock\" and computer == \"scissors\") or \\\n       (player == \"paper\" and computer == \"rock\") or \\\n       (player == \"scissors\" and computer == \"paper\"):\n        return \"player\"\n    return \"computer\"\n\n\n# ----- Main program -----\nplayer_score = 0\ncomputer_score = 0\n\nfor round_number in range(ROUNDS):\n    player = input(\"rock, paper or scissors? \").lower()\n    while player not in CHOICES:\n        player = input(\"Please type rock, paper or scissors: \").lower()\n    computer = random.choice(CHOICES)\n    print(\"The computer chose\", computer)\n\n    result = winner(player, computer)\n    if result == \"player\":\n        player_score = player_score + 1\n        print(\"You win this round!\")\n    elif result == \"computer\":\n        computer_score = computer_score + 1\n        print(\"The computer wins this round.\")\n    else:\n        print(\"It's a draw.\")\n\nprint(\"Final score: you\", player_score, \"- computer\", computer_score)\n",
-  "extend_ideas": [
-   "Add 'lizard' and 'Spock' to the game.",
-   "Print a picture (ASCII art) for each choice.",
-   "Ask the player how many rounds to play."
-  ]
- },
- {
-  "slug": "own-program",
-  "title": "Own program: plan",
-  "kind": "extend",
-  "level": "intermediate",
-  "category": "python-programs",
-  "summary": "Lesson 9: Decomposition and design.",
-  "instructions": "Use this template for your own program. Fill in the header comment first. Keep every section: imports, constants, functions, main program. Build in small steps and test after every step.",
-  "starter_code": "# ------------------------------------------------\n# Program: (name of your program)\n# Author:  (your name)\n# Date:    (today's date)\n# Purpose: (one sentence: what does your program do?)\n# ------------------------------------------------\n\n# ----- Imports -----\nimport random\n\n# ----- Constants (values that do not change) -----\nMAX_TURNS = 3\n\n# ----- Functions -----\ndef say_hello(name):\n    \"\"\"Greet the player by name.\"\"\"\n    print(\"Welcome,\", name + \"!\")\n\n\n# ----- Main program -----\nplayer = input(\"What is your name? \")\nsay_hello(player)\n\n# Build your program here, one small step at a time.\n# Test after every step!\n",
-  "extend_ideas": [
-   "Text adventure idea: each room is a function, and an inventory list stores what you carry."
-  ]
- }
+  },
+  {
+    "slug": "pixel-art-smiley",
+    "title": "Pixel art 1: smiley",
+    "kind": "extend",
+    "level": "beginner",
+    "category": "pixels",
+    "summary": "A picture made from a list. Run it, then change it.",
+    "instructions": "Each letter in the list is one pixel. The dictionary turns each letter into a colour: (red, green, blue), each from 0 to 255.\n\nStep 1: Copy the code into Thonny and run it.\nStep 2: Change one letter in the list. Run it again. What changed?\nStep 3: Change the yellow to a different colour, for example (0, 160, 255).\nStep 4: Add a new letter, like \"R\": (220, 30, 30), and use it in the picture.\n\nWhen you are ready, open Pixel art 2.",
+    "target_image": "pixel-smiley-target.png",
+    "extend_tiers": [
+      {
+        "tier": "Bronze",
+        "tasks": [
+          "Change the colours.",
+          "Change the face: make it wink or look sad."
+        ]
+      },
+      {
+        "tier": "Silver",
+        "tasks": [
+          "Add 2 new colours with your own RGB numbers.",
+          "Change PIXEL to make the picture bigger or smaller."
+        ]
+      },
+      {
+        "tier": "Gold",
+        "tasks": [
+          "Make the picture 10 x 10.",
+          "Draw a second picture next to the first."
+        ]
+      }
+    ],
+    "starter_code": "# Pixel art from a list\n# Name:          Date:\n# A picture is a grid of pixels. Each letter in the list is one pixel.\n# The dictionary turns each letter into a colour: (red, green, blue), each 0 to 255.\n\nimport turtle\n\nPIXEL = 30   # the size of one pixel on the screen\n\n# ----- The picture: 8 rows of 8 pixels -----\npicture = [\n    \"..YYYY..\",\n    \".YYYYYY.\",\n    \"YYKYYKYY\",\n    \"YYYYYYYY\",\n    \"YKYYYYKY\",\n    \"YYKKKKYY\",\n    \".YYYYYY.\",\n    \"..YYYY..\",\n]\n\n# ----- What colour each letter means -----\ncolours = {\n    \".\": (255, 255, 255),   # white\n    \"Y\": (255, 204, 0),     # yellow\n    \"K\": (0, 0, 0),         # black\n}\n\n\ndef draw_pixel(x, y, colour):\n    \"\"\"Draw one square pixel. (x, y) is its top-left corner.\"\"\"\n    turtle.penup()\n    turtle.goto(x, y)\n    turtle.setheading(0)\n    turtle.pendown()\n    turtle.fillcolor(colour)\n    turtle.begin_fill()\n    for side in range(4):\n        turtle.forward(PIXEL)\n        turtle.right(90)\n    turtle.end_fill()\n\n\n# ----- Main program -----\nturtle.colormode(255)   # so colours can be (red, green, blue) numbers\nturtle.speed(0)\nturtle.hideturtle()\nturtle.tracer(0)        # draw everything at once\nturtle.pencolor(\"grey\")\n\nstart_x = -len(picture[0]) * PIXEL // 2\nstart_y = len(picture) * PIXEL // 2\n\nfor row in range(len(picture)):              # each row, top to bottom\n    for col in range(len(picture[row])):     # each pixel, left to right\n        letter = picture[row][col]\n        x = start_x + col * PIXEL\n        y = start_y - row * PIXEL\n        draw_pixel(x, y, colours[letter])\n\nturtle.update()\nturtle.done()\n"
+  },
+  {
+    "slug": "pixel-art-heart",
+    "title": "Pixel art 2: fill the gaps",
+    "kind": "extend",
+    "level": "intermediate",
+    "category": "pixels",
+    "summary": "Fill the 5 gaps to draw the heart. Then design your own picture.",
+    "instructions": "Fill each ___ so the program draws the target picture. The comments tell you what goes in each gap.\n\nGap 1: bright red has red = 255.\nGap 2: how many sides does a square have?\nGap 3: the length of this row.\nGap 4: each new row goes further down.\nGap 5: which letter are we drawing?\n\nThen design your own 8 x 8 pixel art: change the list and the colours. Plan it on squared paper first.\n\nWhen it's finished, take a screenshot of your code and picture for your portfolio.",
+    "target_image": "pixel-heart-target.png",
+    "extend_tiers": [
+      {
+        "tier": "Bronze",
+        "tasks": [
+          "Fill all 5 gaps and draw the heart."
+        ]
+      },
+      {
+        "tier": "Silver",
+        "tasks": [
+          "Design your own 8 x 8 picture with at least 3 colours."
+        ]
+      },
+      {
+        "tier": "Gold",
+        "tasks": [
+          "Make a 16 x 16 picture.",
+          "Add a second frame and draw it next to the first, like an animation."
+        ]
+      }
+    ],
+    "starter_code": "# Pixel art: fill the gaps\n# Name:          Date:\n# Fill each ___ so the program draws the target picture (a red heart).\n# Then design your own picture by changing the list and the colours.\n\nimport turtle\n\nPIXEL = 30   # the size of one pixel on the screen\n\n# ----- The picture: 8 rows of 8 pixels -----\npicture = [\n    \"........\",\n    \".RR..RR.\",\n    \"RRRRRRRR\",\n    \"RRRRRRRR\",\n    \".RRRRRR.\",\n    \"..RRRR..\",\n    \"...RR...\",\n    \"........\",\n]\n\n# ----- What colour each letter means: (red, green, blue) -----\ncolours = {\n    \".\": (255, 255, 255),   # white\n    \"R\": (___, 0, 0),       # GAP 1: bright red has red = 255\n}\n\n\ndef draw_pixel(x, y, colour):\n    \"\"\"Draw one square pixel. (x, y) is its top-left corner.\"\"\"\n    turtle.penup()\n    turtle.goto(x, y)\n    turtle.setheading(0)\n    turtle.pendown()\n    turtle.fillcolor(colour)\n    turtle.begin_fill()\n    for side in range(___):            # GAP 2: how many sides does a square have?\n        turtle.forward(PIXEL)\n        turtle.right(90)\n    turtle.end_fill()\n\n\n# ----- Main program -----\nturtle.colormode(255)\nturtle.speed(0)\nturtle.hideturtle()\nturtle.tracer(0)\nturtle.pencolor(\"grey\")\n\nstart_x = -len(picture[0]) * PIXEL // 2\nstart_y = len(picture) * PIXEL // 2\n\nfor row in range(len(picture)):\n    for col in range(len(picture[___])):     # GAP 3: the length of this row\n        letter = picture[row][col]\n        x = start_x + col * PIXEL\n        y = start_y - ___ * PIXEL            # GAP 4: each new row goes further down\n        draw_pixel(x, y, colours[___])       # GAP 5: which letter are we drawing?\n\nturtle.update()\nturtle.done()\n"
+  },
+  {
+    "slug": "pixel-filters",
+    "title": "Pixel filters",
+    "kind": "extend",
+    "level": "intermediate",
+    "category": "pixels",
+    "summary": "A filter changes the colour numbers. Make a picture brighter or grey.",
+    "instructions": "A filter is a function that changes the colour numbers of every pixel. The program draws the original on the left and the filtered copy on the right.\n\nGap 1: brighter adds 60 to each number.\nGap 2: how many numbers are we averaging?\nGap 3: which function makes it grey?\n\nRun it with FILTER = \"brighter\", then FILTER = \"greyscale\".\nQuestion: in greyscale, why does the red mouth almost disappear? (Hint: work out the average of the green and of the red.)\n\nThen copy YOUR pixel art list and colours into this program and try the filters on it.",
+    "target_image": "pixel-filter-brighter.png",
+    "extend_tiers": [
+      {
+        "tier": "Bronze",
+        "tasks": [
+          "Fill the 3 gaps.",
+          "Try both filters."
+        ]
+      },
+      {
+        "tier": "Silver",
+        "tasks": [
+          "Put your own pixel art into the program.",
+          "Make a darker() filter: take 60 away, but never go below 0."
+        ]
+      },
+      {
+        "tier": "Gold",
+        "tasks": [
+          "Make an invert() filter: 255 minus each number.",
+          "Write a function that squashes a row like 'WWWBB' into 'W3 B2'."
+        ]
+      }
+    ],
+    "starter_code": "# Pixel filters: change the numbers, change the picture\n# Name:          Date:\n# A filter is a function that changes the colour numbers of every pixel.\n# Fill each ___ , run it, then try each filter on YOUR pixel art.\n\nimport turtle\n\nPIXEL = 25\nFILTER = \"brighter\"     # try: \"none\", \"brighter\", \"greyscale\"\n\npicture = [\n    \"..GGGG..\",\n    \".GGGGGG.\",\n    \"GGWGGWGG\",\n    \"GGBGGBGG\",\n    \"GGGGGGGG\",\n    \"GGRRRRGG\",\n    \".GGGGGG.\",\n    \"..G..G..\",\n]\n\ncolours = {\n    \".\": (255, 255, 255),   # white\n    \"G\": (40, 160, 70),     # green\n    \"W\": (250, 250, 250),   # white (eyes)\n    \"B\": (20, 40, 120),     # dark blue\n    \"R\": (200, 40, 40),     # red\n}\n\n\ndef brighter(colour):\n    \"\"\"Make a colour lighter: add 60 to each number, but never go over 255.\"\"\"\n    r, g, b = colour\n    return (min(r + 60, 255), min(g + 60, 255), min(b + ___, 255))   # GAP 1\n\n\ndef greyscale(colour):\n    \"\"\"Turn a colour grey: every number becomes the average of red, green and blue.\"\"\"\n    r, g, b = colour\n    grey = (r + g + b) // ___          # GAP 2: how many numbers are we averaging?\n    return (grey, grey, grey)\n\n\ndef apply_filter(colour):\n    \"\"\"Choose which filter to use.\"\"\"\n    if FILTER == \"brighter\":\n        return brighter(colour)\n    elif FILTER == \"greyscale\":\n        return ___(colour)              # GAP 3: which function makes it grey?\n    else:\n        return colour\n\n\ndef draw_pixel(x, y, colour):\n    \"\"\"Draw one square pixel. (x, y) is its top-left corner.\"\"\"\n    turtle.penup()\n    turtle.goto(x, y)\n    turtle.setheading(0)\n    turtle.pendown()\n    turtle.fillcolor(colour)\n    turtle.begin_fill()\n    for side in range(4):\n        turtle.forward(PIXEL)\n        turtle.right(90)\n    turtle.end_fill()\n\n\ndef draw_picture(start_x, start_y, use_filter):\n    \"\"\"Draw the whole picture, with or without the filter.\"\"\"\n    for row in range(len(picture)):\n        for col in range(len(picture[row])):\n            colour = colours[picture[row][col]]\n            if use_filter:\n                colour = apply_filter(colour)\n            draw_pixel(start_x + col * PIXEL, start_y - row * PIXEL, colour)\n\n\n# ----- Main program: the original on the left, the filtered copy on the right -----\nturtle.colormode(255)\nturtle.speed(0)\nturtle.hideturtle()\nturtle.tracer(0)\nturtle.pencolor(\"grey\")\n\ndraw_picture(-230, 100, False)\ndraw_picture(30, 100, True)\n\nturtle.update()\nturtle.done()\n"
+  }
 ]

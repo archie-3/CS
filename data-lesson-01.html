@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>It&#x27;s all numbers · Lesson 1: Ones and zeros</title>
+<meta name="claude:search" content="Year 9 computing lesson 1 of the data representation unit: Ones and zeros. Binary: bits, bytes and counting. Diagnostic questions, interactive tasks, a challenge zone with GCSE-style questions, and a fill-the-gaps plenary.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{--ink:#102a43;--acc:#0b6e6e;--gold:#f0b429;--lt:#e6f4f1;--line:#cfe3df;--exc:#fff3c4;--muted:#4a5560}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font-family:"Atkinson Hyperlegible",system-ui,sans-serif;color:#17202a;background:#fff;font-size:18px;line-height:1.55}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+h1,h2,h3{font-family:Lexend,sans-serif;line-height:1.15}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.hero{background:var(--ink);color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='40'%3E%3Ctext x='4' y='16' font-family='monospace' font-size='13' fill='%23ffffff' fill-opacity='.07'%3E1 0%3C/text%3E%3Ctext x='30' y='34' font-family='monospace' font-size='13' fill='%23ffffff' fill-opacity='.07'%3E0 1%3C/text%3E%3C/svg%3E")}
+.hin{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:24px;align-items:center;padding:30px 20px 26px}
+.kick{color:var(--gold);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px;margin:0 0 6px}
+.hero h1{font-size:clamp(32px,5vw,48px);margin:0 0 8px}
+.hero p.sub{margin:0;opacity:.92;max-width:62ch}
+.badge{width:110px;height:110px}
+@media(max-width:620px){.hin{grid-template-columns:1fr}.badge{display:none}}
+h2{font-size:26px;color:var(--ink);margin:30px 0 10px}
+h3{margin:0 0 8px;font-size:19px;color:var(--acc)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+.box{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:16px}
+.box ul,.box ol{margin:0;padding-left:24px}.box li{margin:4px 0}.box p{margin:0}
+.lo{background:var(--lt);border:0}
+.ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+@media (max-width:760px){.ladder{grid-template-columns:1fr}}
+.ladder div{background:#fff;border-radius:12px;padding:10px 12px}
+.ladder b{display:block;font-size:15px;color:var(--ink)}
+.ladder .s{outline:3px solid var(--acc)}.ladder .x{background:var(--exc)}
+.starter{background:var(--ink);color:#fff;border:0}.starter h3{color:var(--gold)}
+.gd{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.gd{grid-template-columns:1fr}}
+.gd div{border-radius:12px;padding:12px 14px}.gd .good{background:#dcfce7}.gd .bad{background:#fee2e2}
+.gd b{display:block;margin-bottom:2px}
+.words ul{list-style:none;padding:0;columns:2;column-gap:28px}.words li{break-inside:avoid;margin:0 0 8px}.words b{color:var(--acc)}
+@media (max-width:760px){.words ul{columns:1}}
+.help{background:#e9f2ff;border:0}.recap{background:var(--exc);border:0}.go{background:#ede9fe;border:0}.plenary{background:var(--lt);border:0}.results{border-style:dashed}.task .game{border:0;padding:0;margin:8px 0 0}.beads{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px;margin:12px 0 0;font-family:"JetBrains Mono",monospace;font-size:16px}.beads span{background:var(--lt);border-radius:8px;padding:5px 8px}.beads b{display:inline-block;width:22px;font-family:Lexend,sans-serif}.challenge{background:var(--exc);border:0}
+.btn{display:inline-block;margin:10px 10px 0 0;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:10px}
+.port{background:#fff;border:2px dashed var(--line);border-radius:14px;padding:12px 16px;color:var(--muted)}
+.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:24px 0 40px}
+.pn a{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 16px;color:var(--acc);font-weight:700;text-decoration:none}
+.pn a:hover{border-color:var(--acc)}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:0 0 10px}
+.card{display:block;background:var(--lt);border:2px solid transparent;border-radius:16px;padding:14px 16px;text-decoration:none;color:#17202a;transition:transform .15s,border-color .15s}
+.card:hover,.card:focus-visible{border-color:var(--acc);transform:translateY(-2px)}
+.card .n{font-family:Lexend,sans-serif;font-size:26px;font-weight:700;color:var(--acc);line-height:1}
+.card b{display:block;font-family:Lexend,sans-serif;font-size:18px;margin:6px 0 4px}
+.card small{color:#6b4e00;font-weight:700;font-size:14px}
+.tools .card{background:#fff;border-color:var(--line)}
+
+.q{background:var(--lt);border-radius:14px;padding:14px 16px;margin-bottom:12px}.q p{margin:0 0 10px;font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--acc);background:#fff;color:var(--acc);cursor:pointer;text-align:left}
+.opt:hover{background:var(--acc);color:#fff}.opt[disabled]{cursor:default;opacity:.5}.opt.picked{background:var(--acc);color:#fff;opacity:1}
+.fb{display:none;margin-top:10px;padding:10px 12px;border-radius:10px}.fb.ok{display:block;background:#e3f4ea;color:#14532d}.fb.no{display:block;background:#fbe5e3;color:#7f1d1d}
+.score{font-weight:700;color:var(--acc);margin:4px 0 8px}
+.trow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.trow .tq{min-width:220px;font-weight:700}.trow input{width:200px}
+.trow select,.plen select{font:inherit;font-size:17px;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:#fff}
+.plen select.ok{border-color:#16a34a;background:#e3f4ea}.plen select.no{border-color:#dc2626;background:#fbe5e3}
+.tm{font-weight:700;font-size:20px}.tm.ok{color:#14532d}.tm.no{color:#8a1c1c}
+.plen{line-height:2.4;font-size:19px}
+.gq{background:var(--lt);border-radius:14px;padding:14px 16px;margin-bottom:12px}.gq p{margin:0 0 8px}
+.gq textarea{font:inherit;width:100%;border:2px solid var(--line);border-radius:10px;padding:8px 10px}
+.marks{color:#6b4e00;font-weight:700}.model{background:#fff;border-radius:10px;padding:10px 12px;margin-top:8px}.model p{margin:0 0 6px}
+.bin{font-family:'JetBrains Mono',monospace;font-weight:700;margin:10px 0;padding-left:28px;font-size:18px}
+.res-list{margin:6px 0 10px;padding-left:22px}
+
+.game{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 16px}
+.game h3{margin:0 0 6px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.gbtn{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--acc);background:#fff;color:var(--acc);cursor:pointer}
+.gbtn:hover{background:var(--acc);color:#fff}
+.gbtn.main{background:var(--acc);color:#fff}
+.out{font-weight:700;color:var(--ink);font-size:20px}
+.msg{min-height:28px;font-weight:700;margin:8px 0 0}
+.msg.ok{color:#14532d}.msg.no{color:#8a1c1c}
+.bcards{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin:12px 0}
+.bcard{font:inherit;min-height:84px;border-radius:12px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:4px}
+.bcard b{font-size:22px}.bcard small{font-size:14px;color:#4a5560}
+.bcard[aria-pressed="true"]{background:var(--ink);color:#fff}.bcard[aria-pressed="true"] small{color:#d9e2ec}
+@media(max-width:560px){.bcards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.big{font-size:34px;font-weight:700;color:var(--acc);font-family:Lexend,sans-serif}
+.codes{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin:10px 0;font-size:15px}
+.codes span{background:var(--lt);border-radius:8px;padding:4px 6px;text-align:center}
+input[type=text]{font:inherit;font-size:18px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;min-height:44px;width:min(100%,420px)}
+input[type=range]{width:min(100%,360px);accent-color:var(--acc)}
+.sw{width:120px;height:120px;border-radius:14px;border:2px solid var(--line)}
+.sliders label{display:grid;grid-template-columns:70px minmax(0,1fr) 48px;gap:10px;align-items:center;margin:6px 0;font-weight:700}
+.hl{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin:12px 0}
+.hl .card2{background:var(--lt);border-radius:14px;padding:14px;text-align:center;min-height:120px;display:grid;align-content:center}
+.hl .card2 b{font-size:20px}.hl .card2 span{color:#4a5560}
+@media(max-width:560px){.hl{grid-template-columns:1fr}}
+canvas{max-width:100%;height:auto;border-radius:12px;border:2px solid var(--line);background:#fff}
+.grid8{display:grid;grid-template-columns:repeat(8,34px);gap:2px;margin:10px 0}
+.grid8 button{width:34px;height:34px;border:1px solid #9aa5b1;background:#fff;padding:0;cursor:pointer}
+.grid8 button.on{background:#102a43}
+.pix{display:grid;gap:1px;background:#9aa5b1;border:1px solid #9aa5b1;width:max-content}
+.pix span{width:28px;height:28px;display:grid;place-items:center;font-size:9px;font-weight:700}
+.res{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end}
+.res figure{margin:0;text-align:center}.res figcaption{font-size:15px;margin-top:4px}
+</style>
+<!--cl-frame--><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap"><link rel="stylesheet" href="site.css"><!--/cl-frame--></head>
+<body>
+<!--cl-frame--><div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb"><a href="data-rep.html">Year 9 › It&#x27;s all numbers</a></span></div><!--/cl-frame--><header class="hero"><div class="wrap hin"><div><p class="kick">Year 9 · It&#x27;s all numbers · Lesson 1 of 7</p><h1>Ones and zeros</h1><p class="sub">Binary: bits, bytes and counting</p></div><svg class="badge" viewBox="0 0 110 110" aria-hidden="true"><rect x="10" y="10" width="16" height="16" rx="3" fill="#0b6e6e"/><rect x="28" y="10" width="16" height="16" rx="3" fill="#f0b429"/><rect x="46" y="10" width="16" height="16" rx="3" fill="#f0b429"/><rect x="64" y="10" width="16" height="16" rx="3" fill="#f0b429"/><rect x="82" y="10" width="16" height="16" rx="3" fill="#0b6e6e"/><rect x="10" y="28" width="16" height="16" rx="3" fill="#f0b429"/><rect x="28" y="28" width="16" height="16" rx="3" fill="#102a43"/><rect x="46" y="28" width="16" height="16" rx="3" fill="#f0b429"/><rect x="64" y="28" width="16" height="16" rx="3" fill="#102a43"/><rect x="82" y="28" width="16" height="16" rx="3" fill="#f0b429"/><rect x="10" y="46" width="16" height="16" rx="3" fill="#f0b429"/><rect x="28" y="46" width="16" height="16" rx="3" fill="#f0b429"/><rect x="46" y="46" width="16" height="16" rx="3" fill="#f0b429"/><rect x="64" y="46" width="16" height="16" rx="3" fill="#f0b429"/><rect x="82" y="46" width="16" height="16" rx="3" fill="#f0b429"/><rect x="10" y="64" width="16" height="16" rx="3" fill="#f0b429"/><rect x="28" y="64" width="16" height="16" rx="3" fill="#102a43"/><rect x="46" y="64" width="16" height="16" rx="3" fill="#102a43"/><rect x="64" y="64" width="16" height="16" rx="3" fill="#102a43"/><rect x="82" y="64" width="16" height="16" rx="3" fill="#f0b429"/><rect x="10" y="82" width="16" height="16" rx="3" fill="#0b6e6e"/><rect x="28" y="82" width="16" height="16" rx="3" fill="#f0b429"/><rect x="46" y="82" width="16" height="16" rx="3" fill="#f0b429"/><rect x="64" y="82" width="16" height="16" rx="3" fill="#f0b429"/><rect x="82" y="82" width="16" height="16" rx="3" fill="#0b6e6e"/><text x="55" y="106" text-anchor="middle" font-family="monospace" font-size="11" fill="#fff" fill-opacity=".8">01101</text></svg></div></header>
+<main class="wrap">
+<div class="box lo" style="margin-top:28px"><h3>Learning objective</h3><p>To find out why computers store everything as 1s and 0s, and how bits make numbers.</p><div class="ladder"><div><b>Developing</b>I can say that a bit is a 1 or a 0.</div><div class="s"><b>Secure</b>I can turn an 8-bit binary number into a normal number.</div><div class="x"><b>Excelling</b>I can explain why the biggest 8-bit number is 255.</div></div></div>
+<div class="box recap"><h3>Remember</h3><p><b>A computer is billions of switches: on = 1, off = 0.</b></p><ul><li>8 bits make 1 byte.</li><li>Each column has a place value: 128, 64, 32, 16, 8, 4, 2, 1.</li><li>Add up the columns that are on (1) to get the number.</li></ul></div>
+<div class="box words"><h3>Key words to learn</h3><ul><li><b>binary</b>: A number system that only uses 1 and 0.</li><li><b>bit</b>: One binary digit: a 1 or a 0.</li><li><b>byte</b>: A group of 8 bits.</li><li><b>place value</b>: What each column is worth: 128, 64, 32, 16, 8, 4, 2, 1.</li><li><b>switch</b>: Something that is on (1) or off (0). A computer has billions.</li></ul></div>
+<h2>Tasks</h2>
+<div class="box task"><h3>Task 1: Check your understanding</h3><p style="margin:0 0 8px">Answer each question. You will see straight away if you are right, and why.</p><div class="w" data-kind="quiz"><script type="application/json">{"qs": [["What does one bit store?", ["A 1 or a 0", "Any number from 0 to 9", "One letter", "8 numbers"], 0, "A bit is one binary digit: just 1 or 0, like a switch."], ["What number is 00000110?", ["6", "110", "3", "12"], 0, "The 4 and the 2 columns are on: 4 + 2 = 6. It is not one hundred and ten!"], ["How many bits are in a byte?", ["8", "2", "10", "1000"], 0, "A byte is a group of 8 bits."], ["Which binary number is 9?", ["00001001", "00000009", "00010001", "10010000"], 0, "9 = 8 + 1, so the 8 and the 1 columns are on. Binary only uses 1 and 0, never 9."], ["What is the biggest number 8 bits can make?", ["255", "256", "128", "99999999"], 0, "128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255. We start counting at 0, so 8 bits make 256 different numbers: 0 to 255."]], "name": "Task 1: Check your understanding"}</script></div></div><div class="box task"><h3>Task 2: Binary card race</h3><p style="margin:0 0 8px">Click the cards to make each target number. How many can you make in 2 minutes?</p>
+<div class="game" id="g-binary">
+  <div class="row"><span>Make this number:</span><span class="big" id="bTarget">?</span><button class="gbtn main" id="bStart">Start (2 minutes)</button><span class="out" id="bTime"></span></div>
+  <div class="bcards" id="bCards"></div>
+  <div class="row"><span>Binary: <b id="bBin">00000000</b></span><span>Number: <b id="bNum">0</b></span><span>Score: <b id="bScore">0</b></span></div>
+  <p class="msg" id="bMsg" aria-live="polite"></p>
+</div>
+<script>
+{const V=[128,64,32,16,8,4,2,1],T=[5,9,12,17,25,33,42,64,77,100,129,150,200,222,255,1,31,99,170,240];
+const box=document.getElementById('bCards');let on=Array(8).fill(0),score=0,target=null,timer=null,left=0;
+V.forEach((v,i)=>{const b=document.createElement('button');b.className='bcard';b.setAttribute('aria-pressed','false');b.innerHTML='<b>'+v+'</b><small>off (0)</small>';
+b.onclick=()=>{on[i]=1-on[i];b.setAttribute('aria-pressed',on[i]?'true':'false');b.querySelector('small').textContent=on[i]?'on (1)':'off (0)';upd()};box.appendChild(b)});
+function val(){return on.reduce((s,x,i)=>s+x*V[i],0)}
+function upd(){document.getElementById('bBin').textContent=on.join('');document.getElementById('bNum').textContent=val();
+ if(target!==null&&val()===target){score++;document.getElementById('bScore').textContent=score;msg('Correct! '+target+' = '+on.join(''),'ok');next()}}
+function msg(t,c){const m=document.getElementById('bMsg');m.textContent=t;m.className='msg '+(c||'')}
+function next(){let t;do{t=T[Math.floor(Math.random()*T.length)]}while(t===target);target=t;document.getElementById('bTarget').textContent=t}
+document.getElementById('bStart').onclick=()=>{score=0;document.getElementById('bScore').textContent=0;left=120;next();clearInterval(timer);
+ document.getElementById('bTime').textContent='2:00';timer=setInterval(()=>{left--;const s=String(left%60).padStart(2,'0');document.getElementById('bTime').textContent=Math.floor(left/60)+':'+s;
+ if(left<=0){clearInterval(timer);target=null;document.getElementById('bTarget').textContent='—';msg('Time! Your score: '+score+'. Screenshot it for your portfolio.','ok')}},1000)};}
+</script></div><div class="box task"><h3>Task 3: Binary to number</h3><p style="margin:0 0 8px">Turn each binary number into a normal number. Add the place values of the 1s.</p><div class="w" data-kind="typed"><script type="application/json">{"items": [["00000011", ["3"]], ["00001010", ["10"]], ["00010000", ["16"]], ["00100101", ["37"]], ["10000001", ["129"]], ["11111111", ["255"]]], "name": "Task 3: Binary to number"}</script></div></div><div class="box task"><h3>Task 4: Number to binary</h3><p style="margin:0 0 8px">Write each number in 8-bit binary. Start with 128: is it on or off? Then 64, 32 ...</p><div class="w" data-kind="typed"><script type="application/json">{"items": [["4", ["00000100", "100"]], ["12", ["00001100", "1100"]], ["21", ["00010101", "10101"]], ["64", ["01000000", "1000000"]], ["100", ["01100100", "1100100"]], ["200", ["11001000", "11001000"]]], "name": "Task 4: Number to binary"}</script></div></div><div class="box task"><h3>Task 5: The 255 mystery</h3><p style="margin:0 0 8px">Think, then write your answer in one sentence.</p><ol><li>Turn ALL 8 cards on in Task 2. What number is it?</li><li>Can 8 bits make 256? Why not?</li><li>Old games stored the level in one byte. What happens after level 255?</li><li>Write your answer in one sentence: &#x27;The biggest 8-bit number is ___ because ___.&#x27;</li></ol></div>
+
+<h2>Challenge zone</h2>
+<p style="margin:0 0 12px">Finished the tasks? These are harder. Try as many as you can, and screenshot the ones you finish.</p>
+<div class="box task"><h3>C1: Spot the pattern</h3><p style="margin:0 0 8px">Look at these: 00000001 = 1, 00000010 = 2, 00000100 = 4, 00001000 = 8.</p><div class="w" data-kind="quiz"><script type="application/json">{"qs": [["What happens to the number when every 1 moves one place to the left?", ["It doubles", "It goes up by 1", "It halves", "It stays the same"], 0, "Each column is worth double the one on its right, so the number doubles."], ["00000101 is 5. What is 00001010?", ["10", "6", "5", "50"], 0, "The 1s moved one place left, so 5 doubles to 10."], ["Look at the right-hand bit (the 1 column). What does it tell you?", ["If the number is odd or even", "If the number is big", "Nothing", "If the number is over 100"], 0, "If the 1 column is on, the number is odd."]], "name": "C1: Spot the pattern"}</script></div></div><div class="box task"><h3>C2: GCSE-style questions</h3><div class="w" data-kind="gcse"><script type="application/json">{"qs": [["Convert the binary number 10110010 into denary. Show your working.", 2], ["Explain why computers use binary.", 2], ["How many different numbers can 4 bits make?", 1]], "name": "C2: GCSE-style questions"}</script></div></div><div class="box task"><h3>C3: Make your own: a binary bead bracelet</h3><p style="margin:0 0 8px">Every letter is stored as 8 bits. Make your initials in binary with real beads.</p><ol><li>Choose two colours of bead: one colour = 1, the other = 0.</li><li>Find your initials in the table below. Each letter is 8 beads.</li><li>Thread the beads in order, left to right. Leave a gap (or a different bead) between letters.</li><li>Swap with a partner. Can they decode your initials using the table?</li></ol><div class="beads"><span><b>A</b>01000001</span><span><b>B</b>01000010</span><span><b>C</b>01000011</span><span><b>D</b>01000100</span><span><b>E</b>01000101</span><span><b>F</b>01000110</span><span><b>G</b>01000111</span><span><b>H</b>01001000</span><span><b>I</b>01001001</span><span><b>J</b>01001010</span><span><b>K</b>01001011</span><span><b>L</b>01001100</span><span><b>M</b>01001101</span><span><b>N</b>01001110</span><span><b>O</b>01001111</span><span><b>P</b>01010000</span><span><b>Q</b>01010001</span><span><b>R</b>01010010</span><span><b>S</b>01010011</span><span><b>T</b>01010100</span><span><b>U</b>01010101</span><span><b>V</b>01010110</span><span><b>W</b>01010111</span><span><b>X</b>01011000</span><span><b>Y</b>01011001</span><span><b>Z</b>01011010</span></div></div>
+<div class="box go"><h3>Go further</h3><p>Flip the cards to make numbers, then try the harder modes.</p><a class="btn" href="https://www.csfieldguide.org.nz/en/interactives/binary-cards/" target="_blank" rel="noopener">CS Field Guide: Binary Cards ↗</a></div>
+<div class="box plenary"><h3>Plenary: check yourself</h3><p style="margin:0 0 6px">Choose the missing word for each gap, then press Check.</p><div class="w" data-kind="plenary"><script type="application/json">{"sentence": "A {0} is a 1 or a 0. 8 bits make a {1}. The biggest 8-bit number is {2}.", "answers": ["bit", "byte", "255"], "extra": ["256", "nibble"], "name": "Plenary"}</script></div></div>
+<div class="box results"><h3>My results</h3><p style="margin:0">Your scores, and how many tries each question took, appear here as you check each task. Copy them into your portfolio.</p><ul class="res-list" id="resList"></ul><button class="gbtn" id="resCopy">Copy my results</button><p id="resNote" class="msg" aria-live="polite"></p></div>
+<div class="box help"><h3>Need help?</h3><p>Use the place value cards: add up the cards that are on (1).</p></div>
+<p class="port">Screenshot your work and paste it into your digital portfolio.</p>
+<nav class="pn" aria-label="Lessons"><a href="data-rep.html">← All lessons</a><a href="data-lesson-02.html">Lesson 2 →</a></nav>
+</main>
+<script src="data-rep.js"></script>
+</body>
+</html>

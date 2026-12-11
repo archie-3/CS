@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>It&#x27;s all numbers · Lesson 5: Sound into numbers</title>
+<meta name="claude:search" content="Year 9 computing lesson 5 of the data representation unit: Sound into numbers. Sound waves and sampling. Diagnostic questions, interactive tasks, a challenge zone with GCSE-style questions, and a fill-the-gaps plenary.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{--ink:#102a43;--acc:#0b6e6e;--gold:#f0b429;--lt:#e6f4f1;--line:#cfe3df;--exc:#fff3c4;--muted:#4a5560}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font-family:"Atkinson Hyperlegible",system-ui,sans-serif;color:#17202a;background:#fff;font-size:18px;line-height:1.55}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+h1,h2,h3{font-family:Lexend,sans-serif;line-height:1.15}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.hero{background:var(--ink);color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='40'%3E%3Ctext x='4' y='16' font-family='monospace' font-size='13' fill='%23ffffff' fill-opacity='.07'%3E1 0%3C/text%3E%3Ctext x='30' y='34' font-family='monospace' font-size='13' fill='%23ffffff' fill-opacity='.07'%3E0 1%3C/text%3E%3C/svg%3E")}
+.hin{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:24px;align-items:center;padding:30px 20px 26px}
+.kick{color:var(--gold);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px;margin:0 0 6px}
+.hero h1{font-size:clamp(32px,5vw,48px);margin:0 0 8px}
+.hero p.sub{margin:0;opacity:.92;max-width:62ch}
+.badge{width:110px;height:110px}
+@media(max-width:620px){.hin{grid-template-columns:1fr}.badge{display:none}}
+h2{font-size:26px;color:var(--ink);margin:30px 0 10px}
+h3{margin:0 0 8px;font-size:19px;color:var(--acc)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+.box{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:16px}
+.box ul,.box ol{margin:0;padding-left:24px}.box li{margin:4px 0}.box p{margin:0}
+.lo{background:var(--lt);border:0}
+.ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+@media (max-width:760px){.ladder{grid-template-columns:1fr}}
+.ladder div{background:#fff;border-radius:12px;padding:10px 12px}
+.ladder b{display:block;font-size:15px;color:var(--ink)}
+.ladder .s{outline:3px solid var(--acc)}.ladder .x{background:var(--exc)}
+.starter{background:var(--ink);color:#fff;border:0}.starter h3{color:var(--gold)}
+.gd{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.gd{grid-template-columns:1fr}}
+.gd div{border-radius:12px;padding:12px 14px}.gd .good{background:#dcfce7}.gd .bad{background:#fee2e2}
+.gd b{display:block;margin-bottom:2px}
+.words ul{list-style:none;padding:0;columns:2;column-gap:28px}.words li{break-inside:avoid;margin:0 0 8px}.words b{color:var(--acc)}
+@media (max-width:760px){.words ul{columns:1}}
+.help{background:#e9f2ff;border:0}.recap{background:var(--exc);border:0}.go{background:#ede9fe;border:0}.plenary{background:var(--lt);border:0}.results{border-style:dashed}.task .game{border:0;padding:0;margin:8px 0 0}.beads{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px;margin:12px 0 0;font-family:"JetBrains Mono",monospace;font-size:16px}.beads span{background:var(--lt);border-radius:8px;padding:5px 8px}.beads b{display:inline-block;width:22px;font-family:Lexend,sans-serif}.challenge{background:var(--exc);border:0}
+.btn{display:inline-block;margin:10px 10px 0 0;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:10px}
+.port{background:#fff;border:2px dashed var(--line);border-radius:14px;padding:12px 16px;color:var(--muted)}
+.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:24px 0 40px}
+.pn a{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 16px;color:var(--acc);font-weight:700;text-decoration:none}
+.pn a:hover{border-color:var(--acc)}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:0 0 10px}
+.card{display:block;background:var(--lt);border:2px solid transparent;border-radius:16px;padding:14px 16px;text-decoration:none;color:#17202a;transition:transform .15s,border-color .15s}
+.card:hover,.card:focus-visible{border-color:var(--acc);transform:translateY(-2px)}
+.card .n{font-family:Lexend,sans-serif;font-size:26px;font-weight:700;color:var(--acc);line-height:1}
+.card b{display:block;font-family:Lexend,sans-serif;font-size:18px;margin:6px 0 4px}
+.card small{color:#6b4e00;font-weight:700;font-size:14px}
+.tools .card{background:#fff;border-color:var(--line)}
+
+.q{background:var(--lt);border-radius:14px;padding:14px 16px;margin-bottom:12px}.q p{margin:0 0 10px;font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--acc);background:#fff;color:var(--acc);cursor:pointer;text-align:left}
+.opt:hover{background:var(--acc);color:#fff}.opt[disabled]{cursor:default;opacity:.5}.opt.picked{background:var(--acc);color:#fff;opacity:1}
+.fb{display:none;margin-top:10px;padding:10px 12px;border-radius:10px}.fb.ok{display:block;background:#e3f4ea;color:#14532d}.fb.no{display:block;background:#fbe5e3;color:#7f1d1d}
+.score{font-weight:700;color:var(--acc);margin:4px 0 8px}
+.trow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.trow .tq{min-width:220px;font-weight:700}.trow input{width:200px}
+.trow select,.plen select{font:inherit;font-size:17px;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:#fff}
+.plen select.ok{border-color:#16a34a;background:#e3f4ea}.plen select.no{border-color:#dc2626;background:#fbe5e3}
+.tm{font-weight:700;font-size:20px}.tm.ok{color:#14532d}.tm.no{color:#8a1c1c}
+.plen{line-height:2.4;font-size:19px}
+.gq{background:var(--lt);border-radius:14px;padding:14px 16px;margin-bottom:12px}.gq p{margin:0 0 8px}
+.gq textarea{font:inherit;width:100%;border:2px solid var(--line);border-radius:10px;padding:8px 10px}
+.marks{color:#6b4e00;font-weight:700}.model{background:#fff;border-radius:10px;padding:10px 12px;margin-top:8px}.model p{margin:0 0 6px}
+.bin{font-family:'JetBrains Mono',monospace;font-weight:700;margin:10px 0;padding-left:28px;font-size:18px}
+.res-list{margin:6px 0 10px;padding-left:22px}
+
+.game{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 16px}
+.game h3{margin:0 0 6px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.gbtn{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--acc);background:#fff;color:var(--acc);cursor:pointer}
+.gbtn:hover{background:var(--acc);color:#fff}
+.gbtn.main{background:var(--acc);color:#fff}
+.out{font-weight:700;color:var(--ink);font-size:20px}
+.msg{min-height:28px;font-weight:700;margin:8px 0 0}
+.msg.ok{color:#14532d}.msg.no{color:#8a1c1c}
+.bcards{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin:12px 0}
+.bcard{font:inherit;min-height:84px;border-radius:12px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:4px}
+.bcard b{font-size:22px}.bcard small{font-size:14px;color:#4a5560}
+.bcard[aria-pressed="true"]{background:var(--ink);color:#fff}.bcard[aria-pressed="true"] small{color:#d9e2ec}
+@media(max-width:560px){.bcards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.big{font-size:34px;font-weight:700;color:var(--acc);font-family:Lexend,sans-serif}
+.codes{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin:10px 0;font-size:15px}
+.codes span{background:var(--lt);border-radius:8px;padding:4px 6px;text-align:center}
+input[type=text]{font:inherit;font-size:18px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;min-height:44px;width:min(100%,420px)}
+input[type=range]{width:min(100%,360px);accent-color:var(--acc)}
+.sw{width:120px;height:120px;border-radius:14px;border:2px solid var(--line)}
+.sliders label{display:grid;grid-template-columns:70px minmax(0,1fr) 48px;gap:10px;align-items:center;margin:6px 0;font-weight:700}
+.hl{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin:12px 0}
+.hl .card2{background:var(--lt);border-radius:14px;padding:14px;text-align:center;min-height:120px;display:grid;align-content:center}
+.hl .card2 b{font-size:20px}.hl .card2 span{color:#4a5560}
+@media(max-width:560px){.hl{grid-template-columns:1fr}}
+canvas{max-width:100%;height:auto;border-radius:12px;border:2px solid var(--line);background:#fff}
+.grid8{display:grid;grid-template-columns:repeat(8,34px);gap:2px;margin:10px 0}
+.grid8 button{width:34px;height:34px;border:1px solid #9aa5b1;background:#fff;padding:0;cursor:pointer}
+.grid8 button.on{background:#102a43}
+.pix{display:grid;gap:1px;background:#9aa5b1;border:1px solid #9aa5b1;width:max-content}
+.pix span{width:28px;height:28px;display:grid;place-items:center;font-size:9px;font-weight:700}
+.res{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end}
+.res figure{margin:0;text-align:center}.res figcaption{font-size:15px;margin-top:4px}
+</style>
+<!--cl-frame--><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap"><link rel="stylesheet" href="site.css"><!--/cl-frame--></head>
+<body>
+<!--cl-frame--><div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb"><a href="data-rep.html">Year 9 › It&#x27;s all numbers</a></span></div><!--/cl-frame--><header class="hero"><div class="wrap hin"><div><p class="kick">Year 9 · It&#x27;s all numbers · Lesson 5 of 7</p><h1>Sound into numbers</h1><p class="sub">Sound waves and sampling</p></div><svg class="badge" viewBox="0 0 110 110" aria-hidden="true"><rect x="10" y="10" width="16" height="16" rx="3" fill="#0b6e6e"/><rect x="28" y="10" width="16" height="16" rx="3" fill="#f0b429"/><rect x="46" y="10" width="16" height="16" rx="3" fill="#f0b429"/><rect x="64" y="10" width="16" height="16" rx="3" fill="#f0b429"/><rect x="82" y="10" width="16" height="16" rx="3" fill="#0b6e6e"/><rect x="10" y="28" width="16" height="16" rx="3" fill="#f0b429"/><rect x="28" y="28" width="16" height="16" rx="3" fill="#102a43"/><rect x="46" y="28" width="16" height="16" rx="3" fill="#f0b429"/><rect x="64" y="28" width="16" height="16" rx="3" fill="#102a43"/><rect x="82" y="28" width="16" height="16" rx="3" fill="#f0b429"/><rect x="10" y="46" width="16" height="16" rx="3" fill="#f0b429"/><rect x="28" y="46" width="16" height="16" rx="3" fill="#f0b429"/><rect x="46" y="46" width="16" height="16" rx="3" fill="#f0b429"/><rect x="64" y="46" width="16" height="16" rx="3" fill="#f0b429"/><rect x="82" y="46" width="16" height="16" rx="3" fill="#f0b429"/><rect x="10" y="64" width="16" height="16" rx="3" fill="#f0b429"/><rect x="28" y="64" width="16" height="16" rx="3" fill="#102a43"/><rect x="46" y="64" width="16" height="16" rx="3" fill="#102a43"/><rect x="64" y="64" width="16" height="16" rx="3" fill="#102a43"/><rect x="82" y="64" width="16" height="16" rx="3" fill="#f0b429"/><rect x="10" y="82" width="16" height="16" rx="3" fill="#0b6e6e"/><rect x="28" y="82" width="16" height="16" rx="3" fill="#f0b429"/><rect x="46" y="82" width="16" height="16" rx="3" fill="#f0b429"/><rect x="64" y="82" width="16" height="16" rx="3" fill="#f0b429"/><rect x="82" y="82" width="16" height="16" rx="3" fill="#0b6e6e"/><text x="55" y="106" text-anchor="middle" font-family="monospace" font-size="11" fill="#fff" fill-opacity=".8">01101</text></svg></div></header>
+<main class="wrap">
+<div class="box lo" style="margin-top:28px"><h3>Learning objective</h3><p>To find out how sound is turned into numbers by sampling.</p><div class="ladder"><div><b>Developing</b>I can say that sound is a wave.</div><div class="s"><b>Secure</b>I can explain that more samples give better sound but bigger files.</div><div class="x"><b>Excelling</b>I can explain why phone calls and voice notes sound worse than music.</div></div></div>
+<div class="box recap"><h3>Remember</h3><p><b>Sound is a wave. The computer measures it many times a second.</b></p><ul><li>A microphone turns the sound wave into a signal.</li><li>Each measurement is a sample: one number.</li><li>More samples = better sound, but a bigger file.</li></ul></div>
+<div class="box words"><h3>Key words to learn</h3><ul><li><b>sound wave</b>: Sound moves through the air as a wave.</li><li><b>sample</b>: One measurement of the wave, saved as a number.</li><li><b>sample rate</b>: How many samples are taken every second.</li><li><b>quality</b>: How good the sound is. More samples = better quality.</li><li><b>microphone</b>: Turns the sound wave into a signal the computer can measure.</li></ul></div>
+<h2>Tasks</h2>
+<div class="box task"><h3>Task 1: Check your understanding</h3><p style="margin:0 0 8px">Answer each question. You will see straight away if you are right, and why.</p><div class="w" data-kind="quiz"><script type="application/json">{"qs": [["Sound travels through the air as a...", ["Wave", "Pixel", "Byte", "Light"], 0, "Sound is a vibration that moves as a wave."], ["What is a sample?", ["One measurement of the wave, saved as a number", "A short song", "A speaker", "A whole recording"], 0, "The computer measures the wave many times a second. Each measurement is one sample."], ["More samples every second gives...", ["Better sound and a bigger file", "Better sound and a smaller file", "Worse sound", "Louder sound"], 0, "More numbers make it closer to the real wave, but there are more numbers to store."], ["What does a microphone do?", ["Turns sound into a signal the computer can measure", "Plays sound", "Stores sound", "Makes sound louder"], 0, "The microphone catches the wave. The computer then samples it."], ["Why does a phone call often sound worse than music?", ["It uses fewer samples to save data", "Phones can't play music", "The person is too far away", "Calls have no numbers"], 0, "Fewer samples = smaller data to send, but lower quality."]], "name": "Task 1: Check your understanding"}</script></div></div><div class="box task"><h3>Task 2: See your voice</h3><p style="margin:0 0 8px">A spectrogram is a picture of sound.</p><ol><li>Open Chrome Music Lab Spectrogram and press the microphone.</li><li>Whistle high, then low. Where does a high sound appear?</li><li>Clap. What does a clap look like?</li><li>Say your name. Draw what your voice looks like.</li></ol><a class="btn" href="https://musiclab.chromeexperiments.com/Spectrogram/" target="_blank" rel="noopener">Chrome Music Lab: Spectrogram ↗</a></div><div class="box task"><h3>Task 3: Sample the wave</h3><p style="margin:0 0 8px">Move the slider. Find the fewest samples that still look like the real wave.</p>
+<div class="game" id="g-sound">
+  <canvas id="wC" width="720" height="260" aria-label="A sound wave with sample dots"></canvas>
+  <div class="row" style="margin-top:8px"><label for="wS"><b>Samples:</b></label><input type="range" id="wS" min="4" max="80" value="12"><span class="out" id="wN">12</span></div>
+  <div class="row"><span style="min-width:110px">Quality</span><div style="flex:1;max-width:360px;height:14px;background:var(--lt);border-radius:8px"><div id="wQ" style="height:14px;border-radius:8px;background:var(--acc)"></div></div></div>
+  <div class="row" style="margin-top:6px"><span style="min-width:110px">File size</span><div style="flex:1;max-width:360px;height:14px;background:var(--lt);border-radius:8px"><div id="wF" style="height:14px;border-radius:8px;background:#b45309"></div></div></div>
+  <p style="margin:8px 0 0;color:#4a5560">Grey line = the real sound. Dots = samples (numbers). Blue line = what the computer plays back.</p>
+</div>
+<script>
+{const c=document.getElementById('wC'),g=c.getContext('2d'),W=c.width,H=c.height;const f=x=>Math.sin(x*2*Math.PI*2)*0.6+Math.sin(x*2*Math.PI*5)*0.3;
+function draw(){const n=+document.getElementById('wS').value;document.getElementById('wN').textContent=n;g.clearRect(0,0,W,H);
+ g.strokeStyle='#e4e7eb';g.lineWidth=1;g.beginPath();g.moveTo(0,H/2);g.lineTo(W,H/2);g.stroke();
+ g.strokeStyle='#9aa5b1';g.lineWidth=3;g.beginPath();for(let i=0;i<=W;i++){const y=H/2-f(i/W)*H*0.42;i?g.lineTo(i,y):g.moveTo(i,y)}g.stroke();
+ const pts=[];for(let k=0;k<n;k++){const x=k/(n-1);pts.push([x*W,H/2-f(x)*H*0.42])}
+ g.strokeStyle='#1d4ed8';g.lineWidth=3;g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();
+ g.fillStyle='#102a43';pts.forEach(p=>{g.beginPath();g.arc(p[0],p[1],5,0,7);g.fill()});
+ document.getElementById('wQ').style.width=Math.min(100,n/40*100)+'%';document.getElementById('wF').style.width=(n/80*100)+'%'}
+document.getElementById('wS').oninput=draw;draw();}
+</script></div><div class="box task"><h3>Task 4: Paper sampling</h3><p style="margin:0 0 8px">Be the computer.</p><ol><li>Draw a wave on squared paper.</li><li>Put a dot on the wave every 3 squares. Join the dots with straight lines.</li><li>Draw the same wave again. Now put a dot every square. Join the dots.</li><li>Which is closer to the real wave? Which needs more numbers?</li></ol></div><div class="box task"><h3>Task 5: How much quality?</h3><p style="margin:0 0 8px">High quality needs lots of samples (big files). Choose what each sound needs.</p><div class="w" data-kind="match"><script type="application/json">{"options": ["High quality (lots of samples)", "Lower quality is fine"], "items": [["Recording a song in a music studio", 0], ["A phone call", 1], ["A voice note to a friend", 1], ["A film soundtrack", 0], ["A doorbell sound", 1], ["Music on a streaming app", 0]], "name": "Task 5: How much quality?"}</script></div></div>
+
+<h2>Challenge zone</h2>
+<p style="margin:0 0 12px">Finished the tasks? These are harder. Try as many as you can, and screenshot the ones you finish.</p>
+<div class="box task"><h3>C1: Samples and size</h3><p style="margin:0 0 8px">Think about samples and file size.</p><div class="w" data-kind="quiz"><script type="application/json">{"qs": [["You double the number of samples every second. What happens to the file size?", ["It doubles", "It halves", "It stays the same", "It goes up by 1"], 0, "Twice as many numbers to store = twice the size."], ["Which sounds closest to the real sound?", ["44,000 samples every second", "8,000 samples every second", "1,000 samples every second", "10 samples every second"], 0, "More samples = closer to the real wave. Music is often about 44,000 samples a second."], ["Why don't we always use the highest quality?", ["The files get too big", "It sounds worse", "It is not allowed", "Speakers can't play it"], 0, "Bigger files fill storage and take longer to send."]], "name": "C1: Samples and size"}</script></div></div><div class="box task"><h3>C2: GCSE-style questions</h3><div class="w" data-kind="gcse"><script type="application/json">{"qs": [["What is meant by 'sample rate'?", 1], ["Explain how increasing the sample rate affects the sound quality and the file size.", 2], ["Describe how a computer records sound.", 3]], "name": "C2: GCSE-style questions"}</script></div></div><div class="box task"><h3>C3: Make your own: a tune</h3><p style="margin:0 0 8px">Compose a short tune in Song Maker.</p><ol><li>Open Song Maker and make a tune of at least 8 beats.</li><li>Screenshot the grid.</li><li>Explain: how is each note stored as numbers? (Think: which note, when it plays, how long.)</li><li>Share the link with a partner.</li></ol><a class="btn" href="https://musiclab.chromeexperiments.com/Song-Maker/" target="_blank" rel="noopener">Chrome Music Lab: Song Maker ↗</a></div>
+<div class="box go"><h3>Go further</h3><p>Make music on a grid, then share it with a link.</p><a class="btn" href="https://musiclab.chromeexperiments.com/Song-Maker/" target="_blank" rel="noopener">Chrome Music Lab: Song Maker ↗</a></div>
+<div class="box plenary"><h3>Plenary: check yourself</h3><p style="margin:0 0 6px">Choose the missing word for each gap, then press Check.</p><div class="w" data-kind="plenary"><script type="application/json">{"sentence": "Sound is a {0}. The computer measures it many times a second. Each measurement is a {1}. More samples = better {2}, but a bigger file.", "answers": ["wave", "sample", "quality"], "extra": ["pixel", "colour"], "name": "Plenary"}</script></div></div>
+<div class="box results"><h3>My results</h3><p style="margin:0">Your scores, and how many tries each question took, appear here as you check each task. Copy them into your portfolio.</p><ul class="res-list" id="resList"></ul><button class="gbtn" id="resCopy">Copy my results</button><p id="resNote" class="msg" aria-live="polite"></p></div>
+<div class="box help"><h3>Need help?</h3><p>More dots = more numbers = closer to the real wave = bigger file.</p><a class="btn" href="https://musiclab.chromeexperiments.com/Spectrogram/" target="_blank" rel="noopener">Chrome Music Lab: Spectrogram ↗</a><a class="btn" href="https://www.thenational.academy/teachers/programmes/computing-secondary-ks3/units/data-representation-images-and-sound/lessons/representing-sound-with-binary-data" target="_blank" rel="noopener">Oak: Representing sound with binary data ↗</a></div>
+<p class="port">Screenshot your work and paste it into your digital portfolio.</p>
+<nav class="pn" aria-label="Lessons"><a href="data-lesson-04.html">← Lesson 4</a><a href="data-lesson-06.html">Lesson 6 →</a></nav>
+</main>
+<script src="data-rep.js"></script>
+</body>
+</html>

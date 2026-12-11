@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pixel art 1: smiley · Computing Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;500&family=Chakra+Petch:wght@600;700&family=Oxanium:wght@600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="t-turtle">
+<div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="../index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb"><a href="../pixels.html">Year 9 › Pixel art in Python</a></span></div>
+<main class="shell">
+<a class="backlink" href="../pixels.html">&larr; Back to Pixel art in Python</a>
+<div class="tags" style="margin-bottom:10px;">
+  <span class="tag extend">extend</span>
+  <span class="tag level">beginner</span>
+</div>
+<h1>Pixel art 1: smiley</h1>
+<p style="max-width:60ch;">A picture made from a list. Run it, then change it.</p>
+
+<div class="instructions"><div class="eyebrow">Instructions</div>Each letter in the list is one pixel. The dictionary turns each letter into a colour: (red, green, blue), each from 0 to 255.
+
+Step 1: Copy the code into Thonny and run it.
+Step 2: Change one letter in the list. Run it again. What changed?
+Step 3: Change the yellow to a different colour, for example (0, 160, 255).
+Step 4: Add a new letter, like &quot;R&quot;: (220, 30, 30), and use it in the picture.
+
+When you are ready, open Pixel art 2.</div>
+
+
+
+<figure class="targetimg">
+  <div class="eyebrow">Your target picture</div>
+  <img src="../assets/pixel-smiley-target.png" alt="Target picture for Pixel art 1: smiley">
+</figure>
+
+<div class="codepanel">
+  <div class="codebar">
+    <span>pixel-art-smiley.py</span>
+    <div class="actions">
+      <button onclick="copyCode('src-pixel-art-smiley', this)">Copy code</button>
+      <button onclick="downloadCode('src-pixel-art-smiley', 'pixel-art-smiley.py')">Download .py</button>
+    </div>
+  </div>
+  <pre><code class="language-python"># Pixel art from a list
+# Name:          Date:
+# A picture is a grid of pixels. Each letter in the list is one pixel.
+# The dictionary turns each letter into a colour: (red, green, blue), each 0 to 255.
+
+import turtle
+
+PIXEL = 30   # the size of one pixel on the screen
+
+# ----- The picture: 8 rows of 8 pixels -----
+picture = [
+    &quot;..YYYY..&quot;,
+    &quot;.YYYYYY.&quot;,
+    &quot;YYKYYKYY&quot;,
+    &quot;YYYYYYYY&quot;,
+    &quot;YKYYYYKY&quot;,
+    &quot;YYKKKKYY&quot;,
+    &quot;.YYYYYY.&quot;,
+    &quot;..YYYY..&quot;,
+]
+
+# ----- What colour each letter means -----
+colours = {
+    &quot;.&quot;: (255, 255, 255),   # white
+    &quot;Y&quot;: (255, 204, 0),     # yellow
+    &quot;K&quot;: (0, 0, 0),         # black
+}
+
+
+def draw_pixel(x, y, colour):
+    &quot;&quot;&quot;Draw one square pixel. (x, y) is its top-left corner.&quot;&quot;&quot;
+    turtle.penup()
+    turtle.goto(x, y)
+    turtle.setheading(0)
+    turtle.pendown()
+    turtle.fillcolor(colour)
+    turtle.begin_fill()
+    for side in range(4):
+        turtle.forward(PIXEL)
+        turtle.right(90)
+    turtle.end_fill()
+
+
+# ----- Main program -----
+turtle.colormode(255)   # so colours can be (red, green, blue) numbers
+turtle.speed(0)
+turtle.hideturtle()
+turtle.tracer(0)        # draw everything at once
+turtle.pencolor(&quot;grey&quot;)
+
+start_x = -len(picture[0]) * PIXEL // 2
+start_y = len(picture) * PIXEL // 2
+
+for row in range(len(picture)):              # each row, top to bottom
+    for col in range(len(picture[row])):     # each pixel, left to right
+        letter = picture[row][col]
+        x = start_x + col * PIXEL
+        y = start_y - row * PIXEL
+        draw_pixel(x, y, colours[letter])
+
+turtle.update()
+turtle.done()
+</code></pre>
+</div>
+<textarea id="src-pixel-art-smiley" style="position:absolute; left:-9999px; top:-9999px;" readonly># Pixel art from a list
+# Name:          Date:
+# A picture is a grid of pixels. Each letter in the list is one pixel.
+# The dictionary turns each letter into a colour: (red, green, blue), each 0 to 255.
+
+import turtle
+
+PIXEL = 30   # the size of one pixel on the screen
+
+# ----- The picture: 8 rows of 8 pixels -----
+picture = [
+    &quot;..YYYY..&quot;,
+    &quot;.YYYYYY.&quot;,
+    &quot;YYKYYKYY&quot;,
+    &quot;YYYYYYYY&quot;,
+    &quot;YKYYYYKY&quot;,
+    &quot;YYKKKKYY&quot;,
+    &quot;.YYYYYY.&quot;,
+    &quot;..YYYY..&quot;,
+]
+
+# ----- What colour each letter means -----
+colours = {
+    &quot;.&quot;: (255, 255, 255),   # white
+    &quot;Y&quot;: (255, 204, 0),     # yellow
+    &quot;K&quot;: (0, 0, 0),         # black
+}
+
+
+def draw_pixel(x, y, colour):
+    &quot;&quot;&quot;Draw one square pixel. (x, y) is its top-left corner.&quot;&quot;&quot;
+    turtle.penup()
+    turtle.goto(x, y)
+    turtle.setheading(0)
+    turtle.pendown()
+    turtle.fillcolor(colour)
+    turtle.begin_fill()
+    for side in range(4):
+        turtle.forward(PIXEL)
+        turtle.right(90)
+    turtle.end_fill()
+
+
+# ----- Main program -----
+turtle.colormode(255)   # so colours can be (red, green, blue) numbers
+turtle.speed(0)
+turtle.hideturtle()
+turtle.tracer(0)        # draw everything at once
+turtle.pencolor(&quot;grey&quot;)
+
+start_x = -len(picture[0]) * PIXEL // 2
+start_y = len(picture) * PIXEL // 2
+
+for row in range(len(picture)):              # each row, top to bottom
+    for col in range(len(picture[row])):     # each pixel, left to right
+        letter = picture[row][col]
+        x = start_x + col * PIXEL
+        y = start_y - row * PIXEL
+        draw_pixel(x, y, colours[letter])
+
+turtle.update()
+turtle.done()
+</textarea>
+
+<div class="extendblock">
+  <div class="eyebrow">Once it's debugged &mdash; extension tasks</div>
+  <p class="extend-lead">Work through these in order &mdash; each tier builds on the last.</p>
+  <div class="tiers"><div class="tier tier-bronze">
+  <div class="tier-badge">Bronze</div>
+  <ul><li>Change the colours.</li>
+<li>Change the face: make it wink or look sad.</li></ul>
+</div><div class="tier tier-silver">
+  <div class="tier-badge">Silver</div>
+  <ul><li>Add 2 new colours with your own RGB numbers.</li>
+<li>Change PIXEL to make the picture bigger or smaller.</li></ul>
+</div><div class="tier tier-gold">
+  <div class="tier-badge">Gold</div>
+  <ul><li>Make the picture 10 x 10.</li>
+<li>Draw a second picture next to the first.</li></ul>
+</div></div>
+</div>
+
+</main>
+<footer>Debug it. Extend it. Make it yours, then run it in Thonny.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="../copy.js"></script>
+</body>
+</html>

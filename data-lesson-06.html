@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>It&#x27;s all numbers · Lesson 6: Squash it, filter it, fake it</title>
+<meta name="claude:search" content="Year 9 computing lesson 6 of the data representation unit: Squash it, filter it, fake it. Compression, filters and fakes. Diagnostic questions, interactive tasks, a challenge zone with GCSE-style questions, and a fill-the-gaps plenary.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{--ink:#102a43;--acc:#0b6e6e;--gold:#f0b429;--lt:#e6f4f1;--line:#cfe3df;--exc:#fff3c4;--muted:#4a5560}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font-family:"Atkinson Hyperlegible",system-ui,sans-serif;color:#17202a;background:#fff;font-size:18px;line-height:1.55}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+h1,h2,h3{font-family:Lexend,sans-serif;line-height:1.15}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.hero{background:var(--ink);color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='40'%3E%3Ctext x='4' y='16' font-family='monospace' font-size='13' fill='%23ffffff' fill-opacity='.07'%3E1 0%3C/text%3E%3Ctext x='30' y='34' font-family='monospace' font-size='13' fill='%23ffffff' fill-opacity='.07'%3E0 1%3C/text%3E%3C/svg%3E")}
+.hin{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:24px;align-items:center;padding:30px 20px 26px}
+.kick{color:var(--gold);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px;margin:0 0 6px}
+.hero h1{font-size:clamp(32px,5vw,48px);margin:0 0 8px}
+.hero p.sub{margin:0;opacity:.92;max-width:62ch}
+.badge{width:110px;height:110px}
+@media(max-width:620px){.hin{grid-template-columns:1fr}.badge{display:none}}
+h2{font-size:26px;color:var(--ink);margin:30px 0 10px}
+h3{margin:0 0 8px;font-size:19px;color:var(--acc)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+.box{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:16px}
+.box ul,.box ol{margin:0;padding-left:24px}.box li{margin:4px 0}.box p{margin:0}
+.lo{background:var(--lt);border:0}
+.ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+@media (max-width:760px){.ladder{grid-template-columns:1fr}}
+.ladder div{background:#fff;border-radius:12px;padding:10px 12px}
+.ladder b{display:block;font-size:15px;color:var(--ink)}
+.ladder .s{outline:3px solid var(--acc)}.ladder .x{background:var(--exc)}
+.starter{background:var(--ink);color:#fff;border:0}.starter h3{color:var(--gold)}
+.gd{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.gd{grid-template-columns:1fr}}
+.gd div{border-radius:12px;padding:12px 14px}.gd .good{background:#dcfce7}.gd .bad{background:#fee2e2}
+.gd b{display:block;margin-bottom:2px}
+.words ul{list-style:none;padding:0;columns:2;column-gap:28px}.words li{break-inside:avoid;margin:0 0 8px}.words b{color:var(--acc)}
+@media (max-width:760px){.words ul{columns:1}}
+.help{background:#e9f2ff;border:0}.recap{background:var(--exc);border:0}.go{background:#ede9fe;border:0}.plenary{background:var(--lt);border:0}.results{border-style:dashed}.task .game{border:0;padding:0;margin:8px 0 0}.beads{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px;margin:12px 0 0;font-family:"JetBrains Mono",monospace;font-size:16px}.beads span{background:var(--lt);border-radius:8px;padding:5px 8px}.beads b{display:inline-block;width:22px;font-family:Lexend,sans-serif}.challenge{background:var(--exc);border:0}
+.btn{display:inline-block;margin:10px 10px 0 0;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:10px}
+.port{background:#fff;border:2px dashed var(--line);border-radius:14px;padding:12px 16px;color:var(--muted)}
+.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:24px 0 40px}
+.pn a{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 16px;color:var(--acc);font-weight:700;text-decoration:none}
+.pn a:hover{border-color:var(--acc)}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:0 0 10px}
+.card{display:block;background:var(--lt);border:2px solid transparent;border-radius:16px;padding:14px 16px;text-decoration:none;color:#17202a;transition:transform .15s,border-color .15s}
+.card:hover,.card:focus-visible{border-color:var(--acc);transform:translateY(-2px)}
+.card .n{font-family:Lexend,sans-serif;font-size:26px;font-weight:700;color:var(--acc);line-height:1}
+.card b{display:block;font-family:Lexend,sans-serif;font-size:18px;margin:6px 0 4px}
+.card small{color:#6b4e00;font-weight:700;font-size:14px}
+.tools .card{background:#fff;border-color:var(--line)}
+
+.q{background:var(--lt);border-radius:14px;padding:14px 16px;margin-bottom:12px}.q p{margin:0 0 10px;font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--acc);background:#fff;color:var(--acc);cursor:pointer;text-align:left}
+.opt:hover{background:var(--acc);color:#fff}.opt[disabled]{cursor:default;opacity:.5}.opt.picked{background:var(--acc);color:#fff;opacity:1}
+.fb{display:none;margin-top:10px;padding:10px 12px;border-radius:10px}.fb.ok{display:block;background:#e3f4ea;color:#14532d}.fb.no{display:block;background:#fbe5e3;color:#7f1d1d}
+.score{font-weight:700;color:var(--acc);margin:4px 0 8px}
+.trow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.trow .tq{min-width:220px;font-weight:700}.trow input{width:200px}
+.trow select,.plen select{font:inherit;font-size:17px;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:#fff}
+.plen select.ok{border-color:#16a34a;background:#e3f4ea}.plen select.no{border-color:#dc2626;background:#fbe5e3}
+.tm{font-weight:700;font-size:20px}.tm.ok{color:#14532d}.tm.no{color:#8a1c1c}
+.plen{line-height:2.4;font-size:19px}
+.gq{background:var(--lt);border-radius:14px;padding:14px 16px;margin-bottom:12px}.gq p{margin:0 0 8px}
+.gq textarea{font:inherit;width:100%;border:2px solid var(--line);border-radius:10px;padding:8px 10px}
+.marks{color:#6b4e00;font-weight:700}.model{background:#fff;border-radius:10px;padding:10px 12px;margin-top:8px}.model p{margin:0 0 6px}
+.bin{font-family:'JetBrains Mono',monospace;font-weight:700;margin:10px 0;padding-left:28px;font-size:18px}
+.res-list{margin:6px 0 10px;padding-left:22px}
+
+.game{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 16px}
+.game h3{margin:0 0 6px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.gbtn{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--acc);background:#fff;color:var(--acc);cursor:pointer}
+.gbtn:hover{background:var(--acc);color:#fff}
+.gbtn.main{background:var(--acc);color:#fff}
+.out{font-weight:700;color:var(--ink);font-size:20px}
+.msg{min-height:28px;font-weight:700;margin:8px 0 0}
+.msg.ok{color:#14532d}.msg.no{color:#8a1c1c}
+.bcards{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin:12px 0}
+.bcard{font:inherit;min-height:84px;border-radius:12px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:4px}
+.bcard b{font-size:22px}.bcard small{font-size:14px;color:#4a5560}
+.bcard[aria-pressed="true"]{background:var(--ink);color:#fff}.bcard[aria-pressed="true"] small{color:#d9e2ec}
+@media(max-width:560px){.bcards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.big{font-size:34px;font-weight:700;color:var(--acc);font-family:Lexend,sans-serif}
+.codes{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin:10px 0;font-size:15px}
+.codes span{background:var(--lt);border-radius:8px;padding:4px 6px;text-align:center}
+input[type=text]{font:inherit;font-size:18px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;min-height:44px;width:min(100%,420px)}
+input[type=range]{width:min(100%,360px);accent-color:var(--acc)}
+.sw{width:120px;height:120px;border-radius:14px;border:2px solid var(--line)}
+.sliders label{display:grid;grid-template-columns:70px minmax(0,1fr) 48px;gap:10px;align-items:center;margin:6px 0;font-weight:700}
+.hl{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin:12px 0}
+.hl .card2{background:var(--lt);border-radius:14px;padding:14px;text-align:center;min-height:120px;display:grid;align-content:center}
+.hl .card2 b{font-size:20px}.hl .card2 span{color:#4a5560}
+@media(max-width:560px){.hl{grid-template-columns:1fr}}
+canvas{max-width:100%;height:auto;border-radius:12px;border:2px solid var(--line);background:#fff}
+.grid8{display:grid;grid-template-columns:repeat(8,34px);gap:2px;margin:10px 0}
+.grid8 button{width:34px;height:34px;border:1px solid #9aa5b1;background:#fff;padding:0;cursor:pointer}
+.grid8 button.on{background:#102a43}
+.pix{display:grid;gap:1px;background:#9aa5b1;border:1px solid #9aa5b1;width:max-content}
+.pix span{width:28px;height:28px;display:grid;place-items:center;font-size:9px;font-weight:700}
+.res{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end}
+.res figure{margin:0;text-align:center}.res figcaption{font-size:15px;margin-top:4px}
+</style>
+<!--cl-frame--><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap"><link rel="stylesheet" href="site.css"><!--/cl-frame--></head>
+<body>
+<!--cl-frame--><div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb"><a href="data-rep.html">Year 9 › It&#x27;s all numbers</a></span></div><!--/cl-frame--><header class="hero"><div class="wrap hin"><div><p class="kick">Year 9 · It&#x27;s all numbers · Lesson 6 of 7</p><h1>Squash it, filter it, fake it</h1><p class="sub">Compression, filters and fakes</p></div><svg class="badge" viewBox="0 0 110 110" aria-hidden="true"><rect x="10" y="10" width="16" height="16" rx="3" fill="#0b6e6e"/><rect x="28" y="10" width="16" height="16" rx="3" fill="#f0b429"/><rect x="46" y="10" width="16" height="16" rx="3" fill="#f0b429"/><rect x="64" y="10" width="16" height="16" rx="3" fill="#f0b429"/><rect x="82" y="10" width="16" height="16" rx="3" fill="#0b6e6e"/><rect x="10" y="28" width="16" height="16" rx="3" fill="#f0b429"/><rect x="28" y="28" width="16" height="16" rx="3" fill="#102a43"/><rect x="46" y="28" width="16" height="16" rx="3" fill="#f0b429"/><rect x="64" y="28" width="16" height="16" rx="3" fill="#102a43"/><rect x="82" y="28" width="16" height="16" rx="3" fill="#f0b429"/><rect x="10" y="46" width="16" height="16" rx="3" fill="#f0b429"/><rect x="28" y="46" width="16" height="16" rx="3" fill="#f0b429"/><rect x="46" y="46" width="16" height="16" rx="3" fill="#f0b429"/><rect x="64" y="46" width="16" height="16" rx="3" fill="#f0b429"/><rect x="82" y="46" width="16" height="16" rx="3" fill="#f0b429"/><rect x="10" y="64" width="16" height="16" rx="3" fill="#f0b429"/><rect x="28" y="64" width="16" height="16" rx="3" fill="#102a43"/><rect x="46" y="64" width="16" height="16" rx="3" fill="#102a43"/><rect x="64" y="64" width="16" height="16" rx="3" fill="#102a43"/><rect x="82" y="64" width="16" height="16" rx="3" fill="#f0b429"/><rect x="10" y="82" width="16" height="16" rx="3" fill="#0b6e6e"/><rect x="28" y="82" width="16" height="16" rx="3" fill="#f0b429"/><rect x="46" y="82" width="16" height="16" rx="3" fill="#f0b429"/><rect x="64" y="82" width="16" height="16" rx="3" fill="#f0b429"/><rect x="82" y="82" width="16" height="16" rx="3" fill="#0b6e6e"/><text x="55" y="106" text-anchor="middle" font-family="monospace" font-size="11" fill="#fff" fill-opacity=".8">01101</text></svg></div></header>
+<main class="wrap">
+<div class="box lo" style="margin-top:28px"><h3>Learning objective</h3><p>To explore how compression makes files smaller, and how changing numbers changes pictures and sounds.</p><div class="ladder"><div><b>Developing</b>I can decode a squashed picture code into a grid.</div><div class="s"><b>Secure</b>I can squash a picture code and use a filter function in Python.</div><div class="x"><b>Excelling</b>I can explain one good use and one danger of filters and AI voice copying.</div></div></div>
+<div class="box recap"><h3>Remember</h3><p><b>Change the numbers, change the picture.</b></p><ul><li>Compression makes files smaller: WWWBB → W3 B2.</li><li>Lossless keeps everything. Lossy throws some detail away (blurry WhatsApp photos).</li><li>A filter changes the colour numbers of every pixel.</li></ul></div>
+<div class="box words"><h3>Key words to learn</h3><ul><li><b>compression</b>: Making a file smaller so it uses less space.</li><li><b>lossless</b>: Squashed, but you can get every bit back.</li><li><b>lossy</b>: Smaller, but some detail is thrown away for ever.</li><li><b>filter</b>: A rule that changes the colour numbers of every pixel.</li><li><b>AI voice copying</b>: AI that learns a person&#x27;s voice and makes it say new things.</li></ul></div>
+<h2>Tasks</h2>
+<div class="box task"><h3>Task 1: Check your understanding</h3><p style="margin:0 0 8px">Answer each question. You will see straight away if you are right, and why.</p><div class="w" data-kind="quiz"><script type="application/json">{"qs": [["What does compression do?", ["Makes a file smaller", "Makes a file bigger", "Deletes the file", "Changes the colours"], 0, "Compression squashes a file so it uses less space and sends faster."], ["Squash this row: W W W W B B", ["W4 B2", "W2 B4", "W6 B2", "WB42"], 0, "4 whites, then 2 blacks: W4 B2."], ["What does lossy compression do?", ["Throws some detail away for ever", "Keeps every bit", "Makes the file bigger", "Only works on sound"], 0, "Lossy files are much smaller, but you can't get the lost detail back. That's why WhatsApp photos can look blurry."], ["What does a 'brighter' filter do to the colour numbers?", ["Makes them bigger", "Makes them smaller", "Deletes them", "Makes them all the same"], 0, "Bigger numbers = more light = brighter (up to 255)."], ["What does greyscale do to red, green and blue?", ["Makes them the same number: their average", "Makes them all 0", "Makes them all 255", "Swaps them round"], 0, "When red, green and blue are the same number, the colour is grey."]], "name": "Task 1: Check your understanding"}</script></div></div><div class="box task"><h3>Task 2: Decode it, squash it</h3><p style="margin:0 0 8px">Draw the picture from the squashed code. Then squash a row into a code yourself.</p>
+<div class="game" id="g-squash">
+  <p style="margin:0">W = white, B = black. <b>W3 B2 W3</b> means 3 white, 2 black, 3 white. Click squares to make them black.</p>
+  <div class="row" style="align-items:flex-start;gap:20px"><ol id="qCodes" style="font-weight:700;font-family:'JetBrains Mono',monospace;margin:10px 0;padding-left:28px"></ol><div class="grid8" id="qGrid" role="group" aria-label="8 by 8 drawing grid"></div></div>
+  <div class="row"><button class="gbtn main" id="qCheck">Check</button><button class="gbtn" id="qNext">Next picture</button></div>
+  <p class="msg" id="qMsg" aria-live="polite"></p>
+  <h3 style="margin-top:18px">Squash it: write the code for this row</h3>
+  <div class="row"><div id="qRow" style="display:grid;grid-template-columns:repeat(8,30px);gap:2px"></div><input type="text" id="qIn" aria-label="Your code for the row" placeholder="e.g. W2 B4 W2" style="width:200px"><button class="gbtn" id="qCheck2">Check</button></div>
+  <p class="msg" id="qMsg2" aria-live="polite"></p>
+</div>
+<script>
+{const PICS=[["..BBBB..",".B....B.","B.B..B.B","B......B","B.B..B.B","B..BB..B",".B....B.","..BBBB.."],["...BB...","..BBBB..",".BBBBBB.","BBBBBBBB","..BBBB..","..BBBB..","..BBBB..","........"],["B.......","BB......","BBB.....","BBBB....","BBBBB...","BBBBBB..","BBBBBBB.","BBBBBBBB"]];
+const ROWS=["WWBBBBWW","BBBWWWWB","WWWWWWWW","BWBWBWBW","WWWBBWWW"];let pi=0,ri=0;
+function rle(r){r=r.replace(/\./g,'W');let o=[],c=r[0],n=0;for(const ch of r){if(ch===c)n++;else{o.push(c+n);c=ch;n=1}}o.push(c+n);return o.join(' ')}
+const grid=document.getElementById('qGrid');const cells=[];for(let i=0;i<64;i++){const b=document.createElement('button');b.setAttribute('aria-label','Row '+(Math.floor(i/8)+1)+' column '+(i%8+1));b.onclick=()=>b.classList.toggle('on');grid.appendChild(b);cells.push(b)}
+function load(){const p=PICS[pi];document.getElementById('qCodes').innerHTML=p.map(r=>'<li>'+rle(r)+'</li>').join('');cells.forEach(c=>c.classList.remove('on'));document.getElementById('qMsg').textContent=''}
+document.getElementById('qCheck').onclick=()=>{const p=PICS[pi].join('');let wrong=0;cells.forEach((c,i)=>{if(c.classList.contains('on')!==(p[i]==='B'))wrong++});
+ const m=document.getElementById('qMsg');m.textContent=wrong?wrong+' squares are not right yet.':'Perfect! You decoded the picture.';m.className='msg '+(wrong?'no':'ok')};
+document.getElementById('qNext').onclick=()=>{pi=(pi+1)%PICS.length;load()};
+function loadRow(){document.getElementById('qRow').innerHTML=ROWS[ri].split('').map(ch=>'<span style="width:30px;height:30px;border:1px solid #9aa5b1;background:'+(ch==='B'?'#102a43':'#fff')+'"></span>').join('');document.getElementById('qIn').value=''}
+document.getElementById('qCheck2').onclick=()=>{const want=rle(ROWS[ri]);const got=document.getElementById('qIn').value.toUpperCase().replace(/\s+/g,' ').trim();const m=document.getElementById('qMsg2');
+ if(got===want){m.textContent='Correct! 8 letters became '+want.replace(/ /g,'').length+'. Next row...';m.className='msg ok';ri=(ri+1)%ROWS.length;setTimeout(()=>{loadRow();m.textContent=''},1600)}else{m.textContent='Not yet. Count each colour from the left.';m.className='msg no'}};
+load();loadRow();}
+</script></div><div class="box task"><h3>Task 3: Lossless or lossy?</h3><p style="margin:0 0 8px">Lossless keeps every bit. Lossy throws some detail away for ever. Choose for each file.</p><div class="w" data-kind="match"><script type="application/json">{"options": ["Lossless", "Lossy"], "items": [["A ZIP file of your homework", 0], ["A photo sent on WhatsApp", 1], ["A song on a streaming app", 1], ["A text document", 0], ["A PNG image", 0], ["A JPEG photo", 1]], "name": "Task 3: Lossless or lossy?"}</script></div></div><div class="box task"><h3>Task 4: Python filters</h3><p style="margin:0 0 8px">A filter changes the colour numbers of every pixel.</p><ol><li>Open Pixel filters. Copy it into Thonny and fill the 3 gaps.</li><li>Run it with FILTER = &quot;brighter&quot;, then &quot;greyscale&quot;.</li><li>Put your own pixel art into the program and try both filters.</li><li>Screenshot the before and after for your portfolio.</li></ol><a class="btn" href="activities/pixel-filters.html">Pixel filters</a></div><div class="box task"><h3>Task 5: The disappearing mouth</h3><p style="margin:0 0 8px">In greyscale, the red mouth almost disappears. Work out why.</p><ol><li>The green is (40, 160, 70). Add the three numbers and divide by 3.</li><li>The red is (200, 40, 40). Add the three numbers and divide by 3.</li><li>Compare your two answers. What do you notice?</li><li>Explain in one sentence why the mouth disappears.</li></ol></div>
+<div class="box"><h3>Good or danger? Filters and AI voices</h3><div class="gd"><div class="good"><b>Good</b>Filters are fun and creative. AI voices can read text aloud for people who cannot speak.</div><div class="bad"><b>Danger</b>Beauty filters can make people feel bad about how they really look. Scammers can copy a voice to trick a family: agree a family code word.</div></div><p style="margin:10px 0 0">Is it mostly good, or mostly a danger? Say why: 'I think ___ because ___.'</p></div>
+<h2>Challenge zone</h2>
+<p style="margin:0 0 12px">Finished the tasks? These are harder. Try as many as you can, and screenshot the ones you finish.</p>
+<div class="box task"><h3>C1: Predict the filter</h3><p style="margin:0 0 8px">Work out the new colour numbers before you check.</p><div class="w" data-kind="quiz"><script type="application/json">{"qs": [["Invert means 255 minus each number. What is (255, 0, 0) inverted?", ["(0, 255, 255)", "(255, 0, 0)", "(0, 0, 0)", "(255, 255, 255)"], 0, "255 − 255 = 0, 255 − 0 = 255. Red becomes cyan."], ["Greyscale of (90, 120, 150)?", ["(120, 120, 120)", "(90, 90, 90)", "(150, 150, 150)", "(360, 360, 360)"], 0, "(90 + 120 + 150) ÷ 3 = 120."], ["Brighter (+60, but never over 255) of (220, 100, 0)?", ["(255, 160, 60)", "(280, 160, 60)", "(220, 160, 60)", "(160, 40, 0)"], 0, "220 + 60 = 280, but the biggest number is 255."]], "name": "C1: Predict the filter"}</script></div></div><div class="box task"><h3>C2: GCSE-style questions</h3><div class="w" data-kind="gcse"><script type="application/json">{"qs": [["Explain the difference between lossy and lossless compression.", 2], ["Use run-length encoding to compress this row: W W W W W B B B", 1], ["Give one reason lossy compression is used for photos on social media.", 1]], "name": "C2: GCSE-style questions"}</script></div></div><div class="box task"><h3>C3: Make your own filter</h3><p style="margin:0 0 8px">Invent a new filter in Python.</p><ol><li>Copy the brighter() function and rename it.</li><li>Change the rule: for example, a &#x27;sunset&#x27; filter that adds to red and takes away from blue.</li><li>Remember: numbers must stay between 0 and 255.</li><li>Show the before and after, and explain your rule.</li></ol></div>
+<div class="box go"><h3>Go further</h3><p>One face is real and one was made by AI. Can you tell which?</p><a class="btn" href="https://www.whichfaceisreal.com/" target="_blank" rel="noopener">Which Face Is Real? ↗</a></div>
+<div class="box plenary"><h3>Plenary: check yourself</h3><p style="margin:0 0 6px">Choose the missing word for each gap, then press Check.</p><div class="w" data-kind="plenary"><script type="application/json">{"sentence": "Compression makes files {0}. Lossless keeps everything, but {1} throws some detail away. A filter changes the {2} of every pixel.", "answers": ["smaller", "lossy", "colour numbers"], "extra": ["bigger", "lossless"], "name": "Plenary"}</script></div></div>
+<div class="box results"><h3>My results</h3><p style="margin:0">Your scores, and how many tries each question took, appear here as you check each task. Copy them into your portfolio.</p><ul class="res-list" id="resList"></ul><button class="gbtn" id="resCopy">Copy my results</button><p id="resNote" class="msg" aria-live="polite"></p></div>
+<div class="box help"><h3>Need help?</h3><p>A filter changes every colour number. Brighter adds to each number. Greyscale uses the average.</p><a class="btn" href="activities/pixel-filters.html">Pixel filters (Computing Lab)</a><a class="btn" href="https://www.thenational.academy/teachers/programmes/computing-secondary-ks3/units/data-representation-images-and-sound/lessons/file-size-and-compression" target="_blank" rel="noopener">Oak: File size and compression ↗</a></div>
+<p class="port">Screenshot your work and paste it into your digital portfolio.</p>
+<nav class="pn" aria-label="Lessons"><a href="data-lesson-05.html">← Lesson 5</a><a href="data-lesson-07.html">Lesson 7 →</a></nav>
+</main>
+<script src="data-rep.js"></script>
+</body>
+</html>

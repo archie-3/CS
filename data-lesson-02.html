@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>It&#x27;s all numbers · Lesson 2: Secret messages and emoji</title>
+<meta name="claude:search" content="Year 9 computing lesson 2 of the data representation unit: Secret messages and emoji. Text as numbers: ASCII and Unicode. Diagnostic questions, interactive tasks, a challenge zone with GCSE-style questions, and a fill-the-gaps plenary.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{--ink:#102a43;--acc:#0b6e6e;--gold:#f0b429;--lt:#e6f4f1;--line:#cfe3df;--exc:#fff3c4;--muted:#4a5560}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font-family:"Atkinson Hyperlegible",system-ui,sans-serif;color:#17202a;background:#fff;font-size:18px;line-height:1.55}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+h1,h2,h3{font-family:Lexend,sans-serif;line-height:1.15}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.hero{background:var(--ink);color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='40'%3E%3Ctext x='4' y='16' font-family='monospace' font-size='13' fill='%23ffffff' fill-opacity='.07'%3E1 0%3C/text%3E%3Ctext x='30' y='34' font-family='monospace' font-size='13' fill='%23ffffff' fill-opacity='.07'%3E0 1%3C/text%3E%3C/svg%3E")}
+.hin{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:24px;align-items:center;padding:30px 20px 26px}
+.kick{color:var(--gold);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px;margin:0 0 6px}
+.hero h1{font-size:clamp(32px,5vw,48px);margin:0 0 8px}
+.hero p.sub{margin:0;opacity:.92;max-width:62ch}
+.badge{width:110px;height:110px}
+@media(max-width:620px){.hin{grid-template-columns:1fr}.badge{display:none}}
+h2{font-size:26px;color:var(--ink);margin:30px 0 10px}
+h3{margin:0 0 8px;font-size:19px;color:var(--acc)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+.box{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:16px}
+.box ul,.box ol{margin:0;padding-left:24px}.box li{margin:4px 0}.box p{margin:0}
+.lo{background:var(--lt);border:0}
+.ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+@media (max-width:760px){.ladder{grid-template-columns:1fr}}
+.ladder div{background:#fff;border-radius:12px;padding:10px 12px}
+.ladder b{display:block;font-size:15px;color:var(--ink)}
+.ladder .s{outline:3px solid var(--acc)}.ladder .x{background:var(--exc)}
+.starter{background:var(--ink);color:#fff;border:0}.starter h3{color:var(--gold)}
+.gd{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.gd{grid-template-columns:1fr}}
+.gd div{border-radius:12px;padding:12px 14px}.gd .good{background:#dcfce7}.gd .bad{background:#fee2e2}
+.gd b{display:block;margin-bottom:2px}
+.words ul{list-style:none;padding:0;columns:2;column-gap:28px}.words li{break-inside:avoid;margin:0 0 8px}.words b{color:var(--acc)}
+@media (max-width:760px){.words ul{columns:1}}
+.help{background:#e9f2ff;border:0}.recap{background:var(--exc);border:0}.go{background:#ede9fe;border:0}.plenary{background:var(--lt);border:0}.results{border-style:dashed}.task .game{border:0;padding:0;margin:8px 0 0}.beads{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px;margin:12px 0 0;font-family:"JetBrains Mono",monospace;font-size:16px}.beads span{background:var(--lt);border-radius:8px;padding:5px 8px}.beads b{display:inline-block;width:22px;font-family:Lexend,sans-serif}.challenge{background:var(--exc);border:0}
+.btn{display:inline-block;margin:10px 10px 0 0;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:10px}
+.port{background:#fff;border:2px dashed var(--line);border-radius:14px;padding:12px 16px;color:var(--muted)}
+.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:24px 0 40px}
+.pn a{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 16px;color:var(--acc);font-weight:700;text-decoration:none}
+.pn a:hover{border-color:var(--acc)}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:0 0 10px}
+.card{display:block;background:var(--lt);border:2px solid transparent;border-radius:16px;padding:14px 16px;text-decoration:none;color:#17202a;transition:transform .15s,border-color .15s}
+.card:hover,.card:focus-visible{border-color:var(--acc);transform:translateY(-2px)}
+.card .n{font-family:Lexend,sans-serif;font-size:26px;font-weight:700;color:var(--acc);line-height:1}
+.card b{display:block;font-family:Lexend,sans-serif;font-size:18px;margin:6px 0 4px}
+.card small{color:#6b4e00;font-weight:700;font-size:14px}
+.tools .card{background:#fff;border-color:var(--line)}
+
+.q{background:var(--lt);border-radius:14px;padding:14px 16px;margin-bottom:12px}.q p{margin:0 0 10px;font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--acc);background:#fff;color:var(--acc);cursor:pointer;text-align:left}
+.opt:hover{background:var(--acc);color:#fff}.opt[disabled]{cursor:default;opacity:.5}.opt.picked{background:var(--acc);color:#fff;opacity:1}
+.fb{display:none;margin-top:10px;padding:10px 12px;border-radius:10px}.fb.ok{display:block;background:#e3f4ea;color:#14532d}.fb.no{display:block;background:#fbe5e3;color:#7f1d1d}
+.score{font-weight:700;color:var(--acc);margin:4px 0 8px}
+.trow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.trow .tq{min-width:220px;font-weight:700}.trow input{width:200px}
+.trow select,.plen select{font:inherit;font-size:17px;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:#fff}
+.plen select.ok{border-color:#16a34a;background:#e3f4ea}.plen select.no{border-color:#dc2626;background:#fbe5e3}
+.tm{font-weight:700;font-size:20px}.tm.ok{color:#14532d}.tm.no{color:#8a1c1c}
+.plen{line-height:2.4;font-size:19px}
+.gq{background:var(--lt);border-radius:14px;padding:14px 16px;margin-bottom:12px}.gq p{margin:0 0 8px}
+.gq textarea{font:inherit;width:100%;border:2px solid var(--line);border-radius:10px;padding:8px 10px}
+.marks{color:#6b4e00;font-weight:700}.model{background:#fff;border-radius:10px;padding:10px 12px;margin-top:8px}.model p{margin:0 0 6px}
+.bin{font-family:'JetBrains Mono',monospace;font-weight:700;margin:10px 0;padding-left:28px;font-size:18px}
+.res-list{margin:6px 0 10px;padding-left:22px}
+
+.game{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 16px}
+.game h3{margin:0 0 6px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.gbtn{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--acc);background:#fff;color:var(--acc);cursor:pointer}
+.gbtn:hover{background:var(--acc);color:#fff}
+.gbtn.main{background:var(--acc);color:#fff}
+.out{font-weight:700;color:var(--ink);font-size:20px}
+.msg{min-height:28px;font-weight:700;margin:8px 0 0}
+.msg.ok{color:#14532d}.msg.no{color:#8a1c1c}
+.bcards{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin:12px 0}
+.bcard{font:inherit;min-height:84px;border-radius:12px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:4px}
+.bcard b{font-size:22px}.bcard small{font-size:14px;color:#4a5560}
+.bcard[aria-pressed="true"]{background:var(--ink);color:#fff}.bcard[aria-pressed="true"] small{color:#d9e2ec}
+@media(max-width:560px){.bcards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.big{font-size:34px;font-weight:700;color:var(--acc);font-family:Lexend,sans-serif}
+.codes{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin:10px 0;font-size:15px}
+.codes span{background:var(--lt);border-radius:8px;padding:4px 6px;text-align:center}
+input[type=text]{font:inherit;font-size:18px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;min-height:44px;width:min(100%,420px)}
+input[type=range]{width:min(100%,360px);accent-color:var(--acc)}
+.sw{width:120px;height:120px;border-radius:14px;border:2px solid var(--line)}
+.sliders label{display:grid;grid-template-columns:70px minmax(0,1fr) 48px;gap:10px;align-items:center;margin:6px 0;font-weight:700}
+.hl{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin:12px 0}
+.hl .card2{background:var(--lt);border-radius:14px;padding:14px;text-align:center;min-height:120px;display:grid;align-content:center}
+.hl .card2 b{font-size:20px}.hl .card2 span{color:#4a5560}
+@media(max-width:560px){.hl{grid-template-columns:1fr}}
+canvas{max-width:100%;height:auto;border-radius:12px;border:2px solid var(--line);background:#fff}
+.grid8{display:grid;grid-template-columns:repeat(8,34px);gap:2px;margin:10px 0}
+.grid8 button{width:34px;height:34px;border:1px solid #9aa5b1;background:#fff;padding:0;cursor:pointer}
+.grid8 button.on{background:#102a43}
+.pix{display:grid;gap:1px;background:#9aa5b1;border:1px solid #9aa5b1;width:max-content}
+.pix span{width:28px;height:28px;display:grid;place-items:center;font-size:9px;font-weight:700}
+.res{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end}
+.res figure{margin:0;text-align:center}.res figcaption{font-size:15px;margin-top:4px}
+</style>
+<!--cl-frame--><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap"><link rel="stylesheet" href="site.css"><!--/cl-frame--></head>
+<body>
+<!--cl-frame--><div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb"><a href="data-rep.html">Year 9 › It&#x27;s all numbers</a></span></div><!--/cl-frame--><header class="hero"><div class="wrap hin"><div><p class="kick">Year 9 · It&#x27;s all numbers · Lesson 2 of 7</p><h1>Secret messages and emoji</h1><p class="sub">Text as numbers: ASCII and Unicode</p></div><svg class="badge" viewBox="0 0 110 110" aria-hidden="true"><rect x="10" y="10" width="16" height="16" rx="3" fill="#0b6e6e"/><rect x="28" y="10" width="16" height="16" rx="3" fill="#f0b429"/><rect x="46" y="10" width="16" height="16" rx="3" fill="#f0b429"/><rect x="64" y="10" width="16" height="16" rx="3" fill="#f0b429"/><rect x="82" y="10" width="16" height="16" rx="3" fill="#0b6e6e"/><rect x="10" y="28" width="16" height="16" rx="3" fill="#f0b429"/><rect x="28" y="28" width="16" height="16" rx="3" fill="#102a43"/><rect x="46" y="28" width="16" height="16" rx="3" fill="#f0b429"/><rect x="64" y="28" width="16" height="16" rx="3" fill="#102a43"/><rect x="82" y="28" width="16" height="16" rx="3" fill="#f0b429"/><rect x="10" y="46" width="16" height="16" rx="3" fill="#f0b429"/><rect x="28" y="46" width="16" height="16" rx="3" fill="#f0b429"/><rect x="46" y="46" width="16" height="16" rx="3" fill="#f0b429"/><rect x="64" y="46" width="16" height="16" rx="3" fill="#f0b429"/><rect x="82" y="46" width="16" height="16" rx="3" fill="#f0b429"/><rect x="10" y="64" width="16" height="16" rx="3" fill="#f0b429"/><rect x="28" y="64" width="16" height="16" rx="3" fill="#102a43"/><rect x="46" y="64" width="16" height="16" rx="3" fill="#102a43"/><rect x="64" y="64" width="16" height="16" rx="3" fill="#102a43"/><rect x="82" y="64" width="16" height="16" rx="3" fill="#f0b429"/><rect x="10" y="82" width="16" height="16" rx="3" fill="#0b6e6e"/><rect x="28" y="82" width="16" height="16" rx="3" fill="#f0b429"/><rect x="46" y="82" width="16" height="16" rx="3" fill="#f0b429"/><rect x="64" y="82" width="16" height="16" rx="3" fill="#f0b429"/><rect x="82" y="82" width="16" height="16" rx="3" fill="#0b6e6e"/><text x="55" y="106" text-anchor="middle" font-family="monospace" font-size="11" fill="#fff" fill-opacity=".8">01101</text></svg></div></header>
+<main class="wrap">
+<div class="box lo" style="margin-top:28px"><h3>Learning objective</h3><p>To explore how letters, Thai characters and emoji are stored as numbers.</p><div class="ladder"><div><b>Developing</b>I can use a code table to turn a letter into a number.</div><div class="s"><b>Secure</b>I can encode and decode a message with ASCII.</div><div class="x"><b>Excelling</b>I can explain why Unicode is needed for Thai and emoji.</div></div></div>
+<div class="box recap"><h3>Remember</h3><p><b>Every character has a number.</b></p><ul><li>ASCII: A = 65, B = 66, C = 67 ...</li><li>Unicode has codes for every language: Thai ก = 3585, 😀 = 128512.</li><li>Your phone turns the numbers back into letters on the screen.</li></ul></div>
+<div class="box words"><h3>Key words to learn</h3><ul><li><b>character</b>: One letter, number, symbol or emoji.</li><li><b>code</b>: A number that stands for something.</li><li><b>ASCII</b>: A code for English letters, numbers and symbols. A = 65.</li><li><b>Unicode</b>: A much bigger code for every language and emoji.</li><li><b>emoji</b>: A small picture that is stored as a character.</li></ul></div>
+<h2>Tasks</h2>
+<div class="box task"><h3>Task 1: Check your understanding</h3><p style="margin:0 0 8px">Answer each question. You will see straight away if you are right, and why.</p><div class="w" data-kind="quiz"><script type="application/json">{"qs": [["In ASCII, A = 65. What is C?", ["67", "66", "3", "99"], 0, "A = 65, B = 66, C = 67. The letters count up in order."], ["Decode this message: 72 73", ["HI", "GI", "IH", "7273"], 0, "72 = H and 73 = I."], ["Is a capital A the same number as a small a?", ["No: A = 65 and a = 97", "Yes: both are 65", "Yes: both are 1", "No: a = 66"], 0, "Capital and small letters have different codes. Small letters start at a = 97."], ["Why do we need Unicode?", ["ASCII has no Thai letters or emoji", "Unicode is faster", "ASCII only works on phones", "Unicode makes letters bigger"], 0, "ASCII only has 128 codes, for English. Unicode has codes for every language and emoji."], ["How is an emoji stored?", ["As a number (a code)", "As a tiny photo", "As a sound", "It is not stored"], 0, "😀 is character number 128512. Your phone draws the picture for that number."]], "name": "Task 1: Check your understanding"}</script></div></div><div class="box task"><h3>Task 2: Crack the code, send a message</h3><p style="margin:0 0 8px">Use the code table to crack each spy message. Then type your own message and send the numbers to a partner.</p>
+<div class="game" id="g-text">
+  <div class="codes" id="tTable"></div>
+  <h3 style="margin-top:14px">Crack the spy messages</h3>
+  <div id="tMsgs"></div>
+  <h3 style="margin-top:18px">Send a secret message</h3>
+  <p style="margin:0 0 6px">Type a message (English, Thai or emoji). The computer shows the number for every character.</p>
+  <div class="row"><input type="text" id="tIn" aria-label="Your message" placeholder="Type here"><button class="gbtn" id="tCopy">Copy the numbers</button></div>
+  <p class="out" id="tOut" style="word-break:break-word" aria-live="polite"></p>
+  <p id="tNote" style="margin:0;color:#4a5560"></p>
+</div>
+<script>
+{const tb=document.getElementById('tTable');tb.innerHTML='<span>space = 32</span>'+Array.from({length:26},(_,i)=>'<span>'+String.fromCharCode(65+i)+' = '+(65+i)+'</span>').join('');
+const M=[["72 73","HI"],["67 79 68 69","CODE"],["66 89 84 69","BYTE"],["80 73 88 69 76","PIXEL"],["89 69 65 82 32 57","YEAR 9"]];
+const box=document.getElementById('tMsgs');
+M.forEach(([c,a],i)=>{const d=document.createElement('div');d.className='row';d.style.margin='8px 0';
+ d.innerHTML='<b style="min-width:150px">'+c+'</b><input type="text" aria-label="Answer to message '+(i+1)+'" placeholder="Your answer"><button class="gbtn">Check</button><span class="msg" aria-live="polite"></span>';
+ const inp=d.querySelector('input'),out=d.querySelector('span');d.querySelector('button').onclick=()=>{const ok=inp.value.trim().toUpperCase()===a;out.textContent=ok?'Correct!':'Not yet. Check each number in the table.';out.className='msg '+(ok?'ok':'no')};box.appendChild(d)});
+const inp=document.getElementById('tIn'),out=document.getElementById('tOut'),note=document.getElementById('tNote');
+inp.oninput=()=>{const cs=Array.from(inp.value);out.textContent=cs.map(c=>c.codePointAt(0)).join(' ');
+ const big=cs.filter(c=>c.codePointAt(0)>127);note.textContent=big.length?'Numbers over 127 are Unicode, not ASCII. Unicode has codes for Thai, emoji and every language.':''};
+document.getElementById('tCopy').onclick=()=>{try{navigator.clipboard.writeText(out.textContent).then(()=>{note.textContent='Copied! Paste it to your partner.'}).catch(()=>{note.textContent='Select the numbers and copy them.'})}catch(e){note.textContent='Select the numbers and copy them.'}};}
+</script></div><div class="box task"><h3>Task 3: Small letters</h3><p style="margin:0 0 8px">Small letters have different codes: a = 97, b = 98, c = 99 ...</p><div class="w" data-kind="typed"><script type="application/json">{"items": [["Decode: 104 105", ["hi"]], ["Decode: 99 97 116", ["cat"]], ["What number is small z?", ["122"]], ["What number is capital Z?", ["90"]]], "name": "Task 3: Small letters"}</script></div></div><div class="box task"><h3>Task 4: Letters in binary</h3><p style="margin:0 0 8px">The computer stores each code in 8 bits (1 byte). Write each letter in 8-bit binary.</p><div class="w" data-kind="typed"><script type="application/json">{"items": [["H = 72", ["01001000", "1001000"]], ["A = 65", ["01000001", "1000001"]], ["C = 67", ["01000011", "1000011"]]], "name": "Task 4: Letters in binary"}</script></div></div><div class="box task"><h3>Task 5: ASCII or Unicode?</h3><p style="margin:0 0 8px">ASCII only has English letters, numbers and symbols. Choose what each message needs.</p><div class="w" data-kind="match"><script type="application/json">{"options": ["ASCII is enough", "Needs Unicode"], "items": [["HELLO", 0], ["สวัสดี", 1], ["😀👍", 1], ["Year 9!", 0], ["café", 1], ["123", 0]], "name": "Task 5: ASCII or Unicode?"}</script></div></div>
+
+<h2>Challenge zone</h2>
+<p style="margin:0 0 12px">Finished the tasks? These are harder. Try as many as you can, and screenshot the ones you finish.</p>
+<div class="box task"><h3>C1: Long secret messages</h3><p style="margin:0 0 8px">Space = 32, ! = 33, and small letters start at a = 97.</p><div class="w" data-kind="typed"><script type="application/json">{"items": [["67 111 100 101 32 105 115 32 102 117 110", ["code is fun"]], ["87 101 108 108 32 100 111 110 101 33", ["well done!"]]], "name": "C1: Long secret messages"}</script></div></div><div class="box task"><h3>C2: GCSE-style questions</h3><div class="w" data-kind="gcse"><script type="application/json">{"qs": [["The ASCII code for A is 65. State the ASCII code for D.", 1], ["Explain why Unicode is used on phones instead of ASCII.", 2], ["A message has 10 characters. Each character uses 8 bits. How many bits is the message?", 1]], "name": "C2: GCSE-style questions"}</script></div></div><div class="box task"><h3>C3: Make your own code</h3><p style="margin:0 0 8px">Invent your own secret code.</p><ol><li>Choose a symbol, emoji or number for every letter.</li><li>Write your code table.</li><li>Write a secret message in your code.</li><li>Swap with a partner. Can they crack it with your table? Can they crack it WITHOUT the table?</li></ol></div>
+<div class="box go"><h3>Go further</h3><p>Type any character, even Thai or an emoji, and see the binary the computer stores.</p><a class="btn" href="https://www.csfieldguide.org.nz/en/interactives/unicode-binary/" target="_blank" rel="noopener">CS Field Guide: Unicode to binary ↗</a></div>
+<div class="box plenary"><h3>Plenary: check yourself</h3><p style="margin:0 0 6px">Choose the missing word for each gap, then press Check.</p><div class="w" data-kind="plenary"><script type="application/json">{"sentence": "Every character has a {0}. ASCII is for English. {1} has every language and emoji. In ASCII, A = {2}.", "answers": ["code", "Unicode", "65"], "extra": ["picture", "1"], "name": "Plenary"}</script></div></div>
+<div class="box results"><h3>My results</h3><p style="margin:0">Your scores, and how many tries each question took, appear here as you check each task. Copy them into your portfolio.</p><ul class="res-list" id="resList"></ul><button class="gbtn" id="resCopy">Copy my results</button><p id="resNote" class="msg" aria-live="polite"></p></div>
+<div class="box help"><h3>Need help?</h3><p>Use the code table on the page. Capital letters start at A = 65.</p></div>
+<p class="port">Screenshot your work and paste it into your digital portfolio.</p>
+<nav class="pn" aria-label="Lessons"><a href="data-lesson-01.html">← Lesson 1</a><a href="data-lesson-03.html">Lesson 3 →</a></nav>
+</main>
+<script src="data-rep.js"></script>
+</body>
+</html>
