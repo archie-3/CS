@@ -66,7 +66,7 @@ TOPICS = {
                           ("Hardware Revision", "Revision", "hardware-revision.html", [])]},
     "arcade": {"title": "Making Arcade Games", "year": "Year 7", "theme": "t-arcade",
                "lead": "Design, code and test your own retro arcade game in MakeCode Arcade.",
-               "rows": [("Arcade Lab", "Lessons", "arcade-lab.html", [(f"{n} {t}", f"l{n}") for n, t in [(1, "First sprite"), (2, "Collect"), (3, "Enemies"), (4, "Shooter"), (5, "Tilemaps"), (6, "Platformer"), (7, "Debug"), (8, "Design"), (9, "Build"), (10, "Test"), (12, "Showcase")]]),
+               "rows": [("Arcade Lab", "Lessons", "arcade-lab.html", [(f"{n} {t}", f"arcade-lesson-{n:02d}.html") for n, t in [(1, "First sprite"), (2, "Collect"), (3, "Enemies"), (4, "Shooter"), (5, "Tilemaps"), (6, "Platformer"), (7, "Debug"), (8, "Design"), (9, "Build"), (10, "Test"), (11, "Safer Internet Day"), (12, "Showcase")]]),
                         ("Arcade games revision", "Revision", "y7-arcade-revision.html", []),
                         ("MakeCode Arcade", "Open the editor", "https://arcade.makecode.com/", [])]},
     "christmas": {"title": "Christmas", "year": None, "theme": "t-xmas",
@@ -115,6 +115,18 @@ STANDALONE = {
     "y9-turtle-revision.html": ("Year 9 › Python Turtle: intermediate", "turtle.html", ""),
     "y10-key-terms-revision.html": ("Year 10 › Revision", None, ""),
     "arcade-lab.html": ("Year 7 › Making Arcade Games", "arcade.html", ""),
+    "arcade-lesson-01.html": ("Year 7 › Arcade Lab", "arcade-lab.html", ""),
+    "arcade-lesson-02.html": ("Year 7 › Arcade Lab", "arcade-lab.html", ""),
+    "arcade-lesson-03.html": ("Year 7 › Arcade Lab", "arcade-lab.html", ""),
+    "arcade-lesson-04.html": ("Year 7 › Arcade Lab", "arcade-lab.html", ""),
+    "arcade-lesson-05.html": ("Year 7 › Arcade Lab", "arcade-lab.html", ""),
+    "arcade-lesson-06.html": ("Year 7 › Arcade Lab", "arcade-lab.html", ""),
+    "arcade-lesson-07.html": ("Year 7 › Arcade Lab", "arcade-lab.html", ""),
+    "arcade-lesson-08.html": ("Year 7 › Arcade Lab", "arcade-lab.html", ""),
+    "arcade-lesson-09.html": ("Year 7 › Arcade Lab", "arcade-lab.html", ""),
+    "arcade-lesson-10.html": ("Year 7 › Arcade Lab", "arcade-lab.html", ""),
+    "arcade-lesson-11.html": ("Year 7 › Arcade Lab", "arcade-lab.html", ""),
+    "arcade-lesson-12.html": ("Year 7 › Arcade Lab", "arcade-lab.html", ""),
     "y7-arcade-revision.html": ("Year 7 › Making Arcade Games", "arcade.html", ""),
     "y8-turtle-intro-revision.html": ("Year 8 › Python Turtle: beginner", "turtle-intro.html", ""),
     "y9-python-revision.html": ("Year 9 › Python", "python-programs.html", ""),
@@ -189,7 +201,7 @@ def topic_row(title, tag, href, lessons):
     ext = ' target="_blank" rel="noopener"' if href.startswith("http") else ""
     chips = ""
     if lessons:
-        chips = '<div class="t-chips">' + "".join(f'<a class="t-chip" href="{href}#{h}">{e(l)}</a>' for l, h in lessons) + "</div>"
+        chips = '<div class="t-chips">' + "".join(f'<a class="t-chip" href="{h if h.endswith('.html') else href + '#' + h}">{e(l)}</a>' for l, h in lessons) + "</div>"
     return f"""<div class="t-row"><div class="t-head"><span><b>{e(title)}</b><span class="t-tag">{e(tag)}</span></span><a class="t-go" href="{href}"{ext}>Open</a></div>{chips}</div>"""
 
 

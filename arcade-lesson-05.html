@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arcade Lab · Lesson 5: Tilemaps: build a level</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{--ink:#1f1440;--muted:#5a4f78;--accent:#4b2ba0;--gold:#ffb000;--soft:#f1edfb;--line:#dcd3f3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font-family:"Atkinson Hyperlegible",system-ui,sans-serif;color:var(--ink);background:#f6f3fd;font-size:18px;line-height:1.5}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.hero{background:#2e1a63;color:#fff;padding:32px 20px 26px;background-image:linear-gradient(rgba(255,176,0,.18) 2px,transparent 2px),linear-gradient(90deg,rgba(255,176,0,.18) 2px,transparent 2px);background-size:24px 24px}
+.hero h1{font-family:"Bricolage Grotesque",sans-serif;font-size:2.3rem;margin:0 0 6px;line-height:1.1}
+.hero p{margin:0;color:#e8e1fb;max-width:62ch}
+.hero a{color:#ffd36b}
+.kick{color:var(--gold)!important;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.85rem;margin:0 0 6px!important}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+h2{font-family:"Bricolage Grotesque",sans-serif;font-size:1.6rem;margin:28px 0 10px}
+h3{margin:0 0 8px;font-size:1.1rem;color:var(--accent)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+.box{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:16px}
+.box ul,.box ol{margin:0;padding-left:22px}
+.box li{margin:4px 0}
+.lo{background:var(--soft);border:0}
+.lo p{margin:0 0 10px}
+.sc{background:#fff;border-radius:10px;padding:8px 12px}
+.help{background:#e9f2ff;border:0}
+.words ul{list-style:none;padding:0;columns:2;column-gap:28px}
+.words li{break-inside:avoid;margin:0 0 8px}
+.words b{color:var(--accent)}
+@media (max-width:760px){.words ul{columns:1}}
+.challenge{background:#fff0c7;border:0}
+code,.blocks{font-family:"JetBrains Mono",monospace;font-size:.88em}
+code{background:#fff;border:1px solid var(--line);border-radius:6px;padding:0 5px}
+.blocks{background:#1e1e2e;color:#e8e8f0;border-radius:10px;padding:14px;overflow:auto;margin:12px 0 0;white-space:pre}
+.btn{display:inline-block;margin-top:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:10px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.q{background:var(--soft);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.q p{margin:0 0 10px;font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--accent);background:#fff;color:var(--accent);cursor:pointer;text-align:left}
+.opt:hover{background:var(--accent);color:#fff}
+.opt[disabled]{cursor:default;opacity:.5}
+.opt.picked{background:var(--accent);color:#fff;opacity:1}
+.fb{display:none;margin-top:10px;padding:10px 12px;border-radius:10px}
+.fb.ok{display:block;background:#e3f4ea;color:#14532d}
+.fb.no{display:block;background:#fbe5e3;color:#7f1d1d}
+.score{font-weight:700;color:var(--accent);margin:4px 0 0}
+.again{font:inherit;background:none;border:0;color:var(--accent);text-decoration:underline;cursor:pointer;min-height:44px;padding:0}
+.port{background:#fff;border:2px dashed var(--line);border-radius:14px;padding:12px 16px;color:var(--muted)}
+.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:24px 0 40px}
+.pn a{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 16px;color:var(--accent);font-weight:700;text-decoration:none}
+.pn a:hover{border-color:var(--accent)}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin:24px 0 40px}
+.card{display:block;background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none;color:var(--ink);transition:transform .15s,border-color .15s}
+.card:hover,.card:focus-visible{border-color:var(--accent);transform:translateY(-2px)}
+.card b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.25rem;color:var(--accent);margin:2px 0 6px}
+.card small{color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:.78rem}
+.card span{font-size:.95rem}
+</style>
+<!--cl-frame--><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap"><link rel="stylesheet" href="site.css"><!--/cl-frame--></head>
+<body>
+<!--cl-frame--><div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb"><a href="arcade-lab.html">Year 7 › Arcade Lab</a></span></div><!--/cl-frame--><header class="hero"><div class="wrap">
+  <p class="kick">Year 7 · Arcade Lab · Lesson 5 of 12</p>
+  <h1>Tilemaps: build a level</h1>
+  <p>Open <a href="https://arcade.makecode.com/" target="_blank" rel="noopener">MakeCode Arcade</a>, build, test, then screenshot your work for your portfolio.</p>
+</div></header>
+<main class="wrap">
+<h2>Today</h2>
+<div class="box lo">
+  <h3>Learning objective</h3><p>To find out how a tilemap works as a 2D grid where each position stores a value.</p>
+  <p class="sc"><b>Success criteria:</b> I can design a level as a grid and use a tile event as a win condition.</p>
+</div>
+<div class="grid">
+  <div class="box"><h3>Task 1: The tilemap editor</h3><ul><li>Add <code>set tilemap to [ ]</code> in <code>on start</code>.</li><li>Draw walls and floor tiles; use the wall tool.</li><li>Place the player on the start tile.</li><li>Add <code>camera follow sprite mySprite</code>.</li><li>Use <code>on sprite of kind Player overlaps [goal tile] at location</code> → <code>game over WIN</code>.</li></ul><pre class="blocks" aria-label="Example blocks">on start
+  set tilemap to [level1]
+  place mySprite on top of random [start tile]
+  camera follow sprite mySprite
+
+on sprite of kind Player overlaps [goal tile] at location
+  game over WIN</pre></div>
+  <div class="box"><h3>Task 2: Build your level</h3><ol><li>Build the maze from your paper plan.</li><li>Add walls.</li><li>Put the player on the start tile.</li><li>Make the camera follow the player.</li><li>Win when you reach the goal tile.</li></ol></div>
+</div>
+<div class="box words"><h3>Key words</h3><ul><li><b>tilemap</b>: A grid of tiles that makes the game world.</li><li><b>tile</b>: One square in the tilemap.</li><li><b>wall</b>: A tile that sprites cannot go through.</li><li><b>camera</b>: Shows part of the game world on screen.</li><li><b>plan</b>: A drawing or list of what you will make.</li></ul></div>
+<div class="box help"><h3>Need help?</h3><p>Follow the Maze tutorial.</p><a class="btn" href="https://arcade.makecode.com/tutorials/maze" target="_blank" rel="noopener">Open the tutorial: Maze ↗</a></div>
+
+<h2>Check your understanding</h2>
+<div class="box quiz"><script type="application/json">[["A tilemap is a…", ["2D grid of tiles", "list of sounds", "type of sprite"], 0, "Each position in the grid, by row and column, stores a tile."], ["How do you find a tile's position in the grid?", ["By its colour", "By its row and column", "By its sound"], 1, "Like a grid in maths: row and column."], ["Which could be a win condition in a maze?", ["Touching a wall", "Reaching the goal tile", "Pressing A"], 1, "A tile event can check if the player is on the goal tile."]]</script><div class="qs"></div><button class="again">Try again</button></div>
+
+<h2>Challenges</h2>
+<div class="box challenge"><p style="margin:0 0 8px">Finished and passed the check? Try one of these.</p><ol><li>Add a countdown: can you finish in 20 seconds?</li><li>Add a second level that loads when you reach the goal.</li></ol></div>
+
+<p class="port">📷 Screenshot your code and paste it into your digital portfolio. Write one sentence: what does your code do?</p>
+<nav class="pn" aria-label="Lessons"><a href="arcade-lesson-04.html">← Lesson 4: Projectiles: a simple shooter</a><a href="arcade-lab.html">All lessons</a><a href="arcade-lesson-06.html">Lesson 6: Platformer →</a></nav>
+</main>
+<script>
+document.querySelectorAll(".quiz").forEach(box => {
+  const Q = JSON.parse(box.querySelector("script").textContent);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const area = box.querySelector(".qs");
+  function start() {
+    let right = 0, done = 0;
+    area.innerHTML = Q.map((q, i) => `<div class="q"><p>${i + 1}. ${esc(q[0])}</p><div class="opts">${q[1].map((o, j) => `<button class="opt" data-j="${j}">${esc(o)}</button>`).join("")}</div><div class="fb" role="status"></div></div>`).join("") + `<p class="score" aria-live="polite"></p>`;
+    area.querySelectorAll(".q").forEach((qd, i) => qd.addEventListener("click", ev => {
+      const b = ev.target.closest(".opt"); if (!b || qd.dataset.done) return;
+      qd.dataset.done = 1; done++;
+      qd.querySelectorAll(".opt").forEach(x => x.disabled = true); b.classList.add("picked");
+      const ok = +b.dataset.j === Q[i][2]; if (ok) right++;
+      const fb = qd.querySelector(".fb");
+      fb.textContent = (ok ? "✓ Correct! " : `✗ Not quite. The answer is: ${Q[i][1][Q[i][2]]}. `) + Q[i][3];
+      fb.className = "fb " + (ok ? "ok" : "no");
+      if (done === Q.length) area.querySelector(".score").textContent = `You got ${right} out of ${Q.length}.` + (right === Q.length ? " Brilliant!" : " Read the feedback, then try again.");
+    }));
+  }
+  box.querySelector(".again").addEventListener("click", start);
+  start();
+});
+</script>
+</body>
+</html>

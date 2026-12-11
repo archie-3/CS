@@ -7,276 +7,66 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&family=JetBrains+Mono:wght@500&display=swap">
 <style>
 :root{--ink:#1f1440;--muted:#5a4f78;--accent:#4b2ba0;--gold:#ffb000;--soft:#f1edfb;--line:#dcd3f3}
-*{box-sizing:border-box}
+*{box-sizing:border-box;min-width:0}
 body{margin:0;font-family:"Atkinson Hyperlegible",system-ui,sans-serif;color:var(--ink);background:#f6f3fd;font-size:18px;line-height:1.5}
-.hero{background:#2e1a63;color:#fff;padding:36px 20px 28px;background-image:linear-gradient(rgba(255,176,0,.18) 2px,transparent 2px),linear-gradient(90deg,rgba(255,176,0,.18) 2px,transparent 2px);background-size:24px 24px}
-.hero h1{font-family:"Bricolage Grotesque",sans-serif;font-size:2.4rem;margin:0 0 6px}
-.hero p{margin:0;color:#e8e1fb;max-width:60ch}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.hero{background:#2e1a63;color:#fff;padding:32px 20px 26px;background-image:linear-gradient(rgba(255,176,0,.18) 2px,transparent 2px),linear-gradient(90deg,rgba(255,176,0,.18) 2px,transparent 2px);background-size:24px 24px}
+.hero h1{font-family:"Bricolage Grotesque",sans-serif;font-size:2.3rem;margin:0 0 6px;line-height:1.1}
+.hero p{margin:0;color:#e8e1fb;max-width:62ch}
+.hero a{color:#ffd36b}
+.kick{color:var(--gold)!important;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.85rem;margin:0 0 6px!important}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-.nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
-.chip{background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--accent);text-decoration:none;font-weight:700;font-size:.9rem}
-.chip:hover,.chip:focus{border-color:var(--accent)}
-.lesson{background:#fff;border:2px solid var(--line);border-radius:18px;padding:24px;margin:24px 0}
-.eyebrow{text-transform:uppercase;letter-spacing:.06em;font-size:.8rem;color:var(--muted);margin:0}
-h2{font-family:"Bricolage Grotesque",sans-serif;font-size:1.8rem;margin:2px 0}
-.focus{color:var(--muted);margin:0 0 14px}
+h2{font-family:"Bricolage Grotesque",sans-serif;font-size:1.6rem;margin:28px 0 10px}
 h3{margin:0 0 8px;font-size:1.1rem;color:var(--accent)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media (max-width:760px){.grid{grid-template-columns:1fr}}
-.box{background:var(--soft);border-radius:14px;padding:16px 18px;margin-bottom:16px}
-.grid .box{margin-bottom:0}
+.box{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:16px}
 .box ul,.box ol{margin:0;padding-left:22px}
-.secure{background:#fff;border-radius:10px;padding:8px 12px;margin:12px 0 0}
-.help{background:#e9f2ff}
-.challenge{background:#fff0c7}
-.check{background:#fff;border:2px dashed var(--line)}
+.box li{margin:4px 0}
+.lo{background:var(--soft);border:0}
+.lo p{margin:0 0 10px}
+.sc{background:#fff;border-radius:10px;padding:8px 12px}
+.help{background:#e9f2ff;border:0}
+.words ul{list-style:none;padding:0;columns:2;column-gap:28px}
+.words li{break-inside:avoid;margin:0 0 8px}
+.words b{color:var(--accent)}
+@media (max-width:760px){.words ul{columns:1}}
+.challenge{background:#fff0c7;border:0}
 code,.blocks{font-family:"JetBrains Mono",monospace;font-size:.88em}
 code{background:#fff;border:1px solid var(--line);border-radius:6px;padding:0 5px}
 .blocks{background:#1e1e2e;color:#e8e8f0;border-radius:10px;padding:14px;overflow:auto;margin:12px 0 0;white-space:pre}
 .btn{display:inline-block;margin-top:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:10px}
-.btn:focus,.chip:focus{outline:3px solid var(--gold);outline-offset:2px}
-details{display:inline-block;margin-left:6px}
-summary{cursor:pointer;color:var(--accent);font-weight:700;font-size:.9rem}
-.port{margin:12px 0 0;color:var(--muted)}
-.top{margin:0;text-align:right;font-size:.9rem}
-.top a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.q{background:var(--soft);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.q p{margin:0 0 10px;font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--accent);background:#fff;color:var(--accent);cursor:pointer;text-align:left}
+.opt:hover{background:var(--accent);color:#fff}
+.opt[disabled]{cursor:default;opacity:.5}
+.opt.picked{background:var(--accent);color:#fff;opacity:1}
+.fb{display:none;margin-top:10px;padding:10px 12px;border-radius:10px}
+.fb.ok{display:block;background:#e3f4ea;color:#14532d}
+.fb.no{display:block;background:#fbe5e3;color:#7f1d1d}
+.score{font-weight:700;color:var(--accent);margin:4px 0 0}
+.again{font:inherit;background:none;border:0;color:var(--accent);text-decoration:underline;cursor:pointer;min-height:44px;padding:0}
+.port{background:#fff;border:2px dashed var(--line);border-radius:14px;padding:12px 16px;color:var(--muted)}
+.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:24px 0 40px}
+.pn a{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 16px;color:var(--accent);font-weight:700;text-decoration:none}
+.pn a:hover{border-color:var(--accent)}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin:24px 0 40px}
+.card{display:block;background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none;color:var(--ink);transition:transform .15s,border-color .15s}
+.card:hover,.card:focus-visible{border-color:var(--accent);transform:translateY(-2px)}
+.card b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.25rem;color:var(--accent);margin:2px 0 6px}
+.card small{color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:.78rem}
+.card span{font-size:.95rem}
 </style>
 <!--cl-frame--><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap"><link rel="stylesheet" href="site.css"><!--/cl-frame--></head>
 <body>
-<!--cl-frame--><div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb"><a href="arcade.html">Year 7 › Making Arcade Games</a></span></div><!--/cl-frame--><header class="hero" id="top"><div class="wrap">
+<!--cl-frame--><div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb"><a href="arcade.html">Year 7 › Making Arcade Games</a></span></div><!--/cl-frame--><header class="hero"><div class="wrap">
+  <p class="kick">Year 7 · Making Arcade Games</p>
   <h1>Arcade Lab</h1>
-  <p>Year 7 · Making Arcade Games. Choose today's lesson. Open <a href="https://arcade.makecode.com/" style="color:#ffd36b">MakeCode Arcade</a>, build, test, then screenshot your work for your portfolio.</p>
+  <p>Choose today's lesson. Each lesson has its own page with the task, help, a quick check and challenges.</p>
 </div></header>
-<main class="wrap">
-<nav class="nav" aria-label="Lessons"><a class="chip" href="#l1">1. Intro to MakeCode Arcade</a><a class="chip" href="#l2">2. Collecting game</a><a class="chip" href="#l3">3. Enemies and lives</a><a class="chip" href="#l4">4. Projectiles: a simple shooter</a><a class="chip" href="#l5">5. Tilemaps: build a level</a><a class="chip" href="#l6">6. Platformer</a><a class="chip" href="#l7">7. Debug and extend</a><a class="chip" href="#l8">8. Design your own game</a><a class="chip" href="#l9">9. Build your own game</a><a class="chip" href="#l10">10. Build, test and improve</a><a class="chip" href="#l11">11. Safer Internet Day</a><a class="chip" href="#l12">12. Arcade showcase</a></nav>
-<section class="lesson" id="l1">
-  <p class="eyebrow">Lesson 1 · Week 1</p>
-  <h2>Intro to MakeCode Arcade</h2>
-  <p class="focus">Sprites and moving with the controller</p>
-  <div class="grid">
-    <div class="box"><h3>Learning objective</h3><p>To explore how a sprite is an object with properties (x, y, image) that input can change.</p>
-      <p class="secure"><b>Success criteria:</b> I can use an input event to change a sprite&#x27;s x and y position.</p>
-      <h3>Today's task</h3><ul><li>Know the parts of the MakeCode Arcade editor</li><li>Create a player sprite</li><li>Move the sprite with the controller (input)</li></ul></div>
-    <div class="box"><h3>You do: make your player</h3><ol><li>Draw your own player sprite (person, animal, robot…).</li><li>Make it move with the controller.</li><li>Make it stay in the screen.</li><li>Add a background colour or image.</li><li>Test it on the game screen. Share the link.</li></ol></div>
-  </div>
-  <div class="box"><h3>I do, we do: your first sprite</h3><ul><li>Go to arcade.makecode.com → New Project.</li><li>Drag <code>set mySprite to sprite of kind Player</code> into <code>on start</code>.</li><li>Click the grey box to draw your sprite.</li><li>Add <code>move mySprite with buttons</code>.</li><li>Add <code>mySprite stay in screen</code>.</li></ul><pre class="blocks" aria-label="Example blocks">on start
-  set mySprite to sprite [ ] of kind Player
-  move mySprite with buttons
-  mySprite stay in screen ON</pre></div>
-  <div class="grid">
-    <div class="box help"><h3>Need help?</h3><p>Follow the tutorial step by step, then change the sprite.</p><a class="btn" href="https://arcade.makecode.com/tutorials/intro" target="_blank" rel="noopener">Open the tutorial: Intro to MakeCode Arcade ↗</a></div>
-    <div class="box challenge"><h3>Challenge zone</h3><ul><li>Change the speed: <code>move mySprite with buttons vx 150 vy 150</code>.</li><li>Add a second sprite that says &#x27;Hello!&#x27; when the game starts.</li><li>Make your own background image.</li></ul></div>
-  </div>
-  <div class="box check"><h3>Check yourself</h3><ol><li>A ___ is a picture or character in a game. <details><summary>Answer</summary>sprite</details></li><li>Pressing the arrow keys is an ___. <details><summary>Answer</summary>input</details></li><li>The game screen is an ___. <details><summary>Answer</summary>output</details></li></ol><p class="port">📷 Screenshot your code and paste it into your digital portfolio. Write one sentence: what does your code do?</p></div>
-  <p class="top"><a href="#top">Back to the lessons ↑</a></p>
-</section><section class="lesson" id="l2">
-  <p class="eyebrow">Lesson 2 · Week 1</p>
-  <h2>Collecting game</h2>
-  <p class="focus">Events, overlaps and a score variable</p>
-  <div class="grid">
-    <div class="box"><h3>Learning objective</h3><p>To explore how variables store data that changes, and how events run code when something happens.</p>
-      <p class="secure"><b>Success criteria:</b> I can use an event to change a variable, and use a timer to end the program.</p>
-      <h3>Today's task</h3><ul><li>Use an &#x27;on overlap&#x27; event</li><li>Use a score that changes</li><li>Use a countdown to end the game</li></ul></div>
-    <div class="box"><h3>You do: build the collecting game</h3><ol><li>Start with your player from Lesson 1.</li><li>Add a food sprite.</li><li>Add the overlap event: score + 1, move the food.</li><li>Add a 30-second countdown.</li><li>Partner test: find one bug and fix it.</li></ol></div>
-  </div>
-  <div class="box"><h3>I do, we do: on overlap</h3><ul><li>Add a Food sprite.</li><li>Use <code>on sprite of kind Player overlaps otherSprite of kind Food</code>.</li><li>Inside: <code>change score by 1</code>.</li><li>Move the food to a random place.</li><li>Add <code>start countdown 30 (s)</code> to <code>on start</code>.</li></ul><pre class="blocks" aria-label="Example blocks">on sprite of kind Player overlaps otherSprite of kind Food
-  info change score by 1
-  otherSprite set x to pick random 10 to 150
-  otherSprite set y to pick random 10 to 110</pre></div>
-  <div class="grid">
-    <div class="box help"><h3>Need help?</h3><p>Follow the tutorial, then add your own sprite.</p><a class="btn" href="https://arcade.makecode.com/tutorials/chase-the-pizza" target="_blank" rel="noopener">Open the tutorial: Chase the Pizza ↗</a></div>
-    <div class="box challenge"><h3>Challenge zone</h3><ul><li>Add a bonus item worth 5 points.</li><li>Play a sound when you collect food.</li><li>Make the countdown shorter for a harder game.</li></ul></div>
-  </div>
-  <div class="box check"><h3>Check yourself</h3><ol><li>When two sprites touch, it is called an ___. <details><summary>Answer</summary>overlap</details></li><li>The score is stored in a ___. <details><summary>Answer</summary>variable</details></li><li>The food moves to a ___ place. <details><summary>Answer</summary>random</details></li></ol><p class="port">📷 Screenshot your code and paste it into your digital portfolio. Write one sentence: what does your code do?</p></div>
-  <p class="top"><a href="#top">Back to the lessons ↑</a></p>
-</section><section class="lesson" id="l3">
-  <p class="eyebrow">Lesson 3 · Week 2</p>
-  <h2>Enemies and lives</h2>
-  <p class="focus">Enemy sprites, lives, win and lose</p>
-  <div class="grid">
-    <div class="box"><h3>Learning objective</h3><p>To find out how a program checks conditions to decide what happens.</p>
-      <p class="secure"><b>Success criteria:</b> I can program a condition that changes a variable and ends the game.</p>
-      <h3>Today's task</h3><ul><li>Add an enemy that follows the player</li><li>Lose a life when the player is hit</li><li>Explain the win and lose conditions</li></ul></div>
-    <div class="box"><h3>You do: make it a challenge</h3><ol><li>Add an enemy that follows your player.</li><li>Lose a life when the enemy hits you.</li><li>Set your lives to 3 in <code>on start</code>.</li><li>Add a win condition: score 10 = win.</li><li>Write your win and lose conditions in your portfolio.</li></ol></div>
-  </div>
-  <div class="box"><h3>I do, we do: add an enemy</h3><ul><li>Add an Enemy sprite.</li><li>Use <code>set myEnemy follow mySprite speed 30</code>.</li><li>Use <code>on sprite of kind Player overlaps otherSprite of kind Enemy</code>.</li><li>Inside: <code>change life by -1</code> and move the enemy away.</li><li>Add <code>if score = 10 then game over WIN</code>.</li></ul><pre class="blocks" aria-label="Example blocks">on sprite of kind Player overlaps otherSprite of kind Enemy
-  info change life by -1
-  otherSprite set position to x 0 y 0
-  play sound</pre></div>
-  <div class="grid">
-    <div class="box help"><h3>Need help?</h3><p>Do the Dino tutorials in the Beginner Skillmap.</p><a class="btn" href="https://arcade.makecode.com/--skillmap#beginner" target="_blank" rel="noopener">Open the tutorial: Beginner Skillmap ↗</a></div>
-    <div class="box challenge"><h3>Challenge zone</h3><ul><li>Make the enemy faster when your score goes up.</li><li>Add a second enemy.</li><li>Add a power-up that gives you an extra life.</li></ul></div>
-  </div>
-  <div class="box check"><h3>Check yourself</h3><ol><li>A sprite that tries to stop the player is an ___. <details><summary>Answer</summary>enemy</details></li><li>When the player is hit, they lose a ___. <details><summary>Answer</summary>life</details></li><li>&#x27;Score 10 to win&#x27; is a ___ condition. <details><summary>Answer</summary>win</details></li></ol><p class="port">📷 Screenshot your code and paste it into your digital portfolio. Write one sentence: what does your code do?</p></div>
-  <p class="top"><a href="#top">Back to the lessons ↑</a></p>
-</section><section class="lesson" id="l4">
-  <p class="eyebrow">Lesson 4 · Week 2</p>
-  <h2>Projectiles: a simple shooter</h2>
-  <p class="focus">Projectiles and random positions</p>
-  <div class="grid">
-    <div class="box"><h3>Learning objective</h3><p>To explore how random numbers make a program less predictable.</p>
-      <p class="secure"><b>Success criteria:</b> I can use random numbers to place sprites, and events to create and destroy them.</p>
-      <h3>Today's task</h3><ul><li>Fire projectiles with a button</li><li>Make enemies appear in random places</li><li>Destroy enemies and add to the score</li></ul></div>
-    <div class="box"><h3>You do: build the shooter</h3><ol><li>Make a ship that moves up and down.</li><li>Press A to fire a projectile.</li><li>Make an enemy every second at a random height.</li><li>Destroy the enemy and add 1 to the score when you hit it.</li><li>Test with a partner.</li></ol></div>
-  </div>
-  <div class="box"><h3>I do, we do: fire!</h3><ul><li>Use <code>on A button pressed</code>.</li><li>Inside: <code>set projectile to projectile from mySprite with vx 100</code>.</li><li>Use <code>on game update every 1000 ms</code> to make enemies.</li><li>Set the enemy&#x27;s y to <code>pick random 10 to 110</code>.</li><li>On overlap (Projectile, Enemy): destroy both, score + 1.</li></ul><pre class="blocks" aria-label="Example blocks">on A button pressed
-  set projectile to projectile from mySprite with vx 100 vy 0
-
-on game update every 1000 ms
-  set enemy to sprite of kind Enemy
-  enemy set position x 160 y pick random 10 to 110
-  enemy set vx to -50</pre></div>
-  <div class="grid">
-    <div class="box help"><h3>Need help?</h3><p>Follow the Galga tutorial.</p><a class="btn" href="https://arcade.makecode.com/tutorials/galga" target="_blank" rel="noopener">Open the tutorial: Galga ↗</a></div>
-    <div class="box challenge"><h3>Challenge zone</h3><ul><li>Add an explosion effect when an enemy is destroyed.</li><li>Add a second enemy type worth more points.</li><li>Give your ship 3 lives.</li></ul></div>
-  </div>
-  <div class="box check"><h3>Check yourself</h3><ol><li>A laser is a ___. <details><summary>Answer</summary>projectile</details></li><li>pick random 10 to 110 gives a ___ number. <details><summary>Answer</summary>random</details></li><li>on game update every 1000 ms runs every ___ second. <details><summary>Answer</summary>1</details></li></ol><p class="port">📷 Screenshot your code and paste it into your digital portfolio. Write one sentence: what does your code do?</p></div>
-  <p class="top"><a href="#top">Back to the lessons ↑</a></p>
-</section><section class="lesson" id="l5">
-  <p class="eyebrow">Lesson 5 · Week 3</p>
-  <h2>Tilemaps: build a level</h2>
-  <p class="focus">Tilemaps and walls</p>
-  <div class="grid">
-    <div class="box"><h3>Learning objective</h3><p>To find out how a tilemap works as a 2D grid where each position stores a value.</p>
-      <p class="secure"><b>Success criteria:</b> I can design a level as a grid and use a tile event as a win condition.</p>
-      <h3>Today's task</h3><ul><li>Plan a level on paper</li><li>Build a level with the tilemap editor</li><li>Win by reaching the goal tile</li></ul></div>
-    <div class="box"><h3>You do: build your level</h3><ol><li>Build the maze from your paper plan.</li><li>Add walls.</li><li>Put the player on the start tile.</li><li>Make the camera follow the player.</li><li>Win when you reach the goal tile.</li></ol></div>
-  </div>
-  <div class="box"><h3>I do, we do: the tilemap editor</h3><ul><li>Add <code>set tilemap to [ ]</code> in <code>on start</code>.</li><li>Draw walls and floor tiles; use the wall tool.</li><li>Place the player on the start tile.</li><li>Add <code>camera follow sprite mySprite</code>.</li><li>Use <code>on sprite of kind Player overlaps [goal tile] at location</code> → <code>game over WIN</code>.</li></ul><pre class="blocks" aria-label="Example blocks">on start
-  set tilemap to [level1]
-  place mySprite on top of random [start tile]
-  camera follow sprite mySprite
-
-on sprite of kind Player overlaps [goal tile] at location
-  game over WIN</pre></div>
-  <div class="grid">
-    <div class="box help"><h3>Need help?</h3><p>Follow the Maze tutorial.</p><a class="btn" href="https://arcade.makecode.com/tutorials/maze" target="_blank" rel="noopener">Open the tutorial: Maze ↗</a></div>
-    <div class="box challenge"><h3>Challenge zone</h3><ul><li>Add a countdown: can you finish in 20 seconds?</li><li>Add a second level that loads when you reach the goal.</li><li>Add coins to collect on the way.</li></ul></div>
-  </div>
-  <div class="box check"><h3>Check yourself</h3><ol><li>The game world is made with a ___. <details><summary>Answer</summary>tilemap</details></li><li>Sprites cannot go through a ___. <details><summary>Answer</summary>wall</details></li><li>The ___ follows the player. <details><summary>Answer</summary>camera</details></li></ol><p class="port">📷 Screenshot your code and paste it into your digital portfolio. Write one sentence: what does your code do?</p></div>
-  <p class="top"><a href="#top">Back to the lessons ↑</a></p>
-</section><section class="lesson" id="l6">
-  <p class="eyebrow">Lesson 6 · Week 3</p>
-  <h2>Platformer</h2>
-  <p class="focus">Gravity, jumping and hazards</p>
-  <div class="grid">
-    <div class="box"><h3>Learning objective</h3><p>To explore how selection (if…) lets a program make decisions.</p>
-      <p class="secure"><b>Success criteria:</b> I can use selection so an action only happens when a condition is true.</p>
-      <h3>Today's task</h3><ul><li>Add gravity to the player</li><li>Jump only when on the ground (selection)</li><li>Add hazards that cost a life</li></ul></div>
-    <div class="box"><h3>You do: make a platformer</h3><ol><li>Make a level with platforms.</li><li>Add gravity.</li><li>Jump with A, only from the ground.</li><li>Add lava (hazard) tiles that cost a life.</li><li>Add coins to collect.</li></ol></div>
-  </div>
-  <div class="box"><h3>I do, we do: gravity and jumping</h3><ul><li>Set <code>mySprite ay (acceleration y) to 300</code> for gravity.</li><li>Move only left and right: <code>move mySprite with buttons vx 100 vy 0</code>.</li><li>Use <code>on A button pressed</code> + <code>if mySprite is hitting wall bottom</code>.</li><li>Then: <code>set mySprite vy to -150</code> to jump.</li><li>Add hazard tiles: overlap → change life by -1.</li></ul><pre class="blocks" aria-label="Example blocks">on A button pressed
-  if mySprite is hitting wall bottom then
-    set mySprite vy to -150</pre></div>
-  <div class="grid">
-    <div class="box help"><h3>Need help?</h3><p>Follow the Jungle Jump skillmap.</p><a class="btn" href="https://arcade.makecode.com/--skillmap#jungle" target="_blank" rel="noopener">Open the tutorial: Jungle Jump Platformer ↗</a></div>
-    <div class="box challenge"><h3>Challenge zone</h3><ul><li>Add enemies that walk on platforms.</li><li>Add a double jump.</li><li>Add a goal flag that wins the game.</li></ul></div>
-  </div>
-  <div class="box check"><h3>Check yourself</h3><ol><li>___ pulls the player down. <details><summary>Answer</summary>gravity</details></li><li>if mySprite is hitting wall bottom is ___. <details><summary>Answer</summary>selection</details></li><li>Lava is a ___. <details><summary>Answer</summary>hazard</details></li></ol><p class="port">📷 Screenshot your code and paste it into your digital portfolio. Write one sentence: what does your code do?</p></div>
-  <p class="top"><a href="#top">Back to the lessons ↑</a></p>
-</section><section class="lesson" id="l7">
-  <p class="eyebrow">Lesson 7 · Week 4</p>
-  <h2>Debug and extend</h2>
-  <p class="focus">Finding and fixing bugs</p>
-  <div class="grid">
-    <div class="box"><h3>Learning objective</h3><p>To find out the difference between syntax errors and logic errors.</p>
-      <p class="secure"><b>Success criteria:</b> I can predict what code will do, then find and fix bugs.</p>
-      <h3>Today's task</h3><ul><li>Predict what code will do</li><li>Find and fix bugs in a game</li><li>Improve a game with a new feature</li></ul></div>
-    <div class="box"><h3>You do: fix the broken game</h3><ol><li>Open the broken starter game (link on Google Classroom).</li><li>Bug 1: the score never changes.</li><li>Bug 2: the player can leave the screen.</li><li>Bug 3: the game never ends.</li><li>Fix all 3, then add one new feature.</li></ol></div>
-  </div>
-  <div class="box"><h3>I do: how to debug</h3><ul><li>1. Play the game. What is wrong?</li><li>2. Find the code for that part.</li><li>3. Predict: what will this block do?</li><li>4. Change one thing, then test again.</li><li>5. Write: &#x27;The bug was ___. I fixed it by ___.&#x27;</li></ul></div>
-  <div class="grid">
-    <div class="box help"><h3>Need help?</h3><p>Replay any tutorial and change one thing (sprite, speed or score).</p><a class="btn" href="https://arcade.makecode.com/tutorials" target="_blank" rel="noopener">Open the tutorial: MakeCode Arcade tutorials ↗</a></div>
-    <div class="box challenge"><h3>Challenge zone</h3><ul><li>Add a title screen with <code>splash</code>.</li><li>Add instructions for a new player.</li><li>Add a high score.</li></ul></div>
-  </div>
-  <div class="box check"><h3>Check yourself</h3><ol><li>A mistake in code is a ___. <details><summary>Answer</summary>bug</details></li><li>Finding and fixing bugs is called ___. <details><summary>Answer</summary>debugging</details></li><li>Before testing, ___ what will happen. <details><summary>Answer</summary>predict</details></li></ol><p class="port">📷 Screenshot your code and paste it into your digital portfolio. Write one sentence: what does your code do?</p></div>
-  <p class="top"><a href="#top">Back to the lessons ↑</a></p>
-</section><section class="lesson" id="l8">
-  <p class="eyebrow">Lesson 8 · Week 4</p>
-  <h2>Design your own game</h2>
-  <p class="focus">Planning: decomposition and algorithms</p>
-  <div class="grid">
-    <div class="box"><h3>Learning objective</h3><p>To explore how decomposition and algorithms help us plan a program.</p>
-      <p class="secure"><b>Success criteria:</b> I can break a problem into parts and write an algorithm for it.</p>
-      <h3>Today's task</h3><ul><li>Choose a game type</li><li>Break the game into parts (decomposition)</li><li>Write the win and lose conditions and an algorithm</li></ul></div>
-    <div class="box"><h3>You do: your design brief</h3><ol><li>Choose your game type.</li><li>Draw the screen.</li><li>List sprites and variables.</li><li>Write the win and lose conditions.</li><li>Write your algorithm in 5–8 steps.</li><li>Show your teacher before you build.</li></ol></div>
-  </div>
-  <div class="box"><h3>I do: fill in a design brief</h3><ul><li>Game name and type.</li><li>Sprites: player, enemies, food…</li><li>Variables: score, lives, timer.</li><li>Controls: arrows, A, B.</li><li>Win: ___. Lose: ___.</li><li>Algorithm: numbered steps.</li></ul></div>
-  <div class="grid">
-    <div class="box help"><h3>Need help?</h3><p>Pick a finished tutorial game and plan 2 changes to it.</p><a class="btn" href="https://arcade.makecode.com/skillmaps" target="_blank" rel="noopener">Open the tutorial: MakeCode skillmaps ↗</a></div>
-    <div class="box challenge"><h3>Challenge zone</h3><ul><li>Plan two levels.</li><li>Combine two game types (e.g. maze + enemies).</li><li>Plan a story with a start and end screen.</li></ul></div>
-  </div>
-  <div class="box check"><h3>Check yourself</h3><ol><li>Breaking a problem into parts is ___. <details><summary>Answer</summary>decomposition</details></li><li>Step-by-step instructions are an ___. <details><summary>Answer</summary>algorithm</details></li><li>My plan is called a design ___. <details><summary>Answer</summary>brief</details></li></ol><p class="port">📷 Screenshot your code and paste it into your digital portfolio. Write one sentence: what does your code do?</p></div>
-  <p class="top"><a href="#top">Back to the lessons ↑</a></p>
-</section><section class="lesson" id="l9">
-  <p class="eyebrow">Lesson 9 · Week 5</p>
-  <h2>Build your own game</h2>
-  <p class="focus">Building from the plan</p>
-  <div class="grid">
-    <div class="box"><h3>Learning objective</h3><p>To explore how iterative development (build, test, repeat) helps us make programs.</p>
-      <p class="secure"><b>Success criteria:</b> I can build a program in small steps, testing after each one.</p>
-      <h3>Today's task</h3><ul><li>Build a game from your design brief</li><li>Test after each new feature</li></ul></div>
-    <div class="box"><h3>You do: build your game</h3><ol><li>Build step 1 and test.</li><li>Build step 2 and test.</li><li>Keep going down your checklist.</li><li>Screenshot your progress for your portfolio.</li></ol></div>
-  </div>
-  <div class="box"><h3>I do: build in small steps</h3><ul><li>1. Player and background.</li><li>2. Main mechanic (collect / shoot / jump).</li><li>3. Score and lives.</li><li>4. Win and lose.</li><li>Test after every step!</li></ul></div>
-  <div class="grid">
-    <div class="box help"><h3>Need help?</h3><p>Build on a finished tutorial game instead of starting from blank.</p><a class="btn" href="https://arcade.makecode.com/tutorials" target="_blank" rel="noopener">Open the tutorial: MakeCode Arcade tutorials ↗</a></div>
-    <div class="box challenge"><h3>Challenge zone</h3><ul><li>Add a second level.</li><li>Add a boss enemy.</li><li>Add a high score.</li></ul></div>
-  </div>
-  <div class="box check"><h3>Check yourself</h3><ol><li>Build a little, test a little: this is called ___. <details><summary>Answer</summary>iterating</details></li><li>I tick off my ___ when a part works. <details><summary>Answer</summary>checklist</details></li></ol><p class="port">📷 Screenshot your code and paste it into your digital portfolio. Write one sentence: what does your code do?</p></div>
-  <p class="top"><a href="#top">Back to the lessons ↑</a></p>
-</section><section class="lesson" id="l10">
-  <p class="eyebrow">Lesson 10 · Week 5</p>
-  <h2>Build, test and improve</h2>
-  <p class="focus">Testing and improving</p>
-  <div class="grid">
-    <div class="box"><h3>Learning objective</h3><p>To find out how a test plan (input, expected result, actual result) helps find errors.</p>
-      <p class="secure"><b>Success criteria:</b> I can test a program systematically and improve it from feedback.</p>
-      <h3>Today's task</h3><ul><li>Test a game with a partner</li><li>Use feedback to improve the game</li><li>Fix at least one bug</li></ul></div>
-    <div class="box"><h3>You do: playtest and improve</h3><ol><li>Finish your main features.</li><li>Playtest with a partner.</li><li>Fix one bug.</li><li>Make one improvement from the feedback.</li><li>Screenshot before and after for your portfolio.</li></ol></div>
-  </div>
-  <div class="box"><h3>How to playtest</h3><ul><li>Play your partner&#x27;s game for 3 minutes.</li><li>Do not tell them how to play — watch!</li><li>Write one star and one wish.</li><li>Swap.</li></ul></div>
-  <div class="grid">
-    <div class="box help"><h3>Need help?</h3><p>Use the debugging checklist; ask your teacher for a 1:1 check-in.</p></div>
-    <div class="box challenge"><h3>Challenge zone</h3><ul><li>Add a title screen.</li><li>Add music.</li><li>Add animations to your sprites.</li></ul></div>
-  </div>
-  <div class="box check"><h3>Check yourself</h3><ol><li>Comments that help me improve are ___. <details><summary>Answer</summary>feedback</details></li><li>Letting someone play my game is a ___. <details><summary>Answer</summary>playtest</details></li></ol><p class="port">📷 Screenshot your code and paste it into your digital portfolio. Write one sentence: what does your code do?</p></div>
-  <p class="top"><a href="#top">Back to the lessons ↑</a></p>
-</section><section class="lesson" id="l11">
-  <p class="eyebrow">Lesson 11 · Week 6</p>
-  <h2>Safer Internet Day</h2>
-  <p class="focus">Reflect on tech: digital well-being</p>
-  <div class="grid">
-    <div class="box"><h3>Learning objective</h3><p>To explore how persuasive design keeps people using technology.</p>
-      <p class="secure"><b>Success criteria:</b> I can spot persuasive design features and plan healthy tech habits.</p>
-      <h3>Today's task</h3><ul><li>Talk about how technology makes us feel</li><li>Spot tricks that keep us playing</li><li>Make a plan for healthy tech habits</li></ul></div>
-    <div class="box"><h3>You do: healthy gamer pledge</h3><ol><li>Make a &#x27;healthy gamer&#x27; pledge or poster.</li><li>Include 3 habits (e.g. take breaks, no screens at bedtime).</li><li>Include 1 trick to watch out for (e.g. streaks).</li></ol></div>
-  </div>
-  <div class="box"><h3>Safer Internet Day 2027: &#x27;Reflect on tech&#x27;</h3><ul><li>Use the UK Safer Internet Centre 11–14 pack (assembly slides, film, quiz).</li><li>Discuss: why do games use rewards, streaks and &#x27;one more go&#x27;?</li><li>Our games this term: what makes people keep playing?</li></ul></div>
-  <div class="grid">
-    <div class="box help"><h3>Need help?</h3><p>Use the sentence starters: &#x27;I will ___ because ___.&#x27;</p><a class="btn" href="https://saferinternet.org.uk/education" target="_blank" rel="noopener">Open the tutorial: UK Safer Internet Centre education packs ↗</a></div>
-    <div class="box challenge"><h3>Challenge zone</h3><ul><li>Design a game feature that helps healthy play, like a break reminder.</li></ul></div>
-  </div>
-  <div class="box check"><h3>Check yourself</h3><ol><li>Feeling healthy and happy is ___. <details><summary>Answer</summary>well-being</details></li><li>A reward for using an app every day is a ___. <details><summary>Answer</summary>streak</details></li></ol><p class="port">📷 Screenshot your code and paste it into your digital portfolio. Write one sentence: what does your code do?</p></div>
-  <p class="top"><a href="#top">Back to the lessons ↑</a></p>
-</section><section class="lesson" id="l12">
-  <p class="eyebrow">Lesson 12 · Week 6</p>
-  <h2>Arcade showcase</h2>
-  <p class="focus">Showcase, evaluation and assessment</p>
-  <div class="grid">
-    <div class="box"><h3>Learning objective</h3><p>To find out how to evaluate a product against its success criteria.</p>
-      <p class="secure"><b>Success criteria:</b> I can explain how my code works using key vocabulary, and evaluate it against my brief.</p>
-      <h3>Today's task</h3><ul><li>Present your finished game</li><li>Explain how it works</li><li>Evaluate it against your design brief</li></ul></div>
-    <div class="box"><h3>You do: evaluate</h3><ol><li>What works well?</li><li>What was difficult? How did you fix it?</li><li>What would you add next?</li><li>Check your game against the success criteria.</li></ol></div>
-  </div>
-  <div class="box"><h3>Gallery walk</h3><ul><li>Leave your game open.</li><li>Walk round and play 3 games.</li><li>Leave a sticky note: one star, one wish.</li></ul></div>
-  <div class="grid">
-    <div class="box help"><h3>Need help?</h3><p>Use the evaluation writing frame, or tell your teacher your evaluation.</p></div>
-    <div class="box challenge"><h3>Challenge zone</h3><ul><li>Write instructions for a new player.</li><li>Add a feature from showcase feedback.</li></ul></div>
-  </div>
-  <div class="box check"><h3>Check yourself</h3><ol><li>Saying what went well and what could be better is to ___. <details><summary>Answer</summary>evaluate</details></li></ol><p class="port">📷 Screenshot your code and paste it into your digital portfolio. Write one sentence: what does your code do?</p></div>
-  <p class="top"><a href="#top">Back to the lessons ↑</a></p>
-</section>
-</main>
+<main class="wrap"><nav class="menu" aria-label="Lessons"><a class="card" href="arcade-lesson-01.html"><small>Lesson 1 · Week 1</small><b>Intro to MakeCode Arcade</b><span>To explore how a sprite is an object with properties (x, y, image) that input can change.</span></a><a class="card" href="arcade-lesson-02.html"><small>Lesson 2 · Week 1</small><b>Collecting game</b><span>To explore how variables store data that changes, and how events run code when something happens.</span></a><a class="card" href="arcade-lesson-03.html"><small>Lesson 3 · Week 2</small><b>Enemies and lives</b><span>To find out how a program checks conditions to decide what happens.</span></a><a class="card" href="arcade-lesson-04.html"><small>Lesson 4 · Week 2</small><b>Projectiles: a simple shooter</b><span>To explore how random numbers make a program less predictable.</span></a><a class="card" href="arcade-lesson-05.html"><small>Lesson 5 · Week 3</small><b>Tilemaps: build a level</b><span>To find out how a tilemap works as a 2D grid where each position stores a value.</span></a><a class="card" href="arcade-lesson-06.html"><small>Lesson 6 · Week 3</small><b>Platformer</b><span>To explore how selection (if…) lets a program make decisions.</span></a><a class="card" href="arcade-lesson-07.html"><small>Lesson 7 · Week 4</small><b>Debug and extend</b><span>To find out the difference between syntax errors and logic errors.</span></a><a class="card" href="arcade-lesson-08.html"><small>Lesson 8 · Week 4</small><b>Design your own game</b><span>To explore how decomposition and algorithms help us plan a program.</span></a><a class="card" href="arcade-lesson-09.html"><small>Lesson 9 · Week 5</small><b>Build your own game</b><span>To explore how iterative development (build, test, repeat) helps us make programs.</span></a><a class="card" href="arcade-lesson-10.html"><small>Lesson 10 · Week 5</small><b>Build, test and improve</b><span>To find out how a test plan (input, expected result, actual result) helps find errors.</span></a><a class="card" href="arcade-lesson-11.html"><small>Lesson 11 · Week 6</small><b>Safer Internet Day</b><span>To explore how persuasive design keeps people using technology.</span></a><a class="card" href="arcade-lesson-12.html"><small>Lesson 12 · Week 6</small><b>Arcade showcase</b><span>To find out how to evaluate a product against its success criteria.</span></a></nav></main>
 </body>
 </html>

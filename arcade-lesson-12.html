@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arcade Lab · Lesson 12: Arcade showcase</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{--ink:#1f1440;--muted:#5a4f78;--accent:#4b2ba0;--gold:#ffb000;--soft:#f1edfb;--line:#dcd3f3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font-family:"Atkinson Hyperlegible",system-ui,sans-serif;color:var(--ink);background:#f6f3fd;font-size:18px;line-height:1.5}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.hero{background:#2e1a63;color:#fff;padding:32px 20px 26px;background-image:linear-gradient(rgba(255,176,0,.18) 2px,transparent 2px),linear-gradient(90deg,rgba(255,176,0,.18) 2px,transparent 2px);background-size:24px 24px}
+.hero h1{font-family:"Bricolage Grotesque",sans-serif;font-size:2.3rem;margin:0 0 6px;line-height:1.1}
+.hero p{margin:0;color:#e8e1fb;max-width:62ch}
+.hero a{color:#ffd36b}
+.kick{color:var(--gold)!important;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.85rem;margin:0 0 6px!important}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+h2{font-family:"Bricolage Grotesque",sans-serif;font-size:1.6rem;margin:28px 0 10px}
+h3{margin:0 0 8px;font-size:1.1rem;color:var(--accent)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+.box{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:16px}
+.box ul,.box ol{margin:0;padding-left:22px}
+.box li{margin:4px 0}
+.lo{background:var(--soft);border:0}
+.lo p{margin:0 0 10px}
+.sc{background:#fff;border-radius:10px;padding:8px 12px}
+.help{background:#e9f2ff;border:0}
+.words ul{list-style:none;padding:0;columns:2;column-gap:28px}
+.words li{break-inside:avoid;margin:0 0 8px}
+.words b{color:var(--accent)}
+@media (max-width:760px){.words ul{columns:1}}
+.challenge{background:#fff0c7;border:0}
+code,.blocks{font-family:"JetBrains Mono",monospace;font-size:.88em}
+code{background:#fff;border:1px solid var(--line);border-radius:6px;padding:0 5px}
+.blocks{background:#1e1e2e;color:#e8e8f0;border-radius:10px;padding:14px;overflow:auto;margin:12px 0 0;white-space:pre}
+.btn{display:inline-block;margin-top:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:10px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.q{background:var(--soft);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.q p{margin:0 0 10px;font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--accent);background:#fff;color:var(--accent);cursor:pointer;text-align:left}
+.opt:hover{background:var(--accent);color:#fff}
+.opt[disabled]{cursor:default;opacity:.5}
+.opt.picked{background:var(--accent);color:#fff;opacity:1}
+.fb{display:none;margin-top:10px;padding:10px 12px;border-radius:10px}
+.fb.ok{display:block;background:#e3f4ea;color:#14532d}
+.fb.no{display:block;background:#fbe5e3;color:#7f1d1d}
+.score{font-weight:700;color:var(--accent);margin:4px 0 0}
+.again{font:inherit;background:none;border:0;color:var(--accent);text-decoration:underline;cursor:pointer;min-height:44px;padding:0}
+.port{background:#fff;border:2px dashed var(--line);border-radius:14px;padding:12px 16px;color:var(--muted)}
+.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:24px 0 40px}
+.pn a{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 16px;color:var(--accent);font-weight:700;text-decoration:none}
+.pn a:hover{border-color:var(--accent)}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin:24px 0 40px}
+.card{display:block;background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none;color:var(--ink);transition:transform .15s,border-color .15s}
+.card:hover,.card:focus-visible{border-color:var(--accent);transform:translateY(-2px)}
+.card b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.25rem;color:var(--accent);margin:2px 0 6px}
+.card small{color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:.78rem}
+.card span{font-size:.95rem}
+</style>
+<!--cl-frame--><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap"><link rel="stylesheet" href="site.css"><!--/cl-frame--></head>
+<body>
+<!--cl-frame--><div class="cl-bar" role="navigation" aria-label="Site"><a class="cl-home" href="index.html"><span class="cl-mark">&lt;/&gt;</span>Computing Lab</a><span class="cl-crumb"><a href="arcade-lab.html">Year 7 › Arcade Lab</a></span></div><!--/cl-frame--><header class="hero"><div class="wrap">
+  <p class="kick">Year 7 · Arcade Lab · Lesson 12 of 12</p>
+  <h1>Arcade showcase</h1>
+  <p>Open <a href="https://arcade.makecode.com/" target="_blank" rel="noopener">MakeCode Arcade</a>, build, test, then screenshot your work for your portfolio.</p>
+</div></header>
+<main class="wrap">
+<h2>Today</h2>
+<div class="box lo">
+  <h3>Learning objective</h3><p>To find out how to evaluate a product against its success criteria.</p>
+  <p class="sc"><b>Success criteria:</b> I can explain how my code works using key vocabulary, and evaluate it against my brief.</p>
+</div>
+<div class="grid">
+  <div class="box"><h3>Task 1: Gallery walk</h3><ul><li>Leave your game open.</li><li>Walk round and play 3 games.</li><li>Leave a sticky note: one star, one wish.</li></ul></div>
+  <div class="box"><h3>Task 2: Evaluate</h3><ol><li>What works well?</li><li>What was difficult? How did you fix it?</li><li>What would you add next?</li><li>Check your game against the success criteria.</li></ol></div>
+</div>
+<div class="box words"><h3>Key words</h3><ul><li><b>evaluate</b>: Say what went well and what could be better.</li><li><b>showcase</b>: Showing your work to others.</li><li><b>success criteria</b>: What good work looks like.</li></ul></div>
+<div class="box help"><h3>Need help?</h3><p>Use the evaluation writing frame, or tell your teacher your evaluation.</p></div>
+
+<h2>Check your understanding</h2>
+<div class="box quiz"><script type="application/json">[["To evaluate your game means…", ["to delete it", "to judge it against your success criteria", "to add more sprites"], 1, "Evaluate = how well does it meet the brief?"], ["Which is the best evaluation sentence?", ["My game is good.", "My enemies spawn randomly using 'pick random', which makes it harder to predict.", "I like games."], 1, "Use key vocabulary and explain how it works."], ["Which word describes code that runs when two sprites touch?", ["event", "tilemap", "output"], 0, "An overlap is an event."]]</script><div class="qs"></div><button class="again">Try again</button></div>
+
+<h2>Challenges</h2>
+<div class="box challenge"><p style="margin:0 0 8px">Finished and passed the check? Try one of these.</p><ol><li>Write instructions for a new player.</li><li>Add a feature from showcase feedback.</li></ol></div>
+
+<p class="port">📷 Screenshot your code and paste it into your digital portfolio. Write one sentence: what does your code do?</p>
+<nav class="pn" aria-label="Lessons"><a href="arcade-lesson-11.html">← Lesson 11: Safer Internet Day</a><a href="arcade-lab.html">All lessons</a><a href="arcade-lab.html">All lessons →</a></nav>
+</main>
+<script>
+document.querySelectorAll(".quiz").forEach(box => {
+  const Q = JSON.parse(box.querySelector("script").textContent);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const area = box.querySelector(".qs");
+  function start() {
+    let right = 0, done = 0;
+    area.innerHTML = Q.map((q, i) => `<div class="q"><p>${i + 1}. ${esc(q[0])}</p><div class="opts">${q[1].map((o, j) => `<button class="opt" data-j="${j}">${esc(o)}</button>`).join("")}</div><div class="fb" role="status"></div></div>`).join("") + `<p class="score" aria-live="polite"></p>`;
+    area.querySelectorAll(".q").forEach((qd, i) => qd.addEventListener("click", ev => {
+      const b = ev.target.closest(".opt"); if (!b || qd.dataset.done) return;
+      qd.dataset.done = 1; done++;
+      qd.querySelectorAll(".opt").forEach(x => x.disabled = true); b.classList.add("picked");
+      const ok = +b.dataset.j === Q[i][2]; if (ok) right++;
+      const fb = qd.querySelector(".fb");
+      fb.textContent = (ok ? "✓ Correct! " : `✗ Not quite. The answer is: ${Q[i][1][Q[i][2]]}. `) + Q[i][3];
+      fb.className = "fb " + (ok ? "ok" : "no");
+      if (done === Q.length) area.querySelector(".score").textContent = `You got ${right} out of ${Q.length}.` + (right === Q.length ? " Brilliant!" : " Read the feedback, then try again.");
+    }));
+  }
+  box.querySelector(".again").addEventListener("click", start);
+  start();
+});
+</script>
+</body>
+</html>
