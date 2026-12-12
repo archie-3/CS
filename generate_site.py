@@ -146,6 +146,7 @@ STANDALONE = {
     "y7-arcade-revision.html": ("Year 7 › Making Arcade Games", "arcade.html", ""),
     "y8-turtle-intro-revision.html": ("Year 8 › Python Turtle: beginner", "turtle-intro.html", ""),
     "data-rep.html": ("Year 9 › It's all numbers", None, ""),
+    "data-revision.html": ("Year 9 › It's all numbers", "data-rep.html", LABFIX),
     "data-lesson-01.html": ("Year 9 › It's all numbers", "data-rep.html", ""),
     "data-lesson-02.html": ("Year 9 › It's all numbers", "data-rep.html", ""),
     "data-lesson-03.html": ("Year 9 › It's all numbers", "data-rep.html", ""),
